@@ -1,0 +1,52 @@
+/* SteamCourses.css - Add these styles */
+
+.course-category-section {
+  margin-bottom: 4rem;
+  padding-top: 2rem;
+  scroll-margin-top: 100px; /* This creates offset for fixed header */
+}
+
+.category-title {
+  font-size: 2rem;
+  color: #2d3748;
+  margin-bottom: 2rem;
+  padding-bottom: 1rem;
+  border-bottom: 3px solid #667eea;
+  position: relative;
+}
+
+.category-title::after {
+  content: '';
+  position: absolute;
+  bottom: -3px;
+  left: 0;
+  width: 100px;
+  height: 3px;
+  background: linear-gradient(135deg, #667eea, #764ba2);
+}
+
+/* Smooth scrolling for the entire page */
+.steam-courses-page {
+  scroll-behavior: smooth;
+}
+
+/* Ensure proper spacing for sections */
+.courses-grid-section {
+  padding-top: 2rem;
+}
+
+/* Add some animation when scrolling to sections */
+.course-category-section {
+  animation: fadeInUp 0.6s ease-out;
+}
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}

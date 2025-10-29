@@ -1,0 +1,400 @@
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1.2rem 2rem; /* Increased vertical padding */
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 1000;
+  transition: all 0.4s ease-in-out;
+  background: transparent;
+  backdrop-filter: blur(0px);
+  box-shadow: none;
+  min-height: 85px; /* Slightly taller */
+}
+
+.header.scrolled {
+  background: rgba(255, 255, 255, 0.98);
+  backdrop-filter: blur(20px);
+  box-shadow: 0 2px 20px rgba(0, 0, 0, 0.08);
+  padding: 0.8rem 2rem; /* Slightly more padding when scrolled */
+  min-height: 70px;
+}
+
+.logo-section {
+  flex: 1;
+  display: flex;
+  justify-content: flex-start;
+  min-width: 130px;
+}
+
+.logo-link {
+  display: flex;
+  align-items: center;
+  text-decoration: none;
+}
+
+.logo-image {
+  height: 38px; /* Slightly larger logo */
+  width: auto;
+  transition: all 0.3s ease;
+}
+
+.header.scrolled .logo-image {
+  height: 32px; /* Still compact when scrolled */
+}
+
+.logo-image:hover {
+  transform: scale(1.03);
+}
+
+/* Center: Navigation - Compact but with better spacing */
+.nav-center {
+  flex: 1;
+  display: flex;
+  justify-content: center;
+  gap: 0.8rem; /* Slightly more space between items */
+  align-items: center;
+  max-width: 600px;
+}
+
+.nav-center a {
+  text-decoration: none;
+  font-weight: 500;
+  padding: 0.4rem 0.8rem; /* Slightly more padding */
+  border-radius: 4px;
+  transition: all 0.2s ease;
+  position: relative;
+  font-size: 0.82rem; /* Slightly larger but still compact */
+  letter-spacing: 0.2px;
+  color: white;
+  white-space: nowrap;
+}
+
+.header.scrolled .nav-center a {
+  color: #2c3e50;
+}
+
+.nav-center a:hover {
+  color: #3498db;
+  background-color: rgba(255, 255, 255, 0.1);
+}
+
+.header.scrolled .nav-center a:hover {
+  background-color: #f0f2f5;
+}
+
+.nav-center a::after {
+  content: '';
+  position: absolute;
+  bottom: -2px;
+  left: 50%;
+  width: 0;
+  height: 1.5px;
+  background-color: #3498db;
+  transition: all 0.2s ease;
+  transform: translateX(-50%);
+}
+
+.nav-center a:hover::after {
+  width: 70%;
+}
+
+/* Dropdown Styles - Balanced compactness */
+.dropdown-container {
+  position: relative;
+  display: inline-block;
+}
+
+.dropdown-btn {
+  background: none;
+  border: none;
+  color: white;
+  font-weight: 500;
+  padding: 0.4rem 0.8rem; /* Slightly more padding */
+  border-radius: 4px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+  font-size: 0.82rem; /* Slightly larger but still compact */
+  font-family: inherit;
+  letter-spacing: 0.2px;
+  white-space: nowrap;
+  min-width: 0;
+}
+
+.header.scrolled .dropdown-btn {
+  color: #2c3e50;
+}
+
+.dropdown-btn:hover {
+  color: #3498db;
+  background-color: rgba(255, 255, 255, 0.1);
+}
+
+.header.scrolled .dropdown-btn:hover {
+  background-color: #f0f2f5;
+}
+
+.dropdown-arrow {
+  font-size: 0.65rem;
+  transition: transform 0.2s ease;
+  opacity: 0.8;
+  flex-shrink: 0;
+}
+
+.dropdown-container:hover .dropdown-arrow {
+  transform: rotate(180deg);
+}
+
+.dropdown-menu {
+  position: absolute;
+  top: 100%;
+  left: 50%;
+  transform: translateX(-50%);
+  background: rgba(255, 255, 255, 0.98);
+  backdrop-filter: blur(15px);
+  border-radius: 6px;
+  box-shadow: 0 5px 20px rgba(0, 0, 0, 0.12);
+  padding: 0.4rem 0;
+  min-width: 170px;
+  z-index: 1001;
+  margin-top: 0.3rem;
+  border: 1px solid rgba(0, 0, 0, 0.06);
+}
+
+.header.scrolled .dropdown-menu {
+  background: white;
+}
+
+.dropdown-item {
+  display: block;
+  padding: 0.6rem 1.2rem;
+  color: #2c3e50;
+  text-decoration: none;
+  font-weight: 500;
+  transition: all 0.2s ease;
+  border: none;
+  background: none;
+  width: 100%;
+  text-align: left;
+  font-size: 0.8rem;
+  font-family: inherit;
+  letter-spacing: 0.2px;
+}
+
+.dropdown-item:hover {
+  background-color: #3498db;
+  color: white;
+}
+
+/* Right: Social Media + Language Selector */
+.header-right {
+  flex: 1;
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 1rem; /* Slightly more space */
+  min-width: 130px;
+}
+
+.social-media {
+  display: flex;
+  gap: 0.7rem; /* Slightly more space */
+  align-items: center;
+}
+
+.social-media a {
+  text-decoration: none;
+  transition: color 0.2s ease;
+  display: flex;
+  align-items: center;
+  color: white;
+}
+
+.header.scrolled .social-media a {
+  color: #2c3e50;
+}
+
+.social-icon {
+  font-size: 1.1rem; /* Slightly larger */
+  transition: all 0.2s ease;
+  opacity: 0.9;
+}
+
+.social-media a:hover .social-icon {
+  color: #3498db;
+  transform: translateY(-1px);
+  opacity: 1;
+}
+
+.language-selector {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.4rem 0.6rem; /* Slightly more padding */
+  border-radius: 4px;
+  transition: all 0.2s ease;
+  background-color: rgba(255, 255, 255, 0.1);
+  color: white;
+}
+
+.header.scrolled .language-selector {
+  background-color: #f0f2f5;
+  color: #2c3e50;
+}
+
+.language-selector:hover {
+  background-color: rgba(255, 255, 255, 0.15);
+}
+
+.header.scrolled .language-selector:hover {
+  background-color: #e4e7eb;
+}
+
+.language-icon {
+  font-size: 0.85rem;
+  transition: color 0.2s ease;
+  opacity: 0.9;
+}
+
+.language-dropdown {
+  border: none;
+  background: transparent;
+  font-size: 0.8rem;
+  cursor: pointer;
+  outline: none;
+  color: white;
+  padding: 0;
+}
+
+.header.scrolled .language-dropdown {
+  color: #2c3e50;
+}
+
+.language-dropdown option {
+  background: white;
+  color: #2c3e50;
+  font-size: 0.8rem;
+}
+
+/* Mobile Responsive */
+@media (max-width: 768px) {
+  .header {
+    padding: 0.8rem 1.2rem;
+    flex-direction: column;
+    gap: 0.8rem;
+    min-height: auto;
+  }
+  
+  .header.scrolled {
+    padding: 0.6rem 1.2rem;
+  }
+
+  .logo-section,
+  .nav-center,
+  .header-right {
+    justify-content: center;
+    flex: none;
+    min-width: auto;
+  }
+
+  .logo-image {
+    height: 32px;
+  }
+
+  .header.scrolled .logo-image {
+    height: 28px;
+  }
+
+  .nav-center {
+    order: 3;
+    width: 100%;
+    justify-content: space-around;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    max-width: none;
+  }
+
+  .header-right {
+    order: 2;
+    gap: 0.8rem;
+  }
+
+  .social-media {
+    gap: 0.6rem;
+  }
+
+  .dropdown-menu {
+    position: fixed;
+    top: auto;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 90%;
+    max-width: 220px;
+  }
+
+  .nav-center a,
+  .dropdown-btn {
+    padding: 0.3rem 0.5rem;
+    font-size: 0.75rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .nav-center {
+    flex-direction: row;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+  }
+
+  .nav-center a,
+  .dropdown-btn {
+    padding: 0.2rem 0.4rem;
+    font-size: 0.72rem;
+  }
+
+  /* Specific fix for STEAM Courses on very small screens */
+  .nav-center .dropdown-container:nth-child(2) .dropdown-btn {
+    font-size: 0.7rem;
+    padding: 0.2rem 0.35rem;
+  }
+
+  .header-right {
+    flex-direction: row;
+    gap: 0.6rem;
+  }
+
+  .social-media {
+    gap: 0.6rem;
+  }
+
+  .logo-image {
+    height: 28px;
+  }
+
+  .header.scrolled .logo-image {
+    height: 24px;
+  }
+}
+
+/* Ensure content doesn't go behind fixed header */
+body {
+  padding-top: 85px; /* Match the new header height */
+}
+
+@media (max-width: 768px) {
+  body {
+    padding-top: 100px; /* Adjusted for mobile */
+  }
+}
+
+@media (max-width: 480px) {
+  body {
+    padding-top: 110px; /* Adjusted for compact mobile */
+  }
+}
