@@ -2,27 +2,38 @@
   display: flex;
   justify-content: space-between;
   align-items: center;
-  padding: 1.2rem 2rem; /* Increased vertical padding */
+  padding: 1.2rem 2rem;
   position: fixed;
   top: 0;
   left: 0;
   right: 0;
   z-index: 1000;
   transition: all 0.4s ease-in-out;
-  background: transparent;
-  backdrop-filter: blur(0px);
-  box-shadow: none;
-  min-height: 85px; /* Slightly taller */
+  background: rgba(15, 15, 15, 0.95); /* Dark background by default */
+  backdrop-filter: blur(10px);
+  box-shadow: 0 2px 20px rgba(0, 0, 0, 0.1);
+  min-height: 85px;
+  color: white; /* Set default text color to white */
 }
 
 .header.scrolled {
-  background: rgba(255, 255, 255, 0.98);
+  background: rgba(15, 15, 15, 0.98); /* Dark background when scrolled */
   backdrop-filter: blur(20px);
-  box-shadow: 0 2px 20px rgba(0, 0, 0, 0.08);
-  padding: 0.8rem 2rem; /* Slightly more padding when scrolled */
+  box-shadow: 0 2px 20px rgba(0, 0, 0, 0.15);
+  padding: 0.8rem 2rem;
   min-height: 70px;
 }
 
+/* Ensure all text in header is white by default */
+.header,
+.header a,
+.header .dropdown-btn,
+.header .social-media a,
+.header .language-dropdown {
+  color: white;
+}
+
+/* Logo Section */
 .logo-section {
   flex: 1;
   display: flex;
@@ -37,25 +48,25 @@
 }
 
 .logo-image {
-  height: 38px; /* Slightly larger logo */
+  height: 38px;
   width: auto;
   transition: all 0.3s ease;
 }
 
 .header.scrolled .logo-image {
-  height: 32px; /* Still compact when scrolled */
+  height: 32px;
 }
 
 .logo-image:hover {
   transform: scale(1.03);
 }
 
-/* Center: Navigation - Compact but with better spacing */
+/* Center: Navigation */
 .nav-center {
   flex: 1;
   display: flex;
   justify-content: center;
-  gap: 0.8rem; /* Slightly more space between items */
+  gap: 0.8rem;
   align-items: center;
   max-width: 600px;
 }
@@ -63,27 +74,24 @@
 .nav-center a {
   text-decoration: none;
   font-weight: 500;
-  padding: 0.4rem 0.8rem; /* Slightly more padding */
+  padding: 0.4rem 0.8rem;
   border-radius: 4px;
   transition: all 0.2s ease;
   position: relative;
-  font-size: 0.82rem; /* Slightly larger but still compact */
+  font-size: 0.82rem;
   letter-spacing: 0.2px;
-  color: white;
+  color: white; /* Explicit white color */
   white-space: nowrap;
 }
 
+/* Remove the scrolled color change that was causing the issue */
 .header.scrolled .nav-center a {
-  color: #2c3e50;
+  color: white; /* Keep white even when scrolled */
 }
 
 .nav-center a:hover {
   color: #3498db;
-  background-color: rgba(255, 255, 255, 0.1);
-}
-
-.header.scrolled .nav-center a:hover {
-  background-color: #f0f2f5;
+  background-color: rgba(255, 255, 255, 0.15);
 }
 
 .nav-center a::after {
@@ -102,7 +110,7 @@
   width: 70%;
 }
 
-/* Dropdown Styles - Balanced compactness */
+/* Dropdown Styles */
 .dropdown-container {
   position: relative;
   display: inline-block;
@@ -111,33 +119,30 @@
 .dropdown-btn {
   background: none;
   border: none;
-  color: white;
+  color: white; /* Explicit white color */
   font-weight: 500;
-  padding: 0.4rem 0.8rem; /* Slightly more padding */
+  padding: 0.4rem 0.8rem;
   border-radius: 4px;
   cursor: pointer;
   transition: all 0.2s ease;
   display: flex;
   align-items: center;
   gap: 0.25rem;
-  font-size: 0.82rem; /* Slightly larger but still compact */
+  font-size: 0.82rem;
   font-family: inherit;
   letter-spacing: 0.2px;
   white-space: nowrap;
   min-width: 0;
 }
 
+/* Remove scrolled color change */
 .header.scrolled .dropdown-btn {
-  color: #2c3e50;
+  color: white; /* Keep white even when scrolled */
 }
 
 .dropdown-btn:hover {
   color: #3498db;
-  background-color: rgba(255, 255, 255, 0.1);
-}
-
-.header.scrolled .dropdown-btn:hover {
-  background-color: #f0f2f5;
+  background-color: rgba(255, 255, 255, 0.15);
 }
 
 .dropdown-arrow {
@@ -156,25 +161,21 @@
   top: 100%;
   left: 50%;
   transform: translateX(-50%);
-  background: rgba(255, 255, 255, 0.98);
+  background: rgba(15, 15, 15, 0.98); /* Dark dropdown background */
   backdrop-filter: blur(15px);
   border-radius: 6px;
-  box-shadow: 0 5px 20px rgba(0, 0, 0, 0.12);
+  box-shadow: 0 5px 20px rgba(0, 0, 0, 0.3);
   padding: 0.4rem 0;
   min-width: 170px;
   z-index: 1001;
   margin-top: 0.3rem;
-  border: 1px solid rgba(0, 0, 0, 0.06);
-}
-
-.header.scrolled .dropdown-menu {
-  background: white;
+  border: 1px solid rgba(255, 255, 255, 0.1);
 }
 
 .dropdown-item {
   display: block;
   padding: 0.6rem 1.2rem;
-  color: #2c3e50;
+  color: white; /* White text in dropdown */
   text-decoration: none;
   font-weight: 500;
   transition: all 0.2s ease;
@@ -198,13 +199,13 @@
   display: flex;
   justify-content: flex-end;
   align-items: center;
-  gap: 1rem; /* Slightly more space */
+  gap: 1rem;
   min-width: 130px;
 }
 
 .social-media {
   display: flex;
-  gap: 0.7rem; /* Slightly more space */
+  gap: 0.7rem;
   align-items: center;
 }
 
@@ -213,15 +214,11 @@
   transition: color 0.2s ease;
   display: flex;
   align-items: center;
-  color: white;
-}
-
-.header.scrolled .social-media a {
-  color: #2c3e50;
+  color: white; /* Explicit white color */
 }
 
 .social-icon {
-  font-size: 1.1rem; /* Slightly larger */
+  font-size: 1.1rem;
   transition: all 0.2s ease;
   opacity: 0.9;
 }
@@ -236,24 +233,15 @@
   display: flex;
   align-items: center;
   gap: 0.4rem;
-  padding: 0.4rem 0.6rem; /* Slightly more padding */
+  padding: 0.4rem 0.6rem;
   border-radius: 4px;
   transition: all 0.2s ease;
-  background-color: rgba(255, 255, 255, 0.1);
+  background-color: rgba(255, 255, 255, 0.15);
   color: white;
 }
 
-.header.scrolled .language-selector {
-  background-color: #f0f2f5;
-  color: #2c3e50;
-}
-
 .language-selector:hover {
-  background-color: rgba(255, 255, 255, 0.15);
-}
-
-.header.scrolled .language-selector:hover {
-  background-color: #e4e7eb;
+  background-color: rgba(255, 255, 255, 0.2);
 }
 
 .language-icon {
@@ -268,17 +256,12 @@
   font-size: 0.8rem;
   cursor: pointer;
   outline: none;
-  color: white;
-  padding: 0;
-}
-
-.header.scrolled .language-dropdown {
-  color: #2c3e50;
+  color: white; /* White text for dropdown */
 }
 
 .language-dropdown option {
-  background: white;
-  color: #2c3e50;
+  background: #2c3e50; /* Dark background for options */
+  color: white; /* White text for options */
   font-size: 0.8rem;
 }
 
@@ -384,17 +367,17 @@
 
 /* Ensure content doesn't go behind fixed header */
 body {
-  padding-top: 85px; /* Match the new header height */
+  padding-top: 85px;
 }
 
 @media (max-width: 768px) {
   body {
-    padding-top: 100px; /* Adjusted for mobile */
+    padding-top: 100px;
   }
 }
 
 @media (max-width: 480px) {
   body {
-    padding-top: 110px; /* Adjusted for compact mobile */
+    padding-top: 110px;
   }
 }

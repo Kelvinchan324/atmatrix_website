@@ -1,343 +1,399 @@
 import React, { useState, useEffect, useRef } from 'react';
-import { useLocation } from 'react-router-dom';
+import { Link, useLocation } from 'react-router-dom';
+import { FaArrowUp, FaPrint, FaFire, FaCogs, FaRobot, FaCheck, FaPlay, FaPause, FaMousePointer, FaArrowLeft, FaArrowRight, FaDog, FaCalendarAlt } from 'react-icons/fa';
 import './Services.css';
-import { 
-  FaPrint, 
-  FaFire, 
-  FaCogs, 
-  FaCheck, 
-  FaArrowRight, 
-  FaCalendarAlt,
-  FaUsers,
-  FaCertificate,
-  FaHeadset,
-  FaRuler,
-  FaLayerGroup,
-  FaPalette,
-  FaIndustry,
-  FaClock,
-  FaDollarSign,
-  FaShieldAlt
-} from 'react-icons/fa';
+import Footer from '../../components/Footer/Footer';
 
 const Services = () => {
   const location = useLocation();
   const [activeService, setActiveService] = useState('3d-printing');
-  
-  // Refs for each service section
-  const printingRef = useRef(null);
-  const laserRef = useRef(null);
-  const cncRef = useRef(null);
+  const [showScrollTop, setShowScrollTop] = useState(false);
+  const [isVideoPlaying, setIsVideoPlaying] = useState(false);
+  const videoRef = useRef(null);
 
   // Scroll to section when hash is present in URL
   useEffect(() => {
     if (location.hash) {
-      const sectionId = location.hash.substring(1);
-      setActiveService(sectionId);
-      scrollToSection(sectionId);
+      const element = document.getElementById(location.hash.substring(1));
+      if (element) {
+        setTimeout(() => {
+          element.scrollIntoView({ 
+            behavior: 'smooth',
+            block: 'start'
+          });
+        }, 100);
+      }
     }
   }, [location]);
 
-  const scrollToSection = (sectionId) => {
-    const refs = {
-      '3d-printing': printingRef,
-      'laser-engraving': laserRef,
-      'cnc-machining': cncRef
+  // Show scroll-to-top button when scrolling down
+  useEffect(() => {
+    const handleScroll = () => {
+      if (window.scrollY > 400) {
+        setShowScrollTop(true);
+      } else {
+        setShowScrollTop(false);
+      }
     };
 
-    if (refs[sectionId] && refs[sectionId].current) {
-      setTimeout(() => {
-        refs[sectionId].current.scrollIntoView({ 
-          behavior: 'smooth',
-          block: 'start'
-        });
-      }, 100);
+    window.addEventListener('scroll', handleScroll);
+    return () => window.removeEventListener('scroll', handleScroll);
+  }, []);
+
+  // Scroll to top function
+  const scrollToTop = () => {
+    window.scrollTo({
+      top: 0,
+      behavior: 'smooth'
+    });
+  };
+
+
+const services = [
+  // 1. Unitree GO2 Robotic Dog Rental
+  {
+    id: 'go2-rental',
+    title: 'Unitree GO2 Robotic Dog Rental',
+    icon: <FaDog />,
+    description: 'Rent the latest Unitree GO2 robotic dog for events or hands‑on learning',
+    fullDescription: 'Experience cutting‑edge robotics with our Unitree GO2 rental service. Perfect for tech demonstrations, educational workshops, corporate events, and research projects. Includes a brief training session and full technical support.',
+    image: "/assets/courses/robotic-dog.jpeg",
+    features: [
+      'Hourly/Daily/Weekly Rates',
+      'Training Session Included',
+      'Technical Support',
+      'Perfect for Demos & Events'
+    ],
+    specifications: {
+      'Model': 'Unitree GO2 Pro',
+      'Capabilities': 'Walking, Running, Dancing, Obstacle Avoidance',
+      'Programming': 'Block coding'
+    },
+    applications: ['Corporate Events', 'Educational Workshops', 'Research', 'Trade Shows', 'STEM Outreach'],
+    color: '#ff6b6b',
+    gradient: 'linear-gradient(135deg, #ff6b6b 0%, #ee5a24 100%)'
+  },
+
+  // 2. STEAM Camps & Events
+  {
+    id: 'steam-camps',
+    title: 'STEAM Camps & Events',
+    icon: <FaCalendarAlt />,
+    description: 'Organize and facilitate engaging STEAM camps and events for schools, corporations, and communities',
+    fullDescription: 'We design and run custom STEAM programs for all ages – from half‑day workshops to week‑long summer camps. Activities include robotics, 3D printing, coding, electronics, and more. Our experienced instructors make learning fun and hands‑on.',
+    image: "/assets/services/steam_event.jpeg",
+    features: [
+      'Customizable Programs',
+      'All Materials Provided',
+      'Certified Instructors',
+      'Flexible Duration'
+    ],
+    specifications: {
+      'Formats': 'Half‑day, Full‑day, Multi‑day Camps',
+      'Group Size': 'Up to 30 participants',
+      'Ages': '6–18 (customizable)'
+    },
+    applications: ['Summer Camps', 'School Workshops', 'Corporate Team Building', 'Community Outreach', 'Birthday Parties'],
+    color: '#f39c12',
+    gradient: 'linear-gradient(135deg, #f39c12 0%, #e67e22 100%)'
+  },
+
+  // 3. 3D Printing Service
+  {
+    id: '3d-printing',
+    title: '3D Printing Service',
+    icon: <FaPrint />,
+    description: 'Bring your designs to life with our professional 3D printing services',
+    fullDescription: 'We offer comprehensive 3D printing solutions using state-of-the-art FDM and resin printing technologies. Whether you need rapid prototypes, functional parts, or detailed models, our expert team ensures the highest quality results.',
+    image: "/assets/services/3d-printing-service.jpg",
+    features: [
+      'FDM & Resin Printing',
+      'Rapid Prototyping', 
+      'Quality Post-Processing'
+    ],
+    specifications: {
+      'Technology': 'FDM & SLA',
+      'Materials': 'PLA, PETG, TPU, Resins',
+      'File Formats': 'STL, OBJ, 3MF'
+    },
+    applications: ['Prototyping', 'Functional Parts', 'Architectural Models', 'Art & Design', 'Educational Models'],
+    color: '#667eea',
+    gradient: 'linear-gradient(135deg, #667eea 0%, #764ba2 100%)'
+  },
+
+  // 4. Laser Engraving 
+  {
+    id: 'laser-engraving',
+    title: 'Laser Engraving',
+    icon: <FaFire />,
+    description: 'Precise, permanent markings on various materials with laser technology',
+    fullDescription: 'Our laser engraving service delivers exceptional precision and quality on a wide range of materials. From custom gifts and branding to industrial applications, we provide clean, permanent markings with incredible detail.',
+    image: "/assets/services/laser-engraving.jpg",
+    features: [
+      'High-Precision Marking',
+      'Multiple Material Compatibility',
+      'Fast Turnaround Times'
+    ],
+    specifications: {
+      'Technology': ' Laser',
+      'Materials': 'Wood, Leather, Cloth',
+      'File Formats': 'SVG, JPG, PNG'
+    },
+    applications: ['Custom Gifts', 'Product Branding', 'Signage', 'Personalized Items', 'Industrial Marking'],
+    color: '#f093fb',
+    gradient: 'linear-gradient(135deg, #f093fb 0%, #f5576c 100%)'
+  },
+
+  // 5. CNC Machining 
+  {
+    id: 'cnc-machining',
+    title: 'CNC Machining',
+    icon: <FaCogs />,
+    description: 'Precision parts fabrication from wood and metal materials',
+    fullDescription: 'Our 3-axis CNC machining service delivers precise, high-quality parts from both wood and metal materials. With advanced CNC technology and expert craftsmanship, we transform your designs into perfectly machined components.',
+    image: "/assets/services/cnc-machining.jpg",
+    features: [
+      '3-Axis Precision Milling',
+      'Wood & Metal Expertise',
+      'Professional Finishing'
+    ],
+    specifications: {
+      'Technology': '3-Axis CNC Router',
+      'Materials': 'Wood, Aluminum, Brass, Plastics',
+      'File Formats': 'STEP, DXF'
+    },
+    applications: ['Custom Mechanical Parts', 'Architectural Components', 'Product Prototypes', 'Signage & Displays'],
+    color: '#4facfe',
+    gradient: 'linear-gradient(135deg, #4facfe 0%, #00f2fe 100%)'
+  },
+
+  // 6. Robotic Prototyping
+  {
+    id: 'robotic-prototyping',
+    title: 'Robotic Prototyping',
+    icon: <FaRobot />,
+    description: 'Custom automated systems and robotic solutions development',
+    fullDescription: 'We specialize in developing custom robotic systems and automation solutions tailored to your specific requirements. From initial concept to final integration, our team designs and builds intelligent robotic systems.',
+    image: "/assets/services/robotic-prototyping.jpg",
+    features: [
+      'Custom System Design',
+      'AI & Automation',
+      'Testing & Validation'
+    ],
+    specifications: {
+      'Technology': 'Robotics, AI, Automation',
+      'Materials': 'Custom Components',
+      'File Formats': 'Custom Requirements'
+    },
+    applications: ['Industrial Automation', 'Research & Education', 'Custom Robotics', 'Process Optimization'],
+    color: '#43e97b',
+    gradient: 'linear-gradient(135deg, #43e97b 0%, #38f9d7 100%)'
+  }
+];
+
+
+  const toggleVideoPlayback = () => {
+    if (videoRef.current) {
+      if (isVideoPlaying) {
+        videoRef.current.pause();
+      } else {
+        videoRef.current.play();
+      }
+      setIsVideoPlaying(!isVideoPlaying);
     }
   };
 
-  const services = [
-    {
-      id: '3d-printing',
-      title: '3D Printing Services',
-      subtitle: 'Turn your ideas into reality with our advanced 3D printing solutions',
-      icon: <FaPrint />,
-      description: 'We offer comprehensive 3D printing services using state-of-the-art technology to bring your concepts to life. From rapid prototyping to production-grade parts, we deliver high-quality results with precision and speed.',
-      image: '/assets/services/3d-printing.jpg',
-      features: [
-        'Rapid Prototyping',
-        'Production Parts',
-        'Multiple Materials',
-        'High Resolution',
-        'Fast Turnaround',
-        'Design Optimization'
-      ],
-      materials: ['PLA', 'ABS', 'PETG', 'TPU', 'Nylon', 'Resin'],
-      applications: ['Prototypes', 'Functional Parts', 'Architectural Models', 'Medical Models', 'Educational Tools', 'Art Pieces'],
-      process: [
-        { step: 1, title: 'Design Upload', description: 'Submit your 3D model file' },
-        { step: 2, title: 'Material Selection', description: 'Choose the best material for your project' },
-        { step: 3, title: 'Print Preparation', description: 'Optimize settings and support structure' },
-        { step: 4, title: 'Printing', description: 'High-precision layer-by-layer printing' },
-        { step: 5, title: 'Post-Processing', description: 'Cleaning, curing, and finishing' },
-        { step: 6, title: 'Quality Check', description: 'Thorough inspection and packaging' }
-      ],
-      specifications: {
-        'Print Technology': 'FDM, SLA, SLS',
-        'Maximum Build Size': '300 × 300 × 300 mm',
-        'Layer Resolution': '0.05 - 0.3 mm',
-        'Lead Time': '1-5 days',
-        'File Formats': 'STL, OBJ, 3MF'
-      }
-    },
-    {
-      id: 'laser-engraving',
-      title: 'Laser Engraving Services',
-      subtitle: 'Precise laser engraving and cutting for various materials',
-      icon: <FaFire />,
-      description: 'Our laser engraving services provide exceptional precision for marking, engraving, and cutting a wide range of materials. Perfect for personalization, branding, and intricate designs.',
-      image: '/assets/services/laser-engraving.jpg',
-      features: [
-        'High Precision',
-        'Multiple Materials',
-        'Vector Cutting',
-        'Raster Engraving',
-        'Photo Engraving',
-        'Custom Designs'
-      ],
-      materials: ['Wood', 'Acrylic', 'Glass', 'Metal', 'Leather', 'Fabric'],
-      applications: ['Signage', 'Personalized Items', 'Industrial Marking', 'Artwork', 'Electronics', 'Promotional Items'],
-      process: [
-        { step: 1, title: 'Design Creation', description: 'Create or upload your design file' },
-        { step: 2, title: 'Material Setup', description: 'Prepare and position the material' },
-        { step: 3, title: 'Laser Calibration', description: 'Set power and speed parameters' },
-        { step: 4, title: 'Engraving/Cutting', description: 'Precise laser processing' },
-        { step: 5, title: 'Cleaning', description: 'Remove residue and debris' },
-        { step: 6, title: 'Quality Inspection', description: 'Verify precision and quality' }
-      ],
-      specifications: {
-        'Laser Type': 'CO2 & Fiber Lasers',
-        'Working Area': '500 × 300 mm',
-        'Laser Power': '40W - 100W',
-        'Engraving Speed': 'Up to 1000 mm/s',
-        'File Formats': 'AI, DXF, SVG, PDF'
-      }
-    },
-    {
-      id: 'cnc-machining',
-      title: 'CNC Machining Services',
-      subtitle: 'Precision CNC milling and turning for industrial applications',
-      icon: <FaCogs />,
-      description: 'Our CNC machining services deliver high-precision parts with tight tolerances. Using advanced CNC mills and lathes, we create complex components for various industries.',
-      image: '/assets/services/cnc-machining.jpg',
-      features: [
-        'High Precision',
-        'Complex Geometries',
-        'Multiple Materials',
-        'Tight Tolerances',
-        'Surface Finishing',
-        'Quality Assurance'
-      ],
-      materials: ['Aluminum', 'Steel', 'Brass', 'Copper', 'Plastics', 'Titanium'],
-      applications: ['Machine Parts', 'Prototypes', 'Molds & Dies', 'Aerospace Components', 'Automotive Parts', 'Medical Devices'],
-      process: [
-        { step: 1, title: 'CAD Design', description: 'Create 3D model and technical drawings' },
-        { step: 2, title: 'CAM Programming', description: 'Generate toolpaths and G-code' },
-        { step: 3, title: 'Material Preparation', description: 'Select and secure raw material' },
-        { step: 4, title: 'Machining', description: 'Precision milling and turning operations' },
-        { step: 5, title: 'Deburring', description: 'Remove sharp edges and burrs' },
-        { step: 6, title: 'Final Inspection', description: 'Verify dimensions and quality' }
-      ],
-      specifications: {
-        'Machine Type': '3-5 Axis CNC Mills & Lathes',
-        'Maximum Part Size': '500 × 400 × 300 mm',
-        'Tolerance': '±0.025 mm',
-        'Surface Finish': 'Ra 0.8 - 3.2 μm',
-        'File Formats': 'STEP, IGES, SLDPRT'
-      }
-    }
-  ];
+  const selectedService = services.find(service => service.id === activeService);
+  const currentIndex = services.findIndex(service => service.id === activeService);
 
-  const serviceStats = [
-    { number: "500+", label: "Projects Completed", icon: <FaCertificate /> },
-    { number: "50+", label: "Materials Available", icon: <FaLayerGroup /> },
-    { number: "99.8%", label: "Accuracy Rate", icon: <FaRuler /> },
-    { number: "24/7", label: "Production Capacity", icon: <FaClock /> }
-  ];
+  const nextService = () => {
+    const nextIndex = (currentIndex + 1) % services.length;
+    setActiveService(services[nextIndex].id);
+  };
 
-  const currentService = services.find(service => service.id === activeService);
+  const prevService = () => {
+    const prevIndex = (currentIndex - 1 + services.length) % services.length;
+    setActiveService(services[prevIndex].id);
+  };
+
+ 
 
   return (
     <div className="services-page">
       {/* Hero Section */}
       <section className="services-hero">
-        <div className="services-hero-content">
+        <div className="video-background">
+          <video 
+            ref={videoRef}
+            autoPlay 
+            loop 
+            muted 
+            playsInline
+            className="hero-video"
+          >
+            <source src="/assets/service_hero.mp4" type="video/mp4" />
+            Your browser does not support the video tag.
+          </video>
+          <div className="video-overlay"></div>
+          <div className="video-controls">
+            <button onClick={toggleVideoPlayback} className="video-control-btn">
+              {isVideoPlaying ? <FaPause /> : <FaPlay />}
+            </button>
+          </div>
+        </div>
+        <div className="hero-content">
           <h1>Manufacturing Services</h1>
-          <p>Professional 3D Printing, Laser Engraving, and CNC Machining services with precision and quality</p>
-          <div className="hero-stats">
-            {serviceStats.map((stat, index) => (
-              <div key={index} className="hero-stat">
-                <div className="stat-icon">{stat.icon}</div>
-                <div className="stat-number">{stat.number}</div>
-                <div className="stat-label">{stat.label}</div>
-              </div>
-            ))}
+          <p className="hero-subtitle">Transforming Your Innovative Ideas into High-Quality Physical Reality</p>
+        </div>
+      </section>
+
+      {/* CTA Section */}
+      <section className="services-cta">
+        <div className="container">
+          <div className="cta-content">
+            <h2>Ready to Start Your Project?</h2>
+            <p>Get in touch with our team for a free consultation</p>
+            <div className="cta-buttons">
+              <Link to="/contact-us" className="btn-primary">
+                Get Free Quote
+              </Link>
+            </div>
           </div>
         </div>
       </section>
 
-      {/* Service Navigation */}
-      <section className="service-navigation">
+      {/* Services Overview */}
+      <section className="services-overview">
         <div className="container">
-          <div className="service-tabs">
-            {services.map(service => (
-              <button
+          <div className="section-header">
+            <h2>Our Services</h2>
+            <p>From prototyping to production with cutting-edge technology</p>
+          </div>
+          
+          <div className="services-grid-overview">
+            {services.map((service, index) => (
+              <div 
                 key={service.id}
-                className={`service-tab ${activeService === service.id ? 'active' : ''}`}
-                onClick={() => {
-                  setActiveService(service.id);
-                  scrollToSection(service.id);
+                className={`service-overview-card ${activeService === service.id ? 'active' : ''}`}
+                onClick={() => setActiveService(service.id)}
+                style={{ 
+                  animationDelay: `${index * 0.1}s`,
+                  borderLeft: `4px solid ${service.color}`
                 }}
               >
-                <div className="tab-icon">{service.icon}</div>
-                <span>{service.title}</span>
-              </button>
+                <div className="service-icon" style={{ color: service.color }}>
+                  {service.icon}
+                </div>
+                <h3>{service.title}</h3>
+                <p>{service.description}</p>
+              </div>
             ))}
           </div>
+        </div>
+        <br />
+        {/* Guidance Text */}
+        <div className="service-guidance">
+          <FaMousePointer className="guidance-icon" />
+          <p>Click the above buttons to view details below</p>
         </div>
       </section>
 
       {/* Service Details */}
-      <section className="service-details">
+      <section className="service-details-section">
         <div className="container">
-          {services.map(service => (
-            <div
-              key={service.id}
-              ref={service.id === '3d-printing' ? printingRef : service.id === 'laser-engraving' ? laserRef : cncRef}
-              className={`service-section ${activeService === service.id ? 'active' : ''}`}
-              id={service.id}
-            >
+          <div className="service-navigation">
+            <button className="nav-arrow prev-arrow" onClick={prevService}>
+              <FaArrowLeft />
+            </button>
+            <div className="service-indicator">
+              {currentIndex + 1} / {services.length}
+            </div>
+            <button className="nav-arrow next-arrow" onClick={nextService}>
+              <FaArrowRight />
+            </button>
+          </div>
+
+          <div className="service-details-container">
+            <div className="service-main-content">
               <div className="service-header">
                 <div className="service-title-section">
-                  <div className="service-icon-large">{service.icon}</div>
+                  <div className="service-icon-large" style={{ color: selectedService.color }}>
+                    {selectedService.icon}
+                  </div>
                   <div>
-                    <h2>{service.title}</h2>
-                    <p className="service-subtitle">{service.subtitle}</p>
+                    <h2>{selectedService.title}</h2>
+                    <p className="service-description-full">{selectedService.fullDescription}</p>
                   </div>
                 </div>
               </div>
 
-              <div className="service-content">
-                <div className="service-overview">
-                  <div className="service-image">
-                    <img 
-                      src={service.image} 
-                      alt={service.title}
-                      onError={(e) => {
-                        e.target.src = `https://via.placeholder.com/800x500/667eea/ffffff?text=${encodeURIComponent(service.title)}`;
-                      }}
-                    />
-                  </div>
-                  <div className="service-description">
-                    <p>{service.description}</p>
-                    
-                    <div className="features-grid">
-                      <h3>Key Features</h3>
-                      <div className="features-list">
-                        {service.features.map((feature, index) => (
-                          <div key={index} className="feature-item">
-                            <FaCheck className="feature-icon" />
-                            <span>{feature}</span>
-                          </div>
-                        ))}
-                      </div>
-                    </div>
-                  </div>
-                </div>
-
-                <div className="service-specs-grid">
-                  <div className="specs-card">
-                    <h3>Available Materials</h3>
-                    <div className="materials-list">
-                      {service.materials.map((material, index) => (
-                        <span key={index} className="material-tag">{material}</span>
-                      ))}
-                    </div>
-                  </div>
-
-                  <div className="specs-card">
-                    <h3>Common Applications</h3>
-                    <div className="applications-list">
-                      {service.applications.map((application, index) => (
-                        <span key={index} className="application-tag">{application}</span>
-                      ))}
-                    </div>
-                  </div>
-
-                  <div className="specs-card">
-                    <h3>Technical Specifications</h3>
-                    <div className="specs-list">
-                      {Object.entries(service.specifications).map(([key, value], index) => (
-                        <div key={index} className="spec-item">
-                          <span className="spec-key">{key}:</span>
-                          <span className="spec-value">{value}</span>
-                        </div>
-                      ))}
-                    </div>
-                  </div>
-                </div>
-
-                <div className="process-section">
-                  <h3>Our Process</h3>
-                  <div className="process-timeline">
-                    {service.process.map(step => (
-                      <div key={step.step} className="process-step">
-                        <div className="step-number">{step.step}</div>
-                        <div className="step-content">
-                          <h4>{step.title}</h4>
-                          <p>{step.description}</p>
-                        </div>
+              <div className="service-content-grid">
+                <div className="features-section">
+                  <h3>Key Features</h3>
+                  <div className="features-list">
+                    {selectedService.features.map((feature, index) => (
+                      <div key={index} className="feature-item">
+                        <FaCheck className="check-icon" style={{ color: selectedService.color }} />
+                        <span>{feature}</span>
                       </div>
                     ))}
                   </div>
                 </div>
 
-                <div className="service-cta">
-                  <div className="cta-content">
-                    <h3>Ready to Start Your {service.title} Project?</h3>
-                    <p>Get an instant quote or schedule a consultation with our experts</p>
-                    <div className="cta-buttons">
-                      <button className="btn-primary">
-                        Get Instant Quote <FaArrowRight />
-                      </button>
-                      <button className="btn-outline">
-                        Schedule Consultation
-                      </button>
-                    </div>
+                <div className="specifications-section">
+                  <h3>Technical Specifications</h3>
+                  <div className="specs-grid">
+                    {Object.entries(selectedService.specifications).map(([key, value], index) => (
+                      <div key={index} className="spec-item">
+                        <span className="spec-key">{key}</span>
+                        <span className="spec-value">{value}</span>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+
+                <div className="applications-section">
+                  <h3>Common Applications</h3>
+                  <div className="applications-tags">
+                    {selectedService.applications.map((application, index) => (
+                      <span key={index} className="application-tag">
+                        {application}
+                      </span>
+                    ))}
                   </div>
                 </div>
               </div>
             </div>
-          ))}
-        </div>
-      </section>
 
-      {/* Global CTA Section */}
-      <section className="global-cta">
-        <div className="container">
-          <div className="cta-content">
-            <h2>Not Sure Which Service You Need?</h2>
-            <p>Our experts will help you choose the right manufacturing solution for your project</p>
-            <div className="cta-buttons">
-              <button className="cta-btn-primary">
-                Contact Our Team <FaHeadset />
-              </button>
-              <button className="cta-btn-secondary">
-                View Portfolio
-              </button>
+            <div className="service-image-sidebar">
+              <div className="service-image-container">
+                <img 
+                  src={selectedService.image} 
+                  alt={selectedService.title}
+                  className="service-detail-image"
+                  onError={(e) => {
+                    e.target.src = `https://via.placeholder.com/500x400/667eea/ffffff?text=${encodeURIComponent(selectedService.title)}`;
+                  }}
+                />
+                <div className="image-overlay" style={{ background: selectedService.gradient }}></div>
+              </div>
             </div>
           </div>
         </div>
       </section>
+
+      <Footer />
+                  
+      {/* Scroll to Top Button */}
+      {showScrollTop && (
+        <button 
+          className="scroll-to-top"
+          onClick={scrollToTop}
+          aria-label="Scroll to top"
+        >
+          <FaArrowUp />
+        </button>
+      )}
     </div>
   );
 };

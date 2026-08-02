@@ -1,31 +1,24 @@
 import React, { useState, useEffect, useRef } from 'react';
 import { useLocation } from 'react-router-dom';
 import './RnD.css';
+import Footer from '../../components/Footer/Footer';
 import { 
   FaRobot,
-  FaDrone,
   FaSatellite,
-  FaMicrochip,
-  FaCode,
-  FaBrain,
   FaArrowLeft,
   FaArrowRight,
-  FaUsers,
-  FaCalendarAlt,
-  FaChartLine,
   FaLightbulb,
   FaCogs,
   FaShieldAlt,
   FaNetworkWired,
-  FaMobileAlt,
-  FaCloud
+  FaPlane
 } from 'react-icons/fa';
 
 const RnD = () => {
   const location = useLocation();
   const [currentProject, setCurrentProject] = useState(0);
   const [isAnimating, setIsAnimating] = useState(false);
-  const carouselRef = useRef(null);
+  const videoRef = useRef(null);
 
   // Scroll to section when hash is present in URL
   useEffect(() => {
@@ -42,177 +35,87 @@ const RnD = () => {
     }
   }, [location]);
 
+  // Auto-play video when component mounts
+  useEffect(() => {
+    if (videoRef.current) {
+      videoRef.current.play().catch(error => {
+        console.log('Auto-play prevented:', error);
+        // Fallback: let user start the video manually
+      });
+    }
+  }, []);
+
   const rndProjects = [
     {
-      id: 'drone-docking',
-      title: 'Autonomous Drone Docking System',
-      subtitle: 'Revolutionizing drone operations with autonomous charging and docking',
-   
-      description: 'Developing a fully autonomous drone docking system that enables continuous operations through automated charging, data transfer, and maintenance. This system allows drones to operate 24/7 without human intervention.',
-      image: '/assets/rnd/drone-docking.jpg',
-      progress: 85,
-      status: 'In Development',
-      timeline: '12 months',
-      team: '8 Researchers',
-      budget: '$500K',
-      technologies: ['Computer Vision', 'AI Navigation', 'Wireless Charging', 'IoT Sensors'],
-      milestones: [
-        { phase: 'Phase 1', progress: 100, description: 'Concept Design & Feasibility Study' },
-        { phase: 'Phase 2', progress: 100, description: 'Prototype Development' },
-        { phase: 'Phase 3', progress: 85, description: 'Autonomous Navigation System' },
-        { phase: 'Phase 4', progress: 60, description: 'Wireless Charging Integration' },
-        { phase: 'Phase 5', progress: 30, description: 'Field Testing & Optimization' }
-      ],
+      id: 'aerial-ground-robot',
+      title: 'Aerial-Ground Integrated Robotic System',
+      subtitle: 'Hybrid drone and ground robot for complex environment navigation',
+      icon: <FaPlane />,
+      description: 'Developing an innovative robotic system that seamlessly integrates aerial and ground capabilities. This hybrid platform can fly over obstacles and drive through tight spaces, making it ideal for search and rescue, inspection, and surveillance missions in complex environments.',
+      image: '/assets/rnd/aerial-ground-robot.jpg',
+      status: 'Prototype Phase',
+      technologies: ['Computer Vision', 'Sensor Fusion', 'Autonomous Navigation', 'Wireless Communication'],
       challenges: [
-        'Precision landing in adverse weather conditions',
-        'Battery technology limitations',
-        'Regulatory compliance for autonomous operations'
+        'Seamless transition between aerial and ground modes',
+        'Battery life optimization for multi-modal operation',
+        'Real-time environment mapping and obstacle avoidance'
       ],
       innovations: [
-        'AI-powered obstacle avoidance',
-        'Multi-sensor fusion for precision landing',
-        'Self-diagnostic maintenance system'
-      ],
-      impact: 'Expected to reduce operational costs by 60% and enable 24/7 drone operations'
+        'Proprietary transition mechanism between flight and ground movement',
+        'AI-based path planning for optimal mode selection',
+        'Lightweight composite materials for enhanced durability'
+      ]
     },
     {
-      id: 'educational-robotics',
-      title: 'Modular Educational Robotics Platform',
-      subtitle: 'Creating accessible robotics education tools for all age groups',
+      id: 'robotic-arm',
+      title: 'Robotic Arm System with AI Integration',
+      subtitle: 'Intelligent robotic arm with advanced computer vision and learning capabilities',
       icon: <FaRobot />,
-      description: 'Building a modular, affordable robotics platform that makes STEM education accessible to students worldwide. The platform supports various programming languages and hardware configurations.',
-      image: '/assets/rnd/educational-robotics.jpg',
-      progress: 90,
-      status: 'Testing Phase',
-      timeline: '18 months',
-      team: '12 Researchers',
-      budget: '$350K',
-      technologies: ['Modular Design', 'Block Programming', 'Python SDK', 'Cloud Platform'],
-      milestones: [
-        { phase: 'Phase 1', progress: 100, description: 'Hardware Design & Prototyping' },
-        { phase: 'Phase 2', progress: 100, description: 'Software Framework Development' },
-        { phase: 'Phase 3', progress: 90, description: 'Curriculum Integration' },
-        { phase: 'Phase 4', progress: 75, description: 'Pilot Testing in Schools' },
-        { phase: 'Phase 5', progress: 40, description: 'Mass Production Planning' }
-      ],
+      description: 'Creating a next-generation robotic arm system that combines precision mechanics with artificial intelligence. The system can learn from demonstrations, adapt to new tasks, and work safely alongside humans in industrial and research environments.',
+      image: '/assets/rnd/robotic-arm.jpg',
+      status: 'Development Phase',
+      technologies: ['Machine Learning', 'Computer Vision', 'Force Feedback', 'ROS 2'],
       challenges: [
-        'Cost optimization for mass production',
-        'Age-appropriate interface design',
-        'Teacher training and support materials'
+        'High-precision motion control under varying payload conditions',
+        'Real-time object recognition and grasping strategy adaptation',
+        'Safe human-robot collaboration in dynamic environments'
       ],
       innovations: [
-        'Plug-and-play modular components',
-        'Cross-platform compatibility',
-        'Real-time collaboration features'
-      ],
-      impact: 'Targeting 10,000+ students in first year, reducing robotics education costs by 70%'
+        'Imitation learning from human demonstrations',
+        'Adaptive grip force control for fragile objects',
+        'Predictive collision avoidance system'
+      ]
     },
     {
-      id: 'satellite-tech',
-      title: 'DIY Satellite Technology Kit',
-      subtitle: 'Democratizing space technology through educational satellite kits',
+      id: 'nano-satellite',
+      title: 'Nano-Satellite Educational Kit Development',
+      subtitle: 'Democratizing space technology through accessible educational platforms',
       icon: <FaSatellite />,
-      description: 'Developing affordable, educational satellite kits that allow students and researchers to conduct real space experiments. The kits include ground station software and launch coordination services.',
-      image: '/assets/rnd/satellite-tech.jpg',
-      progress: 70,
-      status: 'Development Phase',
-      timeline: '24 months',
-      team: '10 Researchers',
-      budget: '$750K',
-      technologies: ['CubeSat Design', 'Radio Communication', 'Data Processing', 'Orbital Mechanics'],
-      milestones: [
-        { phase: 'Phase 1', progress: 100, description: 'Core Satellite Architecture' },
-        { phase: 'Phase 2', progress: 100, description: 'Communication System Design' },
-        { phase: 'Phase 3', progress: 70, description: 'Ground Station Development' },
-        { phase: 'Phase 4', progress: 45, description: 'Educational Materials Creation' },
-        { phase: 'Phase 5', progress: 20, description: 'Regulatory Compliance & Testing' }
-      ],
+      description: 'Developing an affordable, comprehensive nano-satellite kit that enables students and researchers to design, build, and operate their own satellite missions. The kit includes hardware, software, and educational materials for hands-on space technology learning.',
+      image: '/assets/rnd/nano-satellite.png',
+      status: 'Testing Phase',
+      technologies: ['CubeSat Standards', 'Radio Communication', 'Data Processing', 'Orbital Mechanics'],
       challenges: [
-        'Miniaturization of satellite components',
-        'Regulatory approval for launch',
-        'Data transmission reliability'
+        'Miniaturization of satellite subsystems while maintaining functionality',
+        'Ensuring reliability in space environment conditions',
+        'Developing intuitive educational interface for diverse user groups'
       ],
       innovations: [
-        'Modular payload system',
-        'Web-based ground station interface',
-        'Open-source mission control software'
-      ],
-      impact: 'Making satellite technology accessible to 500+ educational institutions globally'
-    },
-    {
-      id: 'ai-robotics',
-      title: 'AI-Powered Industrial Robotics',
-      subtitle: 'Next-generation industrial automation with machine learning',
-      icon: <FaBrain />,
-      description: 'Creating intelligent robotic systems that can learn from their environment and adapt to changing conditions in industrial settings. This reduces setup time and increases flexibility.',
-      image: '/assets/rnd/ai-robotics.jpg',
-      progress: 65,
-      status: 'Research Phase',
-      timeline: '36 months',
-      team: '15 Researchers',
-      budget: '$1.2M',
-      technologies: ['Machine Learning', 'Computer Vision', 'Reinforcement Learning', 'Edge Computing'],
-      milestones: [
-        { phase: 'Phase 1', progress: 100, description: 'AI Framework Development' },
-        { phase: 'Phase 2', progress: 85, description: 'Sensor Integration & Data Collection' },
-        { phase: 'Phase 3', progress: 65, description: 'Learning Algorithms Implementation' },
-        { phase: 'Phase 4', progress: 35, description: 'Industrial Environment Testing' },
-        { phase: 'Phase 5', progress: 10, description: 'Commercial Product Development' }
-      ],
-      challenges: [
-        'Real-time decision making in dynamic environments',
-        'Safety assurance with learning systems',
-        'Integration with existing industrial infrastructure'
-      ],
-      innovations: [
-        'Transfer learning between different tasks',
-        'Human-robot collaboration intelligence',
-        'Predictive maintenance capabilities'
-      ],
-      impact: 'Expected to reduce industrial automation setup time by 80% and increase flexibility'
-    },
-    {
-      id: 'iot-platform',
-      title: 'Unified IoT Platform',
-      subtitle: 'Comprehensive IoT solution for smart cities and industries',
-      icon: <FaNetworkWired />,
-      description: 'Developing a unified IoT platform that seamlessly connects various devices, sensors, and systems for smart city and industrial applications. The platform provides real-time analytics and predictive insights.',
-      image: '/assets/rnd/iot-platform.jpg',
-      progress: 55,
-      status: 'Development Phase',
-      timeline: '30 months',
-      team: '14 Researchers',
-      budget: '$900K',
-      technologies: ['Edge Computing', 'Cloud Architecture', 'Data Analytics', '5G Integration'],
-      milestones: [
-        { phase: 'Phase 1', progress: 100, description: 'Platform Architecture Design' },
-        { phase: 'Phase 2', progress: 80, description: 'Core Platform Development' },
-        { phase: 'Phase 3', progress: 55, description: 'Sensor Network Integration' },
-        { phase: 'Phase 4', progress: 25, description: 'Analytics Engine Development' },
-        { phase: 'Phase 5', progress: 10, description: 'Pilot Deployment' }
-      ],
-      challenges: [
-        'Interoperability between different IoT protocols',
-        'Data security and privacy concerns',
-        'Scalability for city-wide deployment'
-      ],
-      innovations: [
-        'Unified protocol translation layer',
-        'Edge AI for real-time processing',
-        'Blockchain-based security framework'
-      ],
-      impact: 'Targeting 50% reduction in smart city implementation costs and 30% energy savings'
+        'Modular design allowing customizable mission configurations',
+        'Web-based mission control and data visualization platform',
+        'Open-source software stack for extended community development'
+      ]
     }
   ];
 
   // Auto-advance carousel
   useEffect(() => {
     const interval = setInterval(() => {
-      handleNextProject();
+      setCurrentProject(prev => prev === rndProjects.length - 1 ? 0 : prev + 1);
     }, 8000);
 
     return () => clearInterval(interval);
-  }, [currentProject]);
+  }, [rndProjects.length]);
 
   const handleNextProject = () => {
     if (isAnimating) return;
@@ -222,7 +125,7 @@ const RnD = () => {
       prev === rndProjects.length - 1 ? 0 : prev + 1
     );
     
-    setTimeout(() => setIsAnimating(false), 700);
+    setTimeout(() => setIsAnimating(false), 500);
   };
 
   const handlePrevProject = () => {
@@ -233,7 +136,7 @@ const RnD = () => {
       prev === 0 ? rndProjects.length - 1 : prev - 1
     );
     
-    setTimeout(() => setIsAnimating(false), 700);
+    setTimeout(() => setIsAnimating(false), 500);
   };
 
   const goToProject = (index) => {
@@ -242,7 +145,7 @@ const RnD = () => {
     setIsAnimating(true);
     setCurrentProject(index);
     
-    setTimeout(() => setIsAnimating(false), 700);
+    setTimeout(() => setIsAnimating(false), 500);
   };
 
   const currentProjectData = rndProjects[currentProject];
@@ -253,187 +156,59 @@ const RnD = () => {
       <section className="rnd-hero">
         <div className="rnd-hero-content">
           <h1>Research & Development</h1>
-          <p>Pushing the boundaries of technology through innovation and cutting-edge research</p>
-          <div className="rnd-stats-overview">
-            <div className="rnd-stat">
-              <div className="stat-number">{rndProjects.length}+</div>
-              <div className="stat-label">Active Projects</div>
+          <p>Pioneering innovative solutions through cutting-edge research and advanced technology development</p>
+        </div>
+      </section>
+
+      {/* Video Demo Section */}
+      <section className="rnd-video-section">
+        <div className="container">
+          <div className="video-demo-container">
+            <div className="video-wrapper">
+              <video 
+                ref={videoRef}
+                className="rnd-demo-video"
+                autoPlay
+                muted
+                loop
+                playsInline
+                controls
+              >
+                <source src="/videos/testing-demo.mp4" type="video/mp4" />
+                Your browser does not support the video tag.
+              </video>
             </div>
-            <div className="rnd-stat">
-              <div className="stat-number">50+</div>
-              <div className="stat-label">Researchers</div>
-            </div>
-            <div className="rnd-stat">
-              <div className="stat-number">$3M+</div>
-              <div className="stat-label">R&D Investment</div>
-            </div>
-            <div className="rnd-stat">
-              <div className="stat-number">15+</div>
-              <div className="stat-label">Patents Filed</div>
+            <div className="video-caption">
+              <p>Testing and development footage from our R&D laboratory showcasing prototype functionality and performance validation.</p>
             </div>
           </div>
         </div>
       </section>
 
-      {/* Project Carousel */}
-      <section className="project-carousel-section">
+      {/* R&D Capabilities */}
+      <section className="capabilities-section">
         <div className="container">
-          <div className="carousel-header">
-            <h2>Our R&D Projects</h2>
-            <p>Exploring the future of technology through innovative research</p>
-          </div>
-
-          <div 
-            className="project-carousel"
-            ref={carouselRef}
-          >
-            <div className={`carousel-track ${isAnimating ? 'animating' : ''}`}>
-              <div className="project-slide active" id={currentProjectData.id}>
-                <div className="project-content">
-                  <div className="project-info">
-                    <div className="project-header">
-                      <div className="project-icon">{currentProjectData.icon}</div>
-                      <div>
-                        <h3>{currentProjectData.title}</h3>
-                        <p className="project-subtitle">{currentProjectData.subtitle}</p>
-                      </div>
-                    </div>
-
-                    <div className="project-description">
-                      <p>{currentProjectData.description}</p>
-                    </div>
-
-                    <div className="project-details-grid">
-                      <div className="detail-item">
-                        <span className="detail-label">Status</span>
-                        <span className="detail-value status-badge">{currentProjectData.status}</span>
-                      </div>
-                      <div className="detail-item">
-                        <span className="detail-label">Timeline</span>
-                        <span className="detail-value">{currentProjectData.timeline}</span>
-                      </div>
-                      <div className="detail-item">
-                        <span className="detail-label">Team Size</span>
-                        <span className="detail-value">{currentProjectData.team}</span>
-                      </div>
-                      <div className="detail-item">
-                        <span className="detail-label">Budget</span>
-                        <span className="detail-value">{currentProjectData.budget}</span>
-                      </div>
-                    </div>
-
-                    {/* Main Progress Bar */}
-                    <div className="main-progress-section">
-                      <div className="progress-header">
-                        <span>Overall Progress</span>
-                        <span className="progress-percentage">{currentProjectData.progress}%</span>
-                      </div>
-                      <div className="progress-bar">
-                        <div 
-                          className="progress-fill" 
-                          style={{ width: `${currentProjectData.progress}%` }}
-                        ></div>
-                      </div>
-                    </div>
-
-                    {/* Milestones Progress */}
-                    <div className="milestones-section">
-                      <h4>Project Milestones</h4>
-                      <div className="milestones-list">
-                        {currentProjectData.milestones.map((milestone, index) => (
-                          <div key={index} className="milestone-item">
-                            <div className="milestone-header">
-                              <span className="milestone-phase">{milestone.phase}</span>
-                              <span className="milestone-progress">{milestone.progress}%</span>
-                            </div>
-                            <div className="milestone-progress-bar">
-                              <div 
-                                className="milestone-fill" 
-                                style={{ width: `${milestone.progress}%` }}
-                              ></div>
-                            </div>
-                            <p className="milestone-description">{milestone.description}</p>
-                          </div>
-                        ))}
-                      </div>
-                    </div>
-                  </div>
-
-                  <div className="project-sidebar">
-                    <div className="project-image">
-                      <img 
-                        src={currentProjectData.image} 
-                        alt={currentProjectData.title}
-                        onError={(e) => {
-                          e.target.src = `https://via.placeholder.com/600x400/667eea/ffffff?text=${encodeURIComponent(currentProjectData.title)}`;
-                        }}
-                      />
-                    </div>
-
-                    <div className="technologies-section">
-                      <h4>Technologies Used</h4>
-                      <div className="technologies-list">
-                        {currentProjectData.technologies.map((tech, index) => (
-                          <span key={index} className="tech-tag">{tech}</span>
-                        ))}
-                      </div>
-                    </div>
-
-                    <div className="challenges-section">
-                      <h4>Key Challenges</h4>
-                      <ul className="challenges-list">
-                        {currentProjectData.challenges.map((challenge, index) => (
-                          <li key={index}>{challenge}</li>
-                        ))}
-                      </ul>
-                    </div>
-
-                    <div className="innovations-section">
-                      <h4>Key Innovations</h4>
-                      <ul className="innovations-list">
-                        {currentProjectData.innovations.map((innovation, index) => (
-                          <li key={index}>
-                            <FaLightbulb className="innovation-icon" />
-                            {innovation}
-                          </li>
-                        ))}
-                      </ul>
-                    </div>
-
-                    <div className="impact-section">
-                      <h4>Expected Impact</h4>
-                      <p className="impact-text">{currentProjectData.impact}</p>
-                    </div>
-                  </div>
-                </div>
-              </div>
+          <h2>Our R&D Capabilities</h2>
+          <div className="capabilities-grid">
+            <div className="capability-card">
+              <FaNetworkWired className="capability-icon" />
+              <h3>Robotics & Automation</h3>
+              <p>Advanced robotic systems, autonomous navigation, and intelligent automation solutions</p>
             </div>
-
-            {/* Navigation Controls */}
-            <button className="carousel-nav carousel-prev" onClick={handlePrevProject}>
-              <FaArrowLeft />
-            </button>
-            <button className="carousel-nav carousel-next" onClick={handleNextProject}>
-              <FaArrowRight />
-            </button>
-
-            {/* Project Indicators */}
-            <div className="project-indicators">
-              {rndProjects.map((project, index) => (
-                <button
-                  key={project.id}
-                  className={`indicator ${index === currentProject ? 'active' : ''}`}
-                  onClick={() => goToProject(index)}
-                >
-                  <div className="indicator-progress">
-                    <div 
-                      className="indicator-fill" 
-                      style={{ width: `${project.progress}%` }}
-                    ></div>
-                  </div>
-                  <span className="indicator-title">{project.title}</span>
-                </button>
-              ))}
+            <div className="capability-card">
+              <FaCogs className="capability-icon" />
+              <h3>Hardware Prototyping</h3>
+              <p>Rapid prototyping, PCB design, embedded systems, and mechanical engineering</p>
+            </div>
+            <div className="capability-card">
+              <FaShieldAlt className="capability-icon" />
+              <h3>AI Integration</h3>
+              <p>Machine learning, computer vision, and intelligent system development</p>
+            </div>
+            <div className="capability-card">
+              <FaSatellite className="capability-icon" />
+              <h3>Space Technology</h3>
+              <p>Satellite systems, communication technology, and space mission development</p>
             </div>
           </div>
         </div>
@@ -442,7 +217,7 @@ const RnD = () => {
       {/* All Projects Overview */}
       <section className="all-projects-section">
         <div className="container">
-          <h2>All R&D Projects</h2>
+          <h2>Our R&D Projects</h2>
           <div className="projects-grid">
             {rndProjects.map((project, index) => (
               <div 
@@ -450,7 +225,7 @@ const RnD = () => {
                 className="project-card"
                 onClick={() => {
                   goToProject(index);
-                  document.querySelector('.project-carousel-section').scrollIntoView({ 
+                  document.querySelector('.project-details-section').scrollIntoView({ 
                     behavior: 'smooth' 
                   });
                 }}
@@ -460,30 +235,9 @@ const RnD = () => {
                   <div className="project-card-status">{project.status}</div>
                 </div>
                 <h3>{project.title}</h3>
-                <p>{project.description.substring(0, 120)}...</p>
+                <p>{project.description.substring(0, 100)}...</p>
                 
-                <div className="project-card-progress">
-                  <div className="progress-info">
-                    <span>Progress</span>
-                    <span>{project.progress}%</span>
-                  </div>
-                  <div className="progress-bar">
-                    <div 
-                      className="progress-fill" 
-                      style={{ width: `${project.progress}%` }}
-                    ></div>
-                  </div>
-                </div>
-
                 <div className="project-card-details">
-                  <div className="detail">
-                    <FaUsers className="detail-icon" />
-                    <span>{project.team}</span>
-                  </div>
-                  <div className="detail">
-                    <FaCalendarAlt className="detail-icon" />
-                    <span>{project.timeline}</span>
-                  </div>
                 </div>
 
                 <button className="view-project-btn">
@@ -495,34 +249,101 @@ const RnD = () => {
         </div>
       </section>
 
-      {/* R&D Capabilities */}
-      <section className="capabilities-section">
+      {/* Project Details Section */}
+      <section className="project-details-section">
         <div className="container">
-          <h2>Our R&D Capabilities</h2>
-          <div className="capabilities-grid">
-            <div className="capability-card">
-              <FaCode className="capability-icon" />
-              <h3>Software Development</h3>
-              <p>Advanced algorithms, AI/ML systems, and robust software architecture</p>
+          <div className="project-navigation">
+            <button className="nav-arrow prev-arrow" onClick={handlePrevProject}>
+              <FaArrowLeft />
+            </button>
+            <div className="project-indicator">
+              {currentProject + 1} / {rndProjects.length}
             </div>
-            <div className="capability-card">
-              <FaCogs className="capability-icon" />
-              <h3>Hardware Engineering</h3>
-              <p>PCB design, embedded systems, and mechanical prototyping</p>
+            <button className="nav-arrow next-arrow" onClick={handleNextProject}>
+              <FaArrowRight />
+            </button>
+          </div>
+
+          <div className="project-details-container">
+            <div className="project-main-content">
+              <div className="project-header">
+                <div className="project-title-section">
+                  <div className="project-icon-large">
+                    {currentProjectData.icon}
+                  </div>
+                  <div>
+                    <h2>{currentProjectData.title}</h2>
+                    <p className="project-subtitle">{currentProjectData.subtitle}</p>
+                    <p className="project-description-full">{currentProjectData.description}</p>
+                  </div>
+                </div>
+              </div>
+
+              <div className="project-content-grid">
+                <div className="status-section">
+                  <h3>Project Status</h3>
+                  <div className="status-info">
+                    <div className="status-badge">{currentProjectData.status}</div>
+                    <div className="status-details">
+
+                    </div>
+                  </div>
+                </div>
+
+                <div className="technologies-section">
+                  <h3>Technologies Used</h3>
+                  <div className="technologies-grid">
+                    {currentProjectData.technologies.map((tech, index) => (
+                      <div key={index} className="tech-item">
+                        {tech}
+                      </div>
+                    ))}
+                  </div>
+                </div>
+
+                <div className="challenges-section">
+                  <h3>Key Challenges</h3>
+                  <div className="challenges-list">
+                    {currentProjectData.challenges.map((challenge, index) => (
+                      <div key={index} className="challenge-item">
+                        <div className="challenge-number">{index + 1}</div>
+                        <span>{challenge}</span>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+
+                <div className="innovations-section">
+                  <h3>Key Innovations</h3>
+                  <div className="innovations-list">
+                    {currentProjectData.innovations.map((innovation, index) => (
+                      <div key={index} className="innovation-item">
+                        <FaLightbulb className="innovation-icon" />
+                        <span>{innovation}</span>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+              </div>
             </div>
-            <div className="capability-card">
-              <FaBrain className="capability-icon" />
-              <h3>AI & Machine Learning</h3>
-              <p>Computer vision, natural language processing, and predictive analytics</p>
-            </div>
-            <div className="capability-card">
-              <FaShieldAlt className="capability-icon" />
-              <h3>Testing & Validation</h3>
-              <p>Rigorous testing protocols and quality assurance processes</p>
+
+            <div className="project-image-sidebar">
+              <div className="project-image-container">
+                <img 
+                  src={currentProjectData.image} 
+                  alt={currentProjectData.title}
+                  className="project-detail-image"
+                  onError={(e) => {
+                    e.target.src = `https://via.placeholder.com/600x800/667eea/ffffff?text=${encodeURIComponent(currentProjectData.title)}`;
+                  }}
+                />
+              </div>
             </div>
           </div>
         </div>
       </section>
+
+      <Footer />
     </div>
   );
 };

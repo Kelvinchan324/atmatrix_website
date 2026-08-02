@@ -13,10 +13,15 @@
 
 # misc
 .DS_Store
-.env.local
-.env.development.local
-.env.test.local
-.env.production.local
+Thumbs.db
+.vscode/
+.idea/
+.env
+.env.*
+!.env.example
+
+# Accidental nested repository created during GitHub setup
+/atmatrix_website/
 
 npm-debug.log*
 yarn-debug.log*

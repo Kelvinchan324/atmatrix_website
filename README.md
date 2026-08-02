@@ -1,70 +1,43 @@
-# Getting Started with Create React App
+# A.T.Matrix website
 
-This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
+The public website for A.T.Matrix, a Hong Kong STEAM education and robotics company. The site presents our courses, engineering services, research projects, team, and contact information.
 
-## Available Scripts
+## Requirements
 
-In the project directory, you can run:
+- Node.js 20 LTS
+- npm 10 or later
 
-### `npm start`
+## Local development
 
-Runs the app in the development mode.\
-Open [http://localhost:3000](http://localhost:3000) to view it in your browser.
+1. Clone the repository.
+2. Run `npm ci` to install the exact dependency versions in `package-lock.json`.
+3. Run `npm start`.
+4. Open `http://localhost:3000`.
 
-The page will reload when you make changes.\
-You may also see any lint errors in the console.
+## Quality checks
 
-### `npm test`
+- `npm run build` creates an optimized production build in `build/`.
+- `npm run test:ci` runs the non-interactive test suite.
 
-Launches the test runner in the interactive watch mode.\
-See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more information.
+GitHub Actions runs both checks for every pull request and for pushes to `master` or `main`.
 
-### `npm run build`
+## Project structure
 
-Builds the app for production to the `build` folder.\
-It correctly bundles React in production mode and optimizes the build for the best performance.
+- `src/components/` contains shared layout and home-page components.
+- `src/pages/` contains route-level pages.
+- `public/assets/` contains images and page videos.
+- `public/videos/` contains the video gallery and its metadata.
 
-The build is minified and the filenames include the hashes.\
-Your app is ready to be deployed!
+## Working together
 
-See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
+Create a branch for each change, keep commits focused, and open a pull request for review. See [CONTRIBUTING.md](CONTRIBUTING.md) for the recommended workflow.
 
-### `npm run eject`
+Do not commit passwords, API keys, `.env` files, `node_modules/`, or the generated `build/` folder. If the site later needs environment variables, document safe placeholder names in `.env.example` and store real values in the deployment platform or GitHub Actions secrets.
 
-**Note: this is a one-way operation. Once you `eject`, you can't go back!**
+## Deployment note
 
-If you aren't satisfied with the build tool and configuration choices, you can `eject` at any time. This command will remove the single build dependency from your project.
+This is a client-side React application using `BrowserRouter`. The production host must serve `index.html` for unknown routes so that direct visits such as `/services` work. If deploying under a repository subpath instead of a custom domain, configure the app's base path before deployment.
 
-Instead, it will copy all the configuration files and the transitive dependencies (webpack, Babel, ESLint, etc) right into your project so you have full control over them. All of the commands except `eject` will still work, but they will point to the copied scripts so you can tweak them. At this point you're on your own.
+## Ownership
 
-You don't have to ever use `eject`. The curated feature set is suitable for small and middle deployments, and you shouldn't feel obligated to use this feature. However we understand that this tool wouldn't be useful if you couldn't customize it when you are ready for it.
-
-## Learn More
-
-You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).
-
-To learn React, check out the [React documentation](https://reactjs.org/).
-
-### Code Splitting
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/code-splitting](https://facebook.github.io/create-react-app/docs/code-splitting)
-
-### Analyzing the Bundle Size
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size](https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size)
-
-### Making a Progressive Web App
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app](https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app)
-
-### Advanced Configuration
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/advanced-configuration](https://facebook.github.io/create-react-app/docs/advanced-configuration)
-
-### Deployment
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/deployment](https://facebook.github.io/create-react-app/docs/deployment)
-
-### `npm run build` fails to minify
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify](https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify)
+Copyright A.T.Matrix. No open-source license has been granted. Add a license only after the partners agree how outside parties may reuse the code.

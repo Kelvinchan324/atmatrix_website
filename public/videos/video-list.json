@@ -1,0 +1,32 @@
+{
+  "videos": [
+    {
+      "id": 1,
+      "title": "Aerial-Ground Robot concept Demo",
+      "description": "Demonstration of our Aerial-Ground Robot",
+      "filename": "demo_video.mp4",
+      "thumbnail": "blender_AG.png",
+      "duration": "0:18",
+      "category": "rnd"
+    },
+    {
+      "id": 2,
+      "title": "Robots in action",
+      "description": "Our Aerial-Ground Robots & Robotic Arms",
+      "filename": "testing-demo.mp4",
+      "thumbnail": "real_AG.png",
+      "duration": "0:41",
+      "category": "rnd"
+    },
+    {
+      "id": 3,
+      "title": "Dual 6 axis Robotic Arms teleoperation",
+      "description": "Teleoperation of dual 6 axis robotic arms",
+      "filename": "dual_arm.mp4",
+      "thumbnail": "dual_arm.png",
+      "duration": "0:11",
+      "category": "rnd"
+    }
+    
+  ]
+}

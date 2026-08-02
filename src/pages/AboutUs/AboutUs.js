@@ -1,208 +1,236 @@
-import React from 'react';
+import React, { useState, useEffect } from 'react'; // Added useState and useEffect imports
 import './AboutUs.css';
-import { FaLinkedin, FaTwitter, FaEnvelope, FaRocket, FaLightbulb, FaUsers, FaGlobe } from 'react-icons/fa';
+import Footer from '../../components/Footer/Footer';
+import { FaArrowUp, FaAward } from 'react-icons/fa';
 
 const AboutUs = () => {
+  const [showScrollTop, setShowScrollTop] = useState(false); // Added useState
+
+  // Scroll functionality
+  useEffect(() => {
+    const handleScroll = () => {
+      if (window.scrollY > 400) {
+        setShowScrollTop(true);
+      } else {
+        setShowScrollTop(false);
+      }
+    };
+
+    window.addEventListener('scroll', handleScroll);
+    return () => window.removeEventListener('scroll', handleScroll);
+  }, []);
+
+  const scrollToTop = () => {
+    window.scrollTo({
+      top: 0,
+      behavior: 'smooth'
+    });
+  };
+
+  const companyInfo = {
+    values: [
+      "Innovation through hands-on learning",
+      "Collaboration across disciplines",
+    ]
+  };
+
   const teamMembers = [
-    {
+    {   
       id: 1,
-      name: "Dr. Sarah Chen",
-      position: "CEO & Founder",
-      bio: "Former NASA engineer with 15+ years in aerospace technology and robotics. Passionate about making advanced technology accessible to everyone.",
-      image: "/assets/team/sarah-chen.jpg",
-      linkedin: "https://linkedin.com/in/sarahchen",
-      email: "sarah@atmatrix.com"
+      name: "CHUM",
+      role: "Chief Executive Officer",
+      bio: "Creative educator and designer with 5+ years experience in the creative industry. Founder of Chum Studio Limited, working with major clients including HKEX, Tuen Mun District Council, Tunlees Jewellery, Sundick Watch, Shansum, and Riscel. Passionate about bridging the gap between art, design, and technology education.",
+      education: [
+        "BA(CCA) & BEd(VA) - The Education University of Hong Kong",
+        "Associate Degree in Visual Communication Design - Hong Kong Polytechnic University"
+      ],
+      expertise: ["STEAM Education", "Design Thinking", "Business Development", "Creative Direction"],
+      achievements: [
+        "Founded successful design studio",
+        "Worked with major corporate and government clients",
+        "Developed innovative educational approaches"
+      ],
+      quote: "Bridging the gap between art, design, and technology education to create meaningful learning experiences.",
+      image: "/assets/team/chum.jpeg",
     },
     {
       id: 2,
-      name: "Michael Rodriguez",
-      position: "Chief Technology Officer",
-      bio: "Expert in autonomous systems and machine learning. Previously led AI research at leading tech companies.",
-      image: "/assets/team/michael-rodriguez.jpg",
-      linkedin: "https://linkedin.com/in/michaelrodriguez",
-      email: "michael@atmatrix.com"
+      name: "Kelvin CHAN",
+      role: "Chief Technology Officer", 
+      bio: "Physics researcher and robotics expert with extensive experience at CERN and leading the HKUST Robotics Team. Specializes in advancing robotics and AI applications for education and industry. Passionate about transforming complex technology into accessible learning experiences.",
+      education: [
+        "BSc in Physics with minors in Astrophysics & Cosmology - HKUST",
+        "Research experience at CERN (European Organization for Nuclear Research)"
+      ],
+      expertise: ["Robotics Engineering", "AI & Machine Learning", "Research & Development", "Software Architecture"],
+      achievements: [
+        "Contributed to cutting-edge research at CERN",
+        "Led HKUST Robotics Team to competition successes",
+        "Developed multiple robotics and AI projects"
+      ],
+      quote: "Transforming complex technology into accessible, impactful learning experiences for the next generation.",
+      image: "/assets/team/kelvin.jpg",
     },
     {
       id: 3,
-      name: "Dr. Emily Watson",
-      position: "Head of Education",
-      bio: "Education specialist with a PhD in STEM curriculum development. Dedicated to creating engaging learning experiences.",
-      image: "/assets/team/emily-watson.jpg",
-      linkedin: "https://linkedin.com/in/emilywatson",
-      email: "emily@atmatrix.com"
+      name: "Damon MO",
+      role: "Chief Marketing Officer",
+      bio: "Data scientist and STEM educator with 4+ years in the STEAM education industry. Successfully led multiple student teams to championship victories in regional and national robotics competitions. Expert in developing engaging STEM curriculum that combines technical skills with creative problem-solving.",
+      education: [
+        "BSc in Data Science - Lingnan University",
+        "Associate Degree in Information Technology - Hong Kong Polytechnic University"
+      ],
+      expertise: ["STEM Education", "Competition Strategy", "Data Analysis", "Digital Marketing"],
+      achievements: [
+        "Led teams to multiple robotics competition wins",
+        "Developed comprehensive STEM curricula",
+        "4+ years industry experience"
+      ],
+      quote: "Empowering the next generation of innovators through hands-on learning and real-world challenges.",
+      image: "/assets/team/damon.jpg",
     },
+
+    
     {
       id: 4,
-      name: "James Kim",
-      position: "Lead Robotics Engineer",
-      bio: "Specialized in drone and ground robot systems integration. Brings 10+ years of experience in robotic systems design.",
-      image: "/assets/team/james-kim.jpg",
-      linkedin: "https://linkedin.com/in/jameskim",
-      email: "james@atmatrix.com"
-    }
-  ];
-
-  const companyGoals = [
-    {
-      icon: <FaRocket />,
-      title: "Innovation",
-      description: "Push the boundaries of technology through cutting-edge research and development in robotics and AI."
-    },
-    {
-      icon: <FaLightbulb />,
-      title: "Education",
-      description: "Make STEAM education accessible to everyone, inspiring the next generation of innovators and creators."
-    },
-    {
-      icon: <FaUsers />,
-      title: "Collaboration",
-      description: "Work with educational institutions and industries to create solutions that solve real-world problems."
-    },
-    {
-      icon: <FaGlobe />,
-      title: "Global Impact",
-      description: "Expand our reach to empower communities worldwide with technology and education resources."
-    }
-  ];
-
-  const milestones = [
-    { year: "2020", event: "Company Founded" },
-    { year: "2021", event: "First STEAM Course Launched" },
-    { year: "2022", event: "Aerial-Ground Robot System Developed" },
-    { year: "2023", event: "Expanded to International Markets" },
-    { year: "2024", event: "10,000+ Students Trained" }
+      name: "Lucy LU",
+      role: "Chief Operating Officer",
+      bio: "Innovation designer and robotics enthusiast from HKUST with expertise in product design and 3D animation. Designed groundbreaking products including an Independent Steering Wheelchair for enhanced mobility and an AI-powered Shoulder Pet Robot. Specializes in transforming complex technical concepts into accessible, user-friendly designs.",
+      education: [
+        "BSc in Innovation, Design and Technology - HKUST"
+      ],
+      expertise: ["Product Design", "3D Animation", "Innovation Strategy", "Project Management"],
+      achievements: [
+        "Designed innovative assistive technology products",
+        "Created animations for university events and competitions",
+        "Active contributor to HKUST Robotics Team" 
+      ],
+      quote: "Turning innovative ideas into tangible solutions that make a real difference in people's lives.",
+      image: "/assets/team/lucy.jpg",
+    } 
+    
   ];
 
   return (
-    <div className="about-us-page">
-      {/* Hero Section */}
-      <section className="about-hero">
-        <div className="container">
-          <h1>About A.T.Matrix</h1>
-          <p className="hero-subtitle">Pioneering the future of STEAM education and robotic technology</p>
+    <div className="about-us">
+      
+      {/* Hero Section with Video Background */}
+      <section className="hero">
+        <div className="video-background">
+          <video 
+            autoPlay 
+            loop 
+            muted 
+            playsInline
+            className="hero-video"
+          >
+            <source src="/assets/demo_video.mp4" type="video/mp4" />
+            Your browser does not support the video tag.
+          </video>
+          <div className="video-overlay"></div>
         </div>
-      </section>
-
-      {/* Mission Section */}
-      <section className="mission-section">
-        <div className="container">
-          <div className="mission-content">
-            <div className="mission-text">
-              <h2>Our Mission</h2>
-              <p>
-                At A.T.Matrix, we believe in empowering the next generation of innovators through 
-                cutting-edge STEAM education and revolutionary robotic technology. Our mission is to 
-                bridge the gap between theoretical knowledge and practical application, making advanced 
-                technology accessible to everyone.
-              </p>
-              <p>
-                We combine expertise in robotics, artificial intelligence, and educational methodology 
-                to create solutions that inspire creativity, foster innovation, and drive technological 
-                advancement across industries.
-              </p>
-            </div>
-            <div className="mission-stats">
-              <div className="stat">
-                <div className="stat-number">10,000+</div>
-                <div className="stat-label">Students Trained</div>
-              </div>
-              <div className="stat">
-                <div className="stat-number">50+</div>
-                <div className="stat-label">Educational Institutions</div>
-              </div>
-              <div className="stat">
-                <div className="stat-number">15+</div>
-                <div className="stat-label">Countries Reached</div>
-              </div>
-              <div className="stat">
-                <div className="stat-number">25+</div>
-                <div className="stat-label">Industry Partners</div>
-              </div>
-            </div>
+        <div className="hero-content">
+          <div className="logo-container">
+            <img src="/assets/logo2.png" alt="A.T.Matrix Logo" className="logo" />
           </div>
+          <h2>About A.T.Matrix</h2>
+          <p>Innovating STEAM Education and Advanced Manufacturing in Hong Kong</p>
         </div>
       </section>
 
-      {/* Goals Section */}
-      <section className="goals-section">
+      {/* Company Overview */}
+      <section className="company-overview-compact">
         <div className="container">
-          <h2>Our Goals & Vision</h2>
-          <div className="goals-grid">
-            {companyGoals.map((goal, index) => (
-              <div key={index} className="goal-card">
-                <div className="goal-icon">{goal.icon}</div>
-                <h3>{goal.title}</h3>
-                <p>{goal.description}</p>
+          <div className="compact-overview-grid">
+            <div className="compact-overview-image">
+              <img 
+                src="/assets/about/company-overview.jpg" 
+                alt="A.T.Matrix Innovation Hub"
+                onError={(e) => {
+                  e.target.src = `https://via.placeholder.com/600x400/667eea/ffffff?text=A.T.Matrix+Innovation`;
+                }}
+              />
+            </div>
+            
+            <div className="compact-overview-content">
+              <div className="compact-section">
+                <h2>Our Story</h2>
+                <p>
+                  A.T.Matrix was founded with a vision to bridge the gap between theoretical knowledge 
+                  and practical application in STEAM education. We believe that true innovation happens 
+                  when creative minds have access to advanced manufacturing technologies and expert guidance.
+                </p>
+                <br />
+                <p>
+                  Based in Hong Kong, we've grown from a passionate team of educators and engineers into 
+                  a comprehensive innovation hub, offering everything from beginner-friendly courses to 
+                  professional manufacturing services and cutting-edge research projects.
+                </p>
               </div>
-            ))}
-          </div>
-        </div>
-      </section>
 
-      {/* Team Section */}
-      <section className="team-section">
-        <div className="container">
-          <h2>Meet Our Team</h2>
-          <p className="section-subtitle">Passionate professionals driving innovation in STEAM education and robotics</p>
-          <div className="team-grid">
-            {teamMembers.map(member => (
-              <div key={member.id} className="team-card">
-                <div className="team-image">
-                  <img 
-                    src={member.image} 
-                    alt={member.name}
-                    onError={(e) => {
-                      e.target.src = `https://via.placeholder.com/300x300/667eea/ffffff?text=${encodeURIComponent(member.name.split(' ')[0])}`;
-                    }}
-                  />
+              <div className="compact-values">
+                <h3>Our Values</h3>
+                <div className="values-tags">
+                  {companyInfo.values.map((value, index) => (
+                    <span key={index} className="value-tag">
+                      <FaAward className="value-icon" />
+                      {value}
+                    </span>
+                  ))}
                 </div>
-                <div className="team-info">
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Detailed Team Member Sections */}
+      {teamMembers.map((member, index) => (
+        <section 
+          key={member.id} 
+          className={`detailed-member-section ${index % 2 === 0 ? 'left-image' : 'right-image'}`}
+        >
+          <div className="container">
+            <div className="detailed-member-grid">
+              <div className="detailed-member-image">
+                <img 
+                  src={member.image} 
+                  alt={member.name}
+                  onError={(e) => {
+                    e.target.src = `https://via.placeholder.com/400x500/667eea/ffffff?text=${encodeURIComponent(member.name.split(' ')[0])}`;
+                  }}
+                />
+              </div>
+              
+              <div className="detailed-member-content">
+                <div className="member-header-detailed">
                   <h3>{member.name}</h3>
-                  <p className="position">{member.position}</p>
-                  <p className="bio">{member.bio}</p>
-                  <div className="team-social">
-                    <a href={member.linkedin} target="_blank" rel="noopener noreferrer">
-                      <FaLinkedin />
-                    </a>
-                    <a href={`mailto:${member.email}`}>
-                      <FaEnvelope />
-                    </a>
-                  </div>
+                  <p className="member-role-detailed">{member.role}</p>
                 </div>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
 
-      {/* Timeline Section */}
-      <section className="timeline-section">
-        <div className="container">
-          <h2>Our Journey</h2>
-          <div className="timeline">
-            {milestones.map((milestone, index) => (
-              <div key={index} className="timeline-item">
-                <div className="timeline-year">{milestone.year}</div>
-                <div className="timeline-event">{milestone.event}</div>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
+                <div className="member-bio-detailed">
+                  <p>{member.bio}</p>
+                </div>
 
-      {/* CTA Section */}
-      <section className="about-cta">
-        <div className="container">
-          <div className="cta-content">
-            <h2>Join Us in Shaping the Future</h2>
-            <p>Be part of our mission to revolutionize STEAM education and robotic technology</p>
-            <div className="cta-buttons">
-              <a href="/contact-us" className="cta-btn-primary">Get In Touch</a>
-              <a href="/steam-courses" className="cta-btn-secondary">Explore Courses</a>
+              </div>
             </div>
           </div>
-        </div>
-      </section>
+        </section>
+      ))}
+
+      {/* Footer - Moved outside the team members map */}
+      <Footer />
+
+      {/* Scroll to Top Button */}
+      {showScrollTop && (
+        <button 
+          className="scroll-to-top"
+          onClick={scrollToTop}
+          aria-label="Scroll to top"
+        >
+          <FaArrowUp />
+        </button>
+      )}
     </div>
   );
 };
