@@ -51,7 +51,7 @@ const AboutUs = () => {
         "Developed innovative educational approaches"
       ],
       quote: "Bridging the gap between art, design, and technology education to create meaningful learning experiences.",
-      image: "/assets/team/chum.jpeg",
+      image: "./assets/team/chum.jpeg",
     },
     {
       id: 2,
@@ -69,7 +69,7 @@ const AboutUs = () => {
         "Developed multiple robotics and AI projects"
       ],
       quote: "Transforming complex technology into accessible, impactful learning experiences for the next generation.",
-      image: "/assets/team/kelvin.jpg",
+      image: "./assets/team/kelvin.jpg",
     },
     {
       id: 3,
@@ -87,7 +87,7 @@ const AboutUs = () => {
         "4+ years industry experience"
       ],
       quote: "Empowering the next generation of innovators through hands-on learning and real-world challenges.",
-      image: "/assets/team/damon.jpg",
+      image: "./assets/team/damon.jpg",
     },
 
     
@@ -106,7 +106,7 @@ const AboutUs = () => {
         "Active contributor to HKUST Robotics Team" 
       ],
       quote: "Turning innovative ideas into tangible solutions that make a real difference in people's lives.",
-      image: "/assets/team/lucy.jpg",
+      image: "./assets/team/lucy.jpg",
     } 
     
   ];
@@ -124,14 +124,14 @@ const AboutUs = () => {
             playsInline
             className="hero-video"
           >
-            <source src="/assets/demo_video.mp4" type="video/mp4" />
+            <source src="./assets/demo_video.mp4" type="video/mp4" />
             Your browser does not support the video tag.
           </video>
           <div className="video-overlay"></div>
         </div>
         <div className="hero-content">
           <div className="logo-container">
-            <img src="/assets/logo2.png" alt="A.T.Matrix Logo" className="logo" />
+            <img src="./assets/logo2.png" alt="A.T.Matrix Logo" className="logo" />
           </div>
           <h2>About A.T.Matrix</h2>
           <p>Innovating STEAM Education and Advanced Manufacturing in Hong Kong</p>
@@ -144,7 +144,7 @@ const AboutUs = () => {
           <div className="compact-overview-grid">
             <div className="compact-overview-image">
               <img 
-                src="/assets/about/company-overview.jpg" 
+                src="./assets/about/company-overview.jpg" 
                 alt="A.T.Matrix Innovation Hub"
                 onError={(e) => {
                   e.target.src = `https://via.placeholder.com/600x400/667eea/ffffff?text=A.T.Matrix+Innovation`;

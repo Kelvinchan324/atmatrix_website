@@ -57,7 +57,7 @@ const services = [
     icon: <FaDog />,
     description: 'Rent the latest Unitree GO2 robotic dog for events or hands‑on learning',
     fullDescription: 'Experience cutting‑edge robotics with our Unitree GO2 rental service. Perfect for tech demonstrations, educational workshops, corporate events, and research projects. Includes a brief training session and full technical support.',
-    image: "/assets/courses/robotic-dog.jpeg",
+    image: "./assets/courses/robotic-dog.jpeg",
     features: [
       'Hourly/Daily/Weekly Rates',
       'Training Session Included',
@@ -81,7 +81,7 @@ const services = [
     icon: <FaCalendarAlt />,
     description: 'Organize and facilitate engaging STEAM camps and events for schools, corporations, and communities',
     fullDescription: 'We design and run custom STEAM programs for all ages – from half‑day workshops to week‑long summer camps. Activities include robotics, 3D printing, coding, electronics, and more. Our experienced instructors make learning fun and hands‑on.',
-    image: "/assets/services/steam_event.jpeg",
+    image: "./assets/services/steam_event.jpeg",
     features: [
       'Customizable Programs',
       'All Materials Provided',
@@ -105,7 +105,7 @@ const services = [
     icon: <FaPrint />,
     description: 'Bring your designs to life with our professional 3D printing services',
     fullDescription: 'We offer comprehensive 3D printing solutions using state-of-the-art FDM and resin printing technologies. Whether you need rapid prototypes, functional parts, or detailed models, our expert team ensures the highest quality results.',
-    image: "/assets/services/3d-printing-service.jpg",
+    image: "./assets/services/3d-printing-service.jpg",
     features: [
       'FDM & Resin Printing',
       'Rapid Prototyping', 
@@ -128,7 +128,7 @@ const services = [
     icon: <FaFire />,
     description: 'Precise, permanent markings on various materials with laser technology',
     fullDescription: 'Our laser engraving service delivers exceptional precision and quality on a wide range of materials. From custom gifts and branding to industrial applications, we provide clean, permanent markings with incredible detail.',
-    image: "/assets/services/laser-engraving.jpg",
+    image: "./assets/services/laser-engraving.jpg",
     features: [
       'High-Precision Marking',
       'Multiple Material Compatibility',
@@ -151,7 +151,7 @@ const services = [
     icon: <FaCogs />,
     description: 'Precision parts fabrication from wood and metal materials',
     fullDescription: 'Our 3-axis CNC machining service delivers precise, high-quality parts from both wood and metal materials. With advanced CNC technology and expert craftsmanship, we transform your designs into perfectly machined components.',
-    image: "/assets/services/cnc-machining.jpg",
+    image: "./assets/services/cnc-machining.jpg",
     features: [
       '3-Axis Precision Milling',
       'Wood & Metal Expertise',
@@ -174,7 +174,7 @@ const services = [
     icon: <FaRobot />,
     description: 'Custom automated systems and robotic solutions development',
     fullDescription: 'We specialize in developing custom robotic systems and automation solutions tailored to your specific requirements. From initial concept to final integration, our team designs and builds intelligent robotic systems.',
-    image: "/assets/services/robotic-prototyping.jpg",
+    image: "./assets/services/robotic-prototyping.jpg",
     features: [
       'Custom System Design',
       'AI & Automation',
@@ -231,7 +231,7 @@ const services = [
             playsInline
             className="hero-video"
           >
-            <source src="/assets/service_hero.mp4" type="video/mp4" />
+            <source src="./assets/service_hero.mp4" type="video/mp4" />
             Your browser does not support the video tag.
           </video>
           <div className="video-overlay"></div>

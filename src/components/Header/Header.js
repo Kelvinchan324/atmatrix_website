@@ -51,7 +51,7 @@ const Header = () => {
           className="logo-link"
           onClick={() => handleNavClick('/')}
         >
-          <img src="/assets/logo.png" alt="A.T.Matrix Logo" className="logo-image" />
+          <img src="./assets/logo.png" alt="A.T.Matrix Logo" className="logo-image" />
         </Link>
       </div>
 

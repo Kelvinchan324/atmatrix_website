@@ -52,7 +52,7 @@ const RnD = () => {
       subtitle: 'Hybrid drone and ground robot for complex environment navigation',
       icon: <FaPlane />,
       description: 'Developing an innovative robotic system that seamlessly integrates aerial and ground capabilities. This hybrid platform can fly over obstacles and drive through tight spaces, making it ideal for search and rescue, inspection, and surveillance missions in complex environments.',
-      image: '/assets/rnd/aerial-ground-robot.jpg',
+      image: './assets/rnd/aerial-ground-robot.jpg',
       status: 'Prototype Phase',
       technologies: ['Computer Vision', 'Sensor Fusion', 'Autonomous Navigation', 'Wireless Communication'],
       challenges: [
@@ -72,7 +72,7 @@ const RnD = () => {
       subtitle: 'Intelligent robotic arm with advanced computer vision and learning capabilities',
       icon: <FaRobot />,
       description: 'Creating a next-generation robotic arm system that combines precision mechanics with artificial intelligence. The system can learn from demonstrations, adapt to new tasks, and work safely alongside humans in industrial and research environments.',
-      image: '/assets/rnd/robotic-arm.jpg',
+      image: './assets/rnd/robotic-arm.jpg',
       status: 'Development Phase',
       technologies: ['Machine Learning', 'Computer Vision', 'Force Feedback', 'ROS 2'],
       challenges: [
@@ -92,7 +92,7 @@ const RnD = () => {
       subtitle: 'Democratizing space technology through accessible educational platforms',
       icon: <FaSatellite />,
       description: 'Developing an affordable, comprehensive nano-satellite kit that enables students and researchers to design, build, and operate their own satellite missions. The kit includes hardware, software, and educational materials for hands-on space technology learning.',
-      image: '/assets/rnd/nano-satellite.png',
+      image: './assets/rnd/nano-satellite.png',
       status: 'Testing Phase',
       technologies: ['CubeSat Standards', 'Radio Communication', 'Data Processing', 'Orbital Mechanics'],
       challenges: [
@@ -174,7 +174,7 @@ const RnD = () => {
                 playsInline
                 controls
               >
-                <source src="/videos/testing-demo.mp4" type="video/mp4" />
+                <source src="./videos/testing-demo.mp4" type="video/mp4" />
                 Your browser does not support the video tag.
               </video>
             </div>

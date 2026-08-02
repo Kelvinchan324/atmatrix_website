@@ -12,7 +12,7 @@ const Home = () => {
       id: 1,
       title: "Basic AI Course",
       description: "Learn to use different free AI tools to generate various digital content. Create AI-generated art, music, and text.",
-      image: "/assets/courses/basic-ai.jpeg",
+      image: "./assets/courses/basic-ai.jpeg",
       duration: "8 lessons",
     level: "Beginner",
     icon: <FaBrain />
@@ -21,7 +21,7 @@ const Home = () => {
     id: 2,
     title: "Intermediate AI Course",
     description: "Dive into programming with AI. Build your personal website using AI, learn to use AI agents for real-world tasks, and master prompt engineering.",
-    image: "/assets/courses/intermediate-ai.jpeg",
+    image: "./assets/courses/intermediate-ai.jpeg",
     duration: "10 lessons",
     level: "Intermediate",
     icon: <FaCode />
@@ -30,7 +30,7 @@ const Home = () => {
     id:3,
     title: "Robotic Dog Course",
     description: "Explore the physics of robots and robotic dogs, and learn to program and control the Unitree GO2 robotic dog.",
-    image: "/assets/courses/robotic-dog.jpeg",
+    image: "./assets/courses/robotic-dog.jpeg",
     duration: "8 lessons",
     level: "Intermediate",
     icon: <FaDog />
@@ -39,7 +39,7 @@ const Home = () => {
     id: 4,
     title: "Python Programming Fundamentals",
     description: "Learn the basics of Python. Perfect for those with no prior coding experience who want to start their programming journey.",
-    image: "/assets/courses/python-basics.jpg",
+    image: "./assets/courses/python-basics.jpg",
     duration: "8 weeks",
     level: "Beginner",
     icon: <FaCode />
@@ -48,7 +48,7 @@ const Home = () => {
     id: 5,
     title: "IoT with Raspberry Pi & Sensor Integration",
     description: "Dive into the Internet of Things using Raspberry Pi. Learn to connect and program various sensors.",
-    image: "/assets/courses/raspberry-pi-iot.jpeg",
+    image: "./assets/courses/raspberry-pi-iot.jpeg",
     duration: "12 weeks",
     level: "Intermediate",
     icon: <FaMicrochip />
@@ -57,7 +57,7 @@ const Home = () => {
     id: 6,
     title: "AI Computer Vision on Raspberry Pi",
     description: "Explore AI on the Raspberry Pi. Use Python and OpenCV to build computer vision projects.",
-    image: "/assets/courses/raspberry-pi-vision.jpeg",
+    image: "./assets/courses/raspberry-pi-vision.jpeg",
     duration: "6 weeks",
     level: "Advanced",
     icon: <FaCamera />
@@ -66,7 +66,7 @@ const Home = () => {
       id: 7,
       title: "3D Printing Pen Artistry",
       description: "Create stunning 3D artwork and designs using 3D printing pens. Learn freehand 3D modeling and artistic expression.",
-      image: "/assets/courses/3d-pen.jpg",
+      image: "./assets/courses/3d-pen.jpg",
       duration: "6 lessons",
       level: "Beginner",
       icon: <FaPalette />
@@ -75,7 +75,7 @@ const Home = () => {
       id: 8,
       title: "3D Printing Fundamentals",
       description: "Master the basics of 3D printing technology, from model slicing to product finishing. Perfect for intermediate learners.",
-      image: "/assets/courses/3d-printing.jpg",
+      image: "./assets/courses/3d-printing.jpg",
       duration: "8 lessons",
       level: "Intermediate",
       icon: <FaPrint />
@@ -84,7 +84,7 @@ const Home = () => {
       id: 9,
       title: "3D CAD Modeling Mastery",
       description: "Advanced 3D modeling and design using professional CAD software. Create personalized 3D models and prototypes.",
-      image: "/assets/courses/cad-modeling.jpg",
+      image: "./assets/courses/cad-modeling.jpg",
       duration: "8 lessons",
       level: "Intermediate",
       icon: <FaRocket />
@@ -93,7 +93,7 @@ const Home = () => {
       id: 10,
       title: "Electronics & Circuit Design",
       description: "Learn electronic fundamentals, circuit design, and PCB creation. Build your own electronic devices.",
-      image: "/assets/courses/electronics.jpg",
+      image: "./assets/courses/electronics.jpg",
       duration: "10 lessons",
       level: "Intermediate",
       icon: <FaMicrochip />
@@ -102,7 +102,7 @@ const Home = () => {
       id: 11,
       title: "Robotics & Automation Engineering",
       description: "Design, build, and program robotic systems. Learn automation principles and industrial applications.",
-      image: "/assets/courses/robotics.jpg",
+      image: "./assets/courses/robotics.jpg",
       duration: "12 lessons",
       level: "Advanced",
       icon: <FaRobot />
@@ -111,7 +111,7 @@ const Home = () => {
       id: 12,
       title: "DIY Satellite Technology",
       description: "Build and program your own satellite systems. Understand orbital mechanics and space technology.",
-      image: "/assets/courses/satellite.png",
+      image: "./assets/courses/satellite.png",
       duration: "20 lessons",
       level: "Advanced",
       icon: <FaSatellite />
@@ -130,42 +130,42 @@ const services = [
     id: 1,
     title: "Unitree GO2 Robotic Dog Rental",
     description: "Rent the latest Unitree GO2 robotic dog for events or hands‑on learning.",
-    image: "/assets/courses/robotic-dog.jpeg",
+    image: "./assets/courses/robotic-dog.jpeg",
     features: ["Hourly/Daily Rates", "Training Included", "Technical Support", "Perfect for Demos"]
   },
   {
     id: 2,
     title: "STEAM Camps & Events",
     description: "Customizable STEAM programs for all ages – from half‑day workshops to week‑long summer camps.",
-    image: "/assets/services/steam_event.jpeg",
+    image: "./assets/services/steam_event.jpeg",
     features: ["Custom Programs", "All Materials Provided", "Certified Instructors", "Flexible Duration"]
   },
   {
     id: 3,
     title: "3D Printing Service",
     description: "Bring your designs to life with our professional FDM printing using PLA, PETG, and TPU filaments, plus high-resolution resin printing for detailed prototypes and production parts.",
-    image: "/assets/services/3d-printing-service.jpg",
+    image: "./assets/services/3d-printing-service.jpg",
     features: ["FDM Printing", "Resin Printing", "Custom 3D Models", "Prototyping & Production"]
   },
   {
     id: 4,
     title: "Laser Engraving",
     description: "Create precise, permanent markings on various materials including wood, fabric, and leather. Ideal for custom gifts, branding, and industrial applications.",
-    image: "/assets/services/laser-engraving.jpg",
+    image: "./assets/services/laser-engraving.jpg",
     features: ["Permanent Markings", "Custom Branding", "Wood/Fabric/Leather"]
   },
   {
     id: 5,
     title: "CNC Machining",
     description: "Our 3-axis CNC machining capabilities deliver precision parts from both wood and metal materials.",
-    image: "/assets/services/cnc-machining.jpg",
+    image: "./assets/services/cnc-machining.jpg",
     features: ["3-Axis Milling", "Wood / Metal", "Custom Part Fabrication"]
   },
   {
     id: 6,
     title: "Robotic Prototyping",
     description: "We develop automated systems & robotic solutions designed to your operational requirements from concept to integration.",
-    image: "/assets/services/robotic-prototyping.jpg",
+    image: "./assets/services/robotic-prototyping.jpg",
     features: ["Custom Designs", "System Integration", "Operational Solutions", "Automation"]
   }
 ];
@@ -199,7 +199,7 @@ const services = [
         "Founder of Chum Studio Limited",
         "5 years working experience in design (HKEX, Tun Mun Councillor, Tunlees Jewellery Ltd, Sundick Watch Ltd, Shansum, Riscel)"
       ],
-      image: "/assets/team/chum.jpeg",
+      image: "./assets/team/chum.jpeg",
       skills: ["Education", "Design", "Business Development"],
     },
     {
@@ -212,7 +212,7 @@ const services = [
         "Former Student Intern at Hong Kong Observatory (HKO)",
         "Former Team Leader at HKUST Robotics Team"
       ],
-      image: "/assets/team/kelvin.jpg",
+      image: "./assets/team/kelvin.jpg",
       skills: ["Mechatronics", "Web Development", "AI & Robotics"],
     },
     {
@@ -225,7 +225,7 @@ const services = [
         "4 years experience in steam education industry",
         "Lead multiple student teams to win robotics competitions"
       ],
-      image: "/assets/team/damon.jpg",
+      image: "./assets/team/damon.jpg",
       skills: ["STEM Education", "Robotics Competitions", "Data Science"],
     },
 
@@ -240,7 +240,7 @@ const services = [
         "Designed Innovative products such as Independent Steering Wheelchair & AI shoulder pet robot",
         "Design 3D animations for University events & competitions"
       ],
-      image: "/assets/team/lucy.jpg",
+      image: "./assets/team/lucy.jpg",
       skills: ["Education", "Design", "Innovation", "3D Animation"],
     }
     
@@ -256,7 +256,7 @@ const services = [
   useEffect(() => {
     const loadVideos = async () => {
       try {
-        const response = await fetch('/videos/video-list.json');
+        const response = await fetch('./videos/video-list.json');
         const data = await response.json();
         setVideos(data.videos || []);
       } catch (error) {
@@ -292,11 +292,11 @@ const services = [
   };
 
   const getVideoUrl = (filename) => {
-    return `/videos/${filename}`;
+    return `./videos/${filename}`;
   };
 
   const getThumbnailUrl = (thumbnail) => {
-    return `/videos/thumbnails/${thumbnail}`;
+    return `./videos/thumbnails/${thumbnail}`;
   };
 
   // Update video source when currentVideoIndex changes
@@ -557,15 +557,15 @@ const services = [
             playsInline
             className="hero-video"
           >
-            <source src="/assets/demo_video.webm" type="video/webm" />
-            <source src="/assets/demo_video.mp4" type="video/mp4" />
+            <source src="./assets/demo_video.webm" type="video/webm" />
+            <source src="./assets/demo_video.mp4" type="video/mp4" />
             Your browser does not support the video tag.
           </video>
           <div className="video-overlay"></div>
         </div>
         <div className="hero-content">
           <div className="logo-container">
-            <img src="/assets/logo2.png" alt="A.T.Matrix Logo" className="logo" />
+            <img src="./assets/logo2.png" alt="A.T.Matrix Logo" className="logo" />
           </div>
           <h2>Welcome to A.T.Matrix</h2>
           <p className="hero-subtitle">Building Tomorrow's Innovators Through <span className="highlight">STEAM & Robotics</span></p>
@@ -879,9 +879,9 @@ const services = [
                 muted
                 playsInline
                 className="rnd-video"
-                poster="/videos/thumbnails/real_AG.png"
+                poster="./videos/thumbnails/real_AG.png"
               >
-                <source src="/videos/testing-demo.mp4" type="video/mp4" />
+                <source src="./videos/testing-demo.mp4" type="video/mp4" />
                 Your browser does not support the video tag.
               </video>
             </div>

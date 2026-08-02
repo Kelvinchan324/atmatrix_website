@@ -13,7 +13,7 @@ const Footer = () => {
             {/* Company Info - Left */}
             <div className="footer-section company-info">
               <div className="footer-logo">
-                <img src="/assets/logo.png" alt="A.T.Matrix Logo" className="footer-logo-image" />
+                <img src="./assets/logo.png" alt="A.T.Matrix Logo" className="footer-logo-image" />
               </div>
               <p className="company-description">
                 Pioneering the future of STEAM education through cutting-edge robotics and innovative technology solutions.
