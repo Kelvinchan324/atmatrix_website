@@ -2,6 +2,10 @@
 
 The public website for A.T.Matrix, a Hong Kong STEAM education and robotics company. The site presents our courses, engineering services, research projects, team, and contact information.
 
+## View the website
+
+[Open the A.T.Matrix website](https://atmatrix.hk/)
+
 ## Requirements
 
 - Node.js 20 LTS
