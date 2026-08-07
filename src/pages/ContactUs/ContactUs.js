@@ -58,7 +58,7 @@ const Contact = () => {
       <section className="social-media-section">
         <div className="container">
           <div className="section-header">
-            <h2>Connect On Social Media</h2>
+            <h1>Contact A.T.Matrix</h1>
             <p>Follow our journey and reach out through your preferred platform</p>
           </div>
           

@@ -36,6 +36,9 @@ jobs:
       - name: Build website
         run: npm run build
 
+      - name: Keep the test site out of search results
+        run: printf 'User-agent: *\nDisallow: /\n' > build/robots.txt
+
       - name: Configure GitHub Pages
         uses: actions/configure-pages@v5
 

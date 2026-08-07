@@ -1,5 +1,5 @@
 import React from 'react';
-import { HashRouter as Router, Routes, Route } from 'react-router-dom';
+import { BrowserRouter, HashRouter, Routes, Route } from 'react-router-dom';
 import './App.css';
 
 
@@ -10,12 +10,18 @@ import RnD from './pages/RnD/RnD';
 import AboutUs from './pages/AboutUs/AboutUs';
 import ContactUs from './pages/ContactUs/ContactUs';
 import Header from './components/Header/Header';
+import SEO from './components/SEO/SEO';
 import useScrollToTop from './useScrollToTop';
 
 function App() {
   useScrollToTop();
+  const Router = window.location.hostname.endsWith('github.io')
+    ? HashRouter
+    : BrowserRouter;
+
   return (
     <Router>
+      <SEO />
       <div className="App">
         <Header />
         <Routes>

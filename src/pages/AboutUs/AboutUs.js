@@ -133,7 +133,7 @@ const AboutUs = () => {
           <div className="logo-container">
             <img src="./assets/logo2.png" alt="A.T.Matrix Logo" className="logo" />
           </div>
-          <h2>About A.T.Matrix</h2>
+          <h1>About A.T.Matrix</h1>
           <p>Innovating STEAM Education and Advanced Manufacturing in Hong Kong</p>
         </div>
       </section>

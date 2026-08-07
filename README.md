@@ -52,7 +52,18 @@ Do not commit passwords, API keys, `.env` files, `node_modules/`, or the generat
 
 ## Deployment note
 
-This is a client-side React application using hash-based routes so it works on GitHub Pages and other static hosts without server rewrite rules. The GitHub Pages build is configured for the `/atmatrix_website/` repository subpath.
+This client-side React application uses normal browser routes on the production domain and hash-based routes only on GitHub Pages. The production host must serve `index.html` for direct visits to routes such as `/services`; the GitHub Pages test requires no rewrite rules.
+
+## Search engine setup
+
+The production build includes page-specific metadata, canonical URLs, organization structured data, `robots.txt`, and `sitemap.xml`. After deploying to `https://atmatrix-studio.com/`:
+
+1. Add and verify the domain in Google Search Console.
+2. Submit `https://atmatrix-studio.com/sitemap.xml`.
+3. Inspect the home page and important routes, then request indexing.
+4. Make sure the production host serves `index.html` for direct visits to React routes such as `/services`.
+
+The GitHub Pages test workflow blocks search indexing to prevent the test copy from competing with the production domain.
 
 ## Ownership
 

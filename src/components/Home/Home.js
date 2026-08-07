@@ -567,7 +567,7 @@ const services = [
           <div className="logo-container">
             <img src="./assets/logo2.png" alt="A.T.Matrix Logo" className="logo" />
           </div>
-          <h2>Welcome to A.T.Matrix</h2>
+          <h1>Welcome to A.T.Matrix</h1>
           <p className="hero-subtitle">Building Tomorrow's Innovators Through <span className="highlight">STEAM & Robotics</span></p>
           <div className="hero-buttons">
             <Link to="/steam-courses" className="btn btn-primary">Explore Courses</Link>

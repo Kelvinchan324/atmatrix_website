@@ -6,12 +6,13 @@
     <link rel="apple-touch-icon" href="%PUBLIC_URL%/assets/logo2.png" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="theme-color" content="#000000" />
+    <meta name="robots" content="index, follow, max-image-preview:large" />
+    <link rel="canonical" href="https://atmatrix-studio.com/" />
     
     <!-- Primary Meta Tags -->
-    <meta name="title" content="A.T.Matrix - STEAM & Robotics Innovation" />
     <meta 
       name="description" 
-      content="Building Tomorrow's Innovators Through STEAM & Robotics Education. Offering courses in 3D printing, robotics, electronics, CAD modeling, and satellite technology." 
+      content="A.T.Matrix provides hands-on STEAM courses, robotics education, engineering services, digital fabrication, and technology R&D in Hong Kong." 
     />
     <meta 
       name="keywords" 
@@ -21,6 +22,8 @@
     
     <!-- Open Graph / Facebook -->
     <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="A.T.Matrix" />
+    <meta property="og:locale" content="en_HK" />
     <meta property="og:url" content="https://atmatrix-studio.com/" />
     <meta property="og:title" content="A.T.Matrix - STEAM & Robotics Innovation" />
     <meta 
@@ -30,14 +33,41 @@
     <meta property="og:image" content="https://atmatrix-studio.com/assets/logo2.png" />
     
     <!-- Twitter -->
-    <meta property="twitter:card" content="summary_large_image" />
-    <meta property="twitter:url" content="https://atmatrix-studio.com/" />
-    <meta property="twitter:title" content="A.T.Matrix - STEAM & Robotics Innovation" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="A.T.Matrix - STEAM & Robotics Innovation" />
     <meta 
-      property="twitter:description" 
+      name="twitter:description" 
       content="Building Tomorrow's Innovators Through STEAM & Robotics Education" 
     />
-    <meta property="twitter:image" content="https://atmatrix-studio.com/assets/logo2.png" />
+    <meta name="twitter:image" content="https://atmatrix-studio.com/assets/logo2.png" />
+
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "WebSite",
+            "@id": "https://atmatrix-studio.com/#website",
+            "url": "https://atmatrix-studio.com/",
+            "name": "A.T.Matrix",
+            "inLanguage": "en-HK"
+          },
+          {
+            "@type": "Organization",
+            "@id": "https://atmatrix-studio.com/#organization",
+            "name": "A.T.Matrix",
+            "url": "https://atmatrix-studio.com/",
+            "logo": "https://atmatrix-studio.com/assets/logo2.png",
+            "email": "steam@atmatrix-studio.com",
+            "sameAs": [
+              "https://www.linkedin.com/company/atmatrix-stu/",
+              "https://www.instagram.com/atmatrixstudio/",
+              "https://www.youtube.com/@ATMatrix-i8q"
+            ]
+          }
+        ]
+      }
+    </script>
     
     <!-- PWA Configuration -->
     <link rel="manifest" href="%PUBLIC_URL%/manifest.json" />
