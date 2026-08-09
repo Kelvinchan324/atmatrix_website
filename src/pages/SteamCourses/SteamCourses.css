@@ -1332,3 +1332,117 @@
   transform: translateY(-2px);
 }
 
+/* Four-track course pathway layout */
+.hero-eyebrow,
+.section-kicker {
+  display: block;
+  margin-bottom: 0.75rem;
+  color: #8be0ff;
+  font-size: 0.78rem;
+  font-weight: 800;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+}
+
+.hero-track-link {
+  display: inline-block;
+  margin-top: 1.75rem;
+  padding: 0.85rem 1.4rem;
+  border: 1px solid rgba(255,255,255,.65);
+  border-radius: 999px;
+  color: #fff;
+  font-weight: 700;
+  text-decoration: none;
+  transition: .25s ease;
+}
+
+.hero-track-link:hover { background: #fff; color: #19243a; transform: translateY(-2px); }
+
+.pathways-section { padding: 90px 0; background: #f4f6f9; }
+.pathways-heading { max-width: 760px; margin: 0 auto 42px; text-align: center; }
+.pathways-heading .section-kicker, .courses-cta .section-kicker { color: #6c63ff; }
+.pathways-heading h2 { margin-bottom: 1rem; color: #17243c; font-size: clamp(2rem, 4vw, 3.25rem); }
+.pathways-heading p { color: #687287; font-size: 1.08rem; line-height: 1.75; }
+
+.track-jump-nav {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1px;
+  margin-bottom: 64px;
+  overflow: hidden;
+  border: 1px solid #dfe4eb;
+  border-radius: 14px;
+  background: #dfe4eb;
+}
+.track-jump-nav a { display: flex; align-items: center; gap: .7rem; padding: 1.1rem; background: #fff; color: #26344e; font-weight: 700; text-decoration: none; }
+.track-jump-nav a:hover { background: #f8f8ff; color: #6c63ff; }
+.track-jump-nav span { color: #8992a4; font-size: .75rem; letter-spacing: .08em; }
+
+.tracks-list { display: flex; flex-direction: column; gap: 76px; }
+.track-section { scroll-margin-top: 90px; }
+.track-header {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  gap: 1.5rem;
+  align-items: center;
+  margin-bottom: 26px;
+  padding: 2rem;
+  border-top: 5px solid var(--track-color);
+  border-radius: 16px;
+  background: #17243c;
+  color: #fff;
+}
+.track-number { color: var(--track-color); font-size: clamp(2.4rem, 5vw, 4.5rem); font-weight: 900; line-height: 1; }
+.track-label { margin: 0 0 .25rem !important; color: var(--track-color) !important; font-size: .72rem !important; font-weight: 800; letter-spacing: .15em; text-transform: uppercase; }
+.track-header h2 { margin: 0 0 .55rem; font-size: clamp(1.55rem, 3vw, 2.25rem); }
+.track-header p { max-width: 780px; margin: 0; color: #c4ccda; line-height: 1.6; }
+.track-count { width: 72px; height: 72px; display: flex; flex-direction: column; align-items: center; justify-content: center; border: 1px solid rgba(255,255,255,.24); border-radius: 50%; font-size: 1.5rem; font-weight: 800; }
+.track-count span { font-size: .62rem; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; }
+
+.track-course-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 22px; }
+.pathway-course-card { display: grid; grid-template-columns: 180px 1fr; min-height: 235px; overflow: hidden; border: 1px solid #e1e5eb; border-radius: 16px; background: #fff; box-shadow: 0 8px 25px rgba(23,36,60,.06); transition: .25s ease; }
+.pathway-course-card:hover { transform: translateY(-5px); box-shadow: 0 16px 35px rgba(23,36,60,.12); }
+.pathway-course-image { position: relative; min-height: 100%; overflow: hidden; background: #dfe4eb; }
+.pathway-course-image img { width: 100%; height: 100%; object-fit: cover; }
+.pathway-course-image span { position: absolute; top: 14px; left: 14px; padding: .4rem .75rem; border-radius: 999px; background: var(--track-color); color: #fff; font-size: .72rem; font-weight: 800; }
+.pathway-course-body { display: flex; flex-direction: column; padding: 1.5rem; }
+.course-sequence { margin: 0 0 .45rem !important; color: var(--track-color) !important; font-size: .72rem !important; font-weight: 900; letter-spacing: .12em; }
+.pathway-course-body h3 { margin: 0 0 .75rem; color: #17243c; font-size: 1.18rem; line-height: 1.35; }
+.pathway-course-body > p:not(.course-sequence) { margin: 0 0 1rem; color: #687287; font-size: .92rem; line-height: 1.55; }
+.pathway-course-body button { align-self: flex-start; margin-top: auto; padding: 0; border: 0; background: transparent; color: var(--track-color); cursor: pointer; font: inherit; font-size: .88rem; font-weight: 800; }
+.pathway-course-body button:hover { text-decoration: underline; }
+
+.pathway-modal { max-width: 760px; overflow: hidden; }
+.pathway-modal-banner { padding: 3rem 3.5rem 2.25rem; border-top: 7px solid var(--modal-color); background: #17243c; color: #fff; }
+.pathway-modal-banner span { color: var(--modal-color); font-size: .78rem; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; }
+.pathway-modal-banner h2 { margin: .65rem 2rem 0 0; color: #fff; font-size: clamp(1.6rem, 4vw, 2.35rem); }
+.pathway-modal .modal-close { color: #fff; }
+.pathway-modal .modal-close:hover { background: rgba(255,255,255,.12); color: #fff; }
+.topics-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: .75rem; }
+.topics-grid div { padding: .85rem 1rem; border-radius: 8px; background: #f4f6f9; color: #3d4960; font-size: .9rem; }
+.modal-info-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-bottom: 1.5rem; }
+.modal-info-grid > div { padding: 1.25rem; border-left: 4px solid var(--modal-color); background: #f4f6f9; }
+.modal-info-grid h3 { margin: 0 0 .5rem; color: #17243c; font-size: 1rem; }
+.modal-info-grid p { margin: 0; color: #687287; line-height: 1.55; }
+.modal-contact { display: inline-flex; width: auto; }
+
+.courses-cta .cta-content { max-width: 780px; margin: 0 auto; }
+.courses-cta .section-kicker { color: #8be0ff; }
+
+@media (max-width: 980px) {
+  .track-jump-nav { grid-template-columns: repeat(2, 1fr); }
+  .track-course-grid { grid-template-columns: 1fr; }
+}
+
+@media (max-width: 680px) {
+  .pathways-section { padding: 64px 0; }
+  .track-jump-nav { grid-template-columns: 1fr; margin-bottom: 44px; }
+  .tracks-list { gap: 52px; }
+  .track-header { grid-template-columns: auto 1fr; padding: 1.4rem; }
+  .track-count { display: none; }
+  .pathway-course-card { grid-template-columns: 1fr; }
+  .pathway-course-image { min-height: 185px; }
+  .pathway-course-image img { position: absolute; }
+  .topics-grid, .modal-info-grid { grid-template-columns: 1fr; }
+  .pathway-modal-banner { padding: 2.5rem 1.5rem 1.75rem; }
+}
