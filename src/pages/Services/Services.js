@@ -1,15 +1,14 @@
-import React, { useState, useEffect, useRef } from 'react';
+import React, { useState, useEffect } from 'react';
 import { Link, useLocation } from 'react-router-dom';
-import { FaArrowUp, FaPrint, FaFire, FaCogs, FaRobot, FaCheck, FaPlay, FaPause, FaMousePointer, FaArrowLeft, FaArrowRight, FaDog, FaCalendarAlt } from 'react-icons/fa';
+import { FaArrowUp, FaPrint, FaRobot, FaCheck, FaDog, FaCalendarAlt } from 'react-icons/fa';
 import './Services.css';
 import Footer from '../../components/Footer/Footer';
+import { withManagedServices } from '../../content/managedContent';
 
 const Services = () => {
   const location = useLocation();
   const [activeService, setActiveService] = useState('3d-printing');
   const [showScrollTop, setShowScrollTop] = useState(false);
-  const [isVideoPlaying, setIsVideoPlaying] = useState(false);
-  const videoRef = useRef(null);
 
   // Scroll to section when hash is present in URL
   useEffect(() => {
@@ -121,53 +120,7 @@ const services = [
     gradient: 'linear-gradient(135deg, #667eea 0%, #764ba2 100%)'
   },
 
-  // 4. Laser Engraving 
-  {
-    id: 'laser-engraving',
-    title: 'Laser Engraving',
-    icon: <FaFire />,
-    description: 'Precise, permanent markings on various materials with laser technology',
-    fullDescription: 'Our laser engraving service delivers exceptional precision and quality on a wide range of materials. From custom gifts and branding to industrial applications, we provide clean, permanent markings with incredible detail.',
-    image: "./assets/services/laser-engraving.jpg",
-    features: [
-      'High-Precision Marking',
-      'Multiple Material Compatibility',
-      'Fast Turnaround Times'
-    ],
-    specifications: {
-      'Technology': ' Laser',
-      'Materials': 'Wood, Leather, Cloth',
-      'File Formats': 'SVG, JPG, PNG'
-    },
-    applications: ['Custom Gifts', 'Product Branding', 'Signage', 'Personalized Items', 'Industrial Marking'],
-    color: '#f093fb',
-    gradient: 'linear-gradient(135deg, #f093fb 0%, #f5576c 100%)'
-  },
-
-  // 5. CNC Machining 
-  {
-    id: 'cnc-machining',
-    title: 'CNC Machining',
-    icon: <FaCogs />,
-    description: 'Precision parts fabrication from wood and metal materials',
-    fullDescription: 'Our 3-axis CNC machining service delivers precise, high-quality parts from both wood and metal materials. With advanced CNC technology and expert craftsmanship, we transform your designs into perfectly machined components.',
-    image: "./assets/services/cnc-machining.jpg",
-    features: [
-      '3-Axis Precision Milling',
-      'Wood & Metal Expertise',
-      'Professional Finishing'
-    ],
-    specifications: {
-      'Technology': '3-Axis CNC Router',
-      'Materials': 'Wood, Aluminum, Brass, Plastics',
-      'File Formats': 'STEP, DXF'
-    },
-    applications: ['Custom Mechanical Parts', 'Architectural Components', 'Product Prototypes', 'Signage & Displays'],
-    color: '#4facfe',
-    gradient: 'linear-gradient(135deg, #4facfe 0%, #00f2fe 100%)'
-  },
-
-  // 6. Robotic Prototyping
+  // 4. Robotic Prototyping
   {
     id: 'robotic-prototyping',
     title: 'Robotic Prototyping',
@@ -190,75 +143,16 @@ const services = [
     gradient: 'linear-gradient(135deg, #43e97b 0%, #38f9d7 100%)'
   }
 ];
+  const displayedServices = withManagedServices(services);
 
-
-  const toggleVideoPlayback = () => {
-    if (videoRef.current) {
-      if (isVideoPlaying) {
-        videoRef.current.pause();
-      } else {
-        videoRef.current.play();
-      }
-      setIsVideoPlaying(!isVideoPlaying);
-    }
-  };
-
-  const selectedService = services.find(service => service.id === activeService);
-  const currentIndex = services.findIndex(service => service.id === activeService);
-
-  const nextService = () => {
-    const nextIndex = (currentIndex + 1) % services.length;
-    setActiveService(services[nextIndex].id);
-  };
-
-  const prevService = () => {
-    const prevIndex = (currentIndex - 1 + services.length) % services.length;
-    setActiveService(services[prevIndex].id);
-  };
-
- 
 
   return (
     <div className="services-page">
       {/* Hero Section */}
       <section className="services-hero">
-        <div className="video-background">
-          <video 
-            ref={videoRef}
-            autoPlay 
-            loop 
-            muted 
-            playsInline
-            className="hero-video"
-          >
-            <source src="./assets/service_hero.mp4" type="video/mp4" />
-            Your browser does not support the video tag.
-          </video>
-          <div className="video-overlay"></div>
-          <div className="video-controls">
-            <button onClick={toggleVideoPlayback} className="video-control-btn">
-              {isVideoPlaying ? <FaPause /> : <FaPlay />}
-            </button>
-          </div>
-        </div>
         <div className="hero-content">
-          <h1>Manufacturing Services</h1>
+          <h1>Our Services</h1>
           <p className="hero-subtitle">Transforming Your Innovative Ideas into High-Quality Physical Reality</p>
-        </div>
-      </section>
-
-      {/* CTA Section */}
-      <section className="services-cta">
-        <div className="container">
-          <div className="cta-content">
-            <h2>Ready to Start Your Project?</h2>
-            <p>Get in touch with our team for a free consultation</p>
-            <div className="cta-buttons">
-              <Link to="/contact-us" className="btn-primary">
-                Get Free Quote
-              </Link>
-            </div>
-          </div>
         </div>
       </section>
 
@@ -266,16 +160,18 @@ const services = [
       <section className="services-overview">
         <div className="container">
           <div className="section-header">
-            <h2>Our Services</h2>
-            <p>From prototyping to production with cutting-edge technology</p>
+            <h2>Service overview</h2>
           </div>
           
           <div className="services-grid-overview">
-            {services.map((service, index) => (
+            {displayedServices.map((service, index) => (
               <div 
                 key={service.id}
                 className={`service-overview-card ${activeService === service.id ? 'active' : ''}`}
-                onClick={() => setActiveService(service.id)}
+                onClick={() => {
+                  setActiveService(service.id);
+                  document.getElementById(service.id)?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                }}
                 style={{ 
                   animationDelay: `${index * 0.1}s`,
                   borderLeft: `4px solid ${service.color}`
@@ -290,39 +186,57 @@ const services = [
             ))}
           </div>
         </div>
-        <br />
-        {/* Guidance Text */}
-        <div className="service-guidance">
-          <FaMousePointer className="guidance-icon" />
-          <p>Click the above buttons to view details below</p>
-        </div>
       </section>
 
       {/* Service Details */}
       <section className="service-details-section">
         <div className="container">
-          <div className="service-navigation">
-            <button className="nav-arrow prev-arrow" onClick={prevService}>
-              <FaArrowLeft />
-            </button>
-            <div className="service-indicator">
-              {currentIndex + 1} / {services.length}
-            </div>
-            <button className="nav-arrow next-arrow" onClick={nextService}>
-              <FaArrowRight />
-            </button>
+          <div className="section-header service-details-heading">
+            <h2>Service details</h2>
           </div>
-
-          <div className="service-details-container">
-            <div className="service-main-content">
+          <div className="all-service-redesign">
+            {displayedServices.map((service, serviceIndex) => (
+              <article className="service-redesign-card" id={service.id} key={service.id} style={{ '--service-color': service.color }}>
+                <div className="service-redesign-image"><img src={service.image} alt={service.title} /></div>
+                <div className="service-redesign-body">
+                  <header className="service-redesign-header">
+                    <div className="service-redesign-label"><span>{String(serviceIndex + 1).padStart(2, '0')}</span><i>{service.icon}</i></div>
+                    <h3>{service.title}</h3>
+                    <p>{service.fullDescription}</p>
+                  </header>
+                  <div className="service-redesign-info">
+                    <section>
+                      <h4>Key Features</h4>
+                      <ul className="service-feature-list">{service.features.map(feature => <li key={feature}><FaCheck />{feature}</li>)}</ul>
+                    </section>
+                    <section>
+                      <h4>Technical Specifications</h4>
+                      <dl className="service-spec-list">{Object.entries(service.specifications).map(([key, value]) => <div key={key}><dt>{key}</dt><dd>{value}</dd></div>)}</dl>
+                    </section>
+                  </div>
+                  <section className="service-applications">
+                    <h4>Common Applications</h4>
+                    <ul>{service.applications.map(application => <li key={application}>{application}</li>)}</ul>
+                  </section>
+                </div>
+              </article>
+            ))}
+          </div>
+          {false && (
+          <div className="all-service-details">
+            {displayedServices.map((service, serviceIndex) => (
+              <article className="service-detail-track" id={service.id} key={service.id} style={{ '--service-color': service.color }}>
+                <div className="service-details-container">
+                  <div className="service-main-content">
               <div className="service-header">
                 <div className="service-title-section">
-                  <div className="service-icon-large" style={{ color: selectedService.color }}>
-                    {selectedService.icon}
+                  <div className="service-detail-number">{String(serviceIndex + 1).padStart(2, '0')}</div>
+                  <div className="service-icon-large" style={{ color: service.color }}>
+                    {service.icon}
                   </div>
                   <div>
-                    <h2>{selectedService.title}</h2>
-                    <p className="service-description-full">{selectedService.fullDescription}</p>
+                    <h2>{service.title}</h2>
+                    <p className="service-description-full">{service.fullDescription}</p>
                   </div>
                 </div>
               </div>
@@ -331,9 +245,9 @@ const services = [
                 <div className="features-section">
                   <h3>Key Features</h3>
                   <div className="features-list">
-                    {selectedService.features.map((feature, index) => (
+                    {service.features.map((feature, index) => (
                       <div key={index} className="feature-item">
-                        <FaCheck className="check-icon" style={{ color: selectedService.color }} />
+                        <FaCheck className="check-icon" style={{ color: service.color }} />
                         <span>{feature}</span>
                       </div>
                     ))}
@@ -343,7 +257,7 @@ const services = [
                 <div className="specifications-section">
                   <h3>Technical Specifications</h3>
                   <div className="specs-grid">
-                    {Object.entries(selectedService.specifications).map(([key, value], index) => (
+                    {Object.entries(service.specifications).map(([key, value], index) => (
                       <div key={index} className="spec-item">
                         <span className="spec-key">{key}</span>
                         <span className="spec-value">{value}</span>
@@ -355,7 +269,7 @@ const services = [
                 <div className="applications-section">
                   <h3>Common Applications</h3>
                   <div className="applications-tags">
-                    {selectedService.applications.map((application, index) => (
+                    {service.applications.map((application, index) => (
                       <span key={index} className="application-tag">
                         {application}
                       </span>
@@ -363,20 +277,29 @@ const services = [
                   </div>
                 </div>
               </div>
-            </div>
+                  </div>
 
-            <div className="service-image-sidebar">
-              <div className="service-image-container">
-                <img 
-                  src={selectedService.image} 
-                  alt={selectedService.title}
-                  className="service-detail-image"
-                  onError={(e) => {
-                    e.target.src = `https://via.placeholder.com/500x400/667eea/ffffff?text=${encodeURIComponent(selectedService.title)}`;
-                  }}
-                />
-                <div className="image-overlay" style={{ background: selectedService.gradient }}></div>
-              </div>
+                  <div className="service-image-sidebar">
+                    <div className="service-image-container">
+                      <img src={service.image} alt={service.title} className="service-detail-image" />
+                      <div className="image-overlay" style={{ background: service.gradient }}></div>
+                    </div>
+                  </div>
+                </div>
+              </article>
+            ))}
+          </div>
+          )}
+        </div>
+      </section>
+
+      <section className="services-cta">
+        <div className="container">
+          <div className="cta-content">
+            <h2>Ready to Start Your Project?</h2>
+            <p>Get in touch with our team for a free consultation</p>
+            <div className="cta-buttons">
+              <Link to="/contact-us" className="btn-primary">Get Free Quote</Link>
             </div>
           </div>
         </div>

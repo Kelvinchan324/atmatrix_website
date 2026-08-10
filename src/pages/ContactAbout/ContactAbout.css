@@ -1,0 +1,90 @@
+.contact-about-page {
+  min-height: 100vh;
+  background: #08111f;
+  color: #d7e1ef;
+}
+
+.contact-about-page .contact-page,
+.contact-about-page .about-us { background: #08111f; }
+
+.contact-about-page .contact-page .social-media-section {
+  padding-top: 140px;
+  border-bottom: 1px solid rgba(173, 196, 228, .16);
+  background: radial-gradient(circle at 50% 0%, #203454 0%, #111c2e 45%, #08111f 100%);
+}
+
+.contact-about-page .contact-page .section-header h1 {
+  margin-bottom: 1rem;
+  color: #f5f8ff !important;
+  font-size: clamp(2.8rem, 6vw, 5rem);
+}
+
+.contact-about-page .contact-page .section-header p,
+.contact-about-page .contact-page .platform-description,
+.contact-about-page .contact-page .action-card p { color: #bdc9da !important; }
+
+.contact-about-page .contact-page .social-platform-card,
+.contact-about-page .contact-page .social-platform-card:hover,
+.contact-about-page .contact-page .action-card {
+  border: 1px solid rgba(173, 196, 228, .18);
+  background: #17243a !important;
+  box-shadow: 0 14px 34px rgba(0, 0, 0, .24);
+}
+
+.contact-about-page .contact-page .social-platform-card {
+  display: flex;
+  flex-direction: column;
+  min-height: 430px;
+  padding: 3.5rem 2.5rem;
+}
+.contact-about-page .contact-page .social-platform-card .platform-btn { margin-top: auto; }
+.contact-about-page .contact-page .quick-actions { align-items: stretch; }
+.contact-about-page .contact-page .action-card {
+  min-height: 250px;
+  padding: 2.5rem;
+}
+
+.contact-about-page .contact-page .social-platform-card h3,
+.contact-about-page .contact-page .action-card h4 { color: #f4f8ff !important; }
+.contact-about-page .contact-page .platform-handle,
+.contact-about-page .contact-page .email-address { color: #7fdde7 !important; }
+
+.contact-about-page .about-us > .hero { border-bottom: 1px solid rgba(108, 99, 255, .35); }
+.contact-about-page .about-us > .company-overview-compact {
+  background: #0d1728 !important;
+  border-bottom: 1px solid rgba(173, 196, 228, .15);
+}
+
+.contact-about-page .about-us .compact-overview-content,
+.contact-about-page .about-us .compact-section,
+.contact-about-page .about-us .compact-values { color: #d7e1ef; }
+
+.contact-about-page .about-us .compact-section h2,
+.contact-about-page .about-us .compact-values h3 { color: #f4f8ff !important; }
+.contact-about-page .about-us .compact-section p { color: #bdc9da !important; }
+.contact-about-page .about-us .value-tag {
+  border: 1px solid rgba(127, 221, 231, .25);
+  background: #17243a !important;
+  color: #e8f1ff !important;
+}
+
+.contact-about-page .about-us > .detailed-member-section {
+  border-bottom: 1px solid rgba(173, 196, 228, .13);
+  background: #111c2e !important;
+}
+.contact-about-page .about-us > .detailed-member-section:nth-of-type(even) { background: #0d1728 !important; }
+.contact-about-page .about-us .detailed-member-content {
+  border: 1px solid rgba(173, 196, 228, .16);
+  border-radius: 14px;
+  background: #17243a;
+  box-shadow: 0 14px 32px rgba(0, 0, 0, .2);
+}
+.contact-about-page .about-us .member-header-detailed h3 { color: #f4f8ff !important; }
+.contact-about-page .about-us .member-role-detailed { color: #7fdde7 !important; }
+.contact-about-page .about-us .member-bio-detailed p { color: #c4d0e1 !important; }
+
+@media (max-width: 680px) {
+  .contact-about-page .contact-page .social-media-section { padding-top: 115px; }
+  .contact-about-page .contact-page .social-platform-card { min-height: 390px; padding: 2.75rem 1.5rem; }
+  .contact-about-page .contact-page .action-card { min-height: 220px; padding: 2rem 1.5rem; }
+}

@@ -79,96 +79,33 @@ const Header = () => {
   </Link>
   {isSteamOpen && (
     <div className="dropdown-menu">
-      {/* AI & Programming */}
       <Link 
-        to="/steam-courses#ai-programming" 
+        to="/steam-courses#steam-car"
         className="dropdown-item"
-        onClick={() => handleNavClick('/steam-courses#ai-programming', true)}
+        onClick={() => handleNavClick('/steam-courses#steam-car', true)}
       >
-        🤖 Basic AI Course
+        🚗 STEAM Car Competition Series
       </Link>
       <Link 
-        to="/steam-courses#ai-programming" 
+        to="/steam-courses#ai-learning"
         className="dropdown-item"
-        onClick={() => handleNavClick('/steam-courses#ai-programming', true)}
+        onClick={() => handleNavClick('/steam-courses#ai-learning', true)}
       >
-        🧠 Intermediate AI Course
-      </Link>
-      <Link 
-        to="/steam-courses#ai-programming" 
-        className="dropdown-item"
-        onClick={() => handleNavClick('/steam-courses#ai-programming', true)}
-      >
-        🐍 Python Programming Fundamentals
-      </Link>
-
-      {/* Robotics & Autonomous Systems */}
-      <Link 
-        to="/steam-courses#robotics-autonomous" 
-        className="dropdown-item"
-        onClick={() => handleNavClick('/steam-courses#robotics-autonomous', true)}
-      >
-        🦮 Robotic Dog Course
-      </Link>
-      <Link 
-        to="/steam-courses#robotics-autonomous" 
-        className="dropdown-item"
-        onClick={() => handleNavClick('/steam-courses#robotics-autonomous', true)}
-      >
-        ⚙️ Robotics & Automation Engineering
-      </Link>
-      <Link 
-        to="/steam-courses#robotics-autonomous" 
-        className="dropdown-item"
-        onClick={() => handleNavClick('/steam-courses#robotics-autonomous', true)}
-      >
-        🛰️ DIY Satellite Technology
-      </Link>
-
-      {/* IoT & Embedded Hardware */}
-      <Link 
-        to="/steam-courses#iot-embedded" 
-        className="dropdown-item"
-        onClick={() => handleNavClick('/steam-courses#iot-embedded', true)}
-      >
-        📡 IoT with Raspberry Pi & Sensors
-      </Link>
-      <Link 
-        to="/steam-courses#iot-embedded" 
-        className="dropdown-item"
-        onClick={() => handleNavClick('/steam-courses#iot-embedded', true)}
-      >
-        👁️ AI Computer Vision on Raspberry Pi
-      </Link>
-      <Link 
-        to="/steam-courses#iot-embedded" 
-        className="dropdown-item"
-        onClick={() => handleNavClick('/steam-courses#iot-embedded', true)}
-      >
-        🔌 Electronics & Circuit Design
-      </Link>
-
-      {/* 3D Printing & Digital Fabrication */}
-      <Link 
-        to="/steam-courses#3d-printing" 
-        className="dropdown-item"
-        onClick={() => handleNavClick('/steam-courses#3d-printing', true)}
-      >
-        🖊️ 3D Printing Pen Artistry
+        🧠 AI Learning Series
       </Link>
       <Link 
         to="/steam-courses#3d-printing" 
         className="dropdown-item"
         onClick={() => handleNavClick('/steam-courses#3d-printing', true)}
       >
-        🖨️ 3D Printing Fundamentals
+        🖨️ 3D Printing Series
       </Link>
       <Link 
-        to="/steam-courses#3d-printing" 
+        to="/steam-courses#robotics-space"
         className="dropdown-item"
-        onClick={() => handleNavClick('/steam-courses#3d-printing', true)}
+        onClick={() => handleNavClick('/steam-courses#robotics-space', true)}
       >
-        🎨 3D CAD Modeling Mastery
+        🛰️ Robotics and Space Series
       </Link>
     </div>
   )}
@@ -214,20 +151,6 @@ const Header = () => {
         onClick={() => handleNavClick('/services#3d-printing', true)}
       >
         🖨️ 3D Printing Service
-      </Link>
-      <Link 
-        to="/services#laser-engraving" 
-        className="dropdown-item"
-        onClick={() => handleNavClick('/services#laser-engraving', true)}
-      >
-        🔥 Laser Engraving & Cutting
-      </Link>
-      <Link 
-        to="/services#cnc-machining" 
-        className="dropdown-item"
-        onClick={() => handleNavClick('/services#cnc-machining', true)}
-      >
-        ⚙️ CNC Machining
       </Link>
       <Link 
         to="/services#robotic-prototyping" 
@@ -281,17 +204,17 @@ const Header = () => {
           )}
         </div>
 
-        <Link 
-          to="/about-us" 
-          onClick={() => handleNavClick('/about-us')}
+        <Link
+          to="/news"
+          onClick={() => handleNavClick('/news')}
         >
-          About Us
+          News
         </Link>
         <Link 
           to="/contact-us" 
           onClick={() => handleNavClick('/contact-us')}
         >
-          Contact Us
+          Contact & About
         </Link>
       </nav>
 

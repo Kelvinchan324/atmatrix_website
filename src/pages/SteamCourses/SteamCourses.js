@@ -1,10 +1,11 @@
-import React, { useEffect, useRef, useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { Link, useLocation } from 'react-router-dom';
-import { FaArrowUp, FaEnvelope, FaPause, FaPlay, FaTimes } from 'react-icons/fa';
+import { FaArrowUp, FaEnvelope, FaTimes } from 'react-icons/fa';
 import './SteamCourses.css';
 import Footer from '../../components/Footer/Footer';
+import { withManagedTracks } from '../../content/managedContent';
 
-const tracks = [
+export const tracks = [
   {
     id: 'steam-car',
     number: '01',
@@ -168,11 +169,12 @@ const tracks = [
 ];
 
 const SteamCourses = () => {
+  const courseTracks = withManagedTracks(tracks);
   const location = useLocation();
-  const videoRef = useRef(null);
-  const [isVideoPlaying, setIsVideoPlaying] = useState(false);
   const [selectedCourse, setSelectedCourse] = useState(null);
   const [showScrollTop, setShowScrollTop] = useState(false);
+  const [activeTrack, setActiveTrack] = useState(courseTracks[0].id);
+  const selectedTrack = courseTracks.find(track => track.id === activeTrack) || courseTracks[0];
 
   useEffect(() => {
     if (location.hash) {
@@ -191,44 +193,69 @@ const SteamCourses = () => {
     return () => { document.body.style.overflow = ''; };
   }, [selectedCourse]);
 
-  const toggleVideo = () => {
-    if (!videoRef.current) return;
-    if (videoRef.current.paused) videoRef.current.play();
-    else videoRef.current.pause();
-  };
-
   return (
     <div className="steam-courses-page">
       <section className="courses-hero">
-        <div className="hero-video-container">
-          <video ref={videoRef} className="hero-video" muted loop playsInline onPlay={() => setIsVideoPlaying(true)} onPause={() => setIsVideoPlaying(false)}>
-            <source src="./assets/steam_courses_hero.mp4" type="video/mp4" />
-          </video>
-          <div className="video-overlay" />
-          <div className="video-controls"><button onClick={toggleVideo} className="video-control-btn" aria-label={isVideoPlaying ? 'Pause video' : 'Play video'}>{isVideoPlaying ? <FaPause /> : <FaPlay />}</button></div>
-        </div>
         <div className="hero-content">
-          <span className="hero-eyebrow">A.T.Matrix learning pathways</span>
-          <h1>STEAM Courses</h1>
-          <p className="hero-subtitle">Four progressive tracks. Fifteen hands-on courses. One pathway from curiosity to creation.</p>
-          <a className="hero-track-link" href="#course-pathways">Explore the four tracks</a>
+          <h1>Our STEAM Courses</h1>
+          <p className="hero-subtitle">Four progressive tracks. One pathway from curiosity to creation.</p>
         </div>
       </section>
 
       <main id="course-pathways" className="pathways-section">
         <div className="container">
+          <section className="course-pathway-overview" aria-labelledby="pathway-overview-title">
+            <div className="section-header pathways-heading">
+              <h2 id="pathway-overview-title">Course track pathway</h2>
+            </div>
+
+            <div className="course-pathway-lines" role="tablist" aria-label="STEAM course pathways">
+              {courseTracks.map(track => (
+                <div
+                  className={`course-pathway-line ${activeTrack === track.id ? 'active' : ''}`}
+                  key={track.id}
+                  role="tab"
+                  tabIndex="0"
+                  aria-selected={activeTrack === track.id}
+                  style={{ '--track-color': track.color }}
+                  onMouseEnter={() => setActiveTrack(track.id)}
+                  onFocus={() => setActiveTrack(track.id)}
+                  onClick={() => setActiveTrack(track.id)}
+                >
+                  <span className="course-pathway-name"><small>{track.number}</small>{track.title}</span>
+                  <span className="course-pathway-levels">
+                    {track.courses.map((course, index) => (
+                      <span className="course-pathway-level" key={course.title} tabIndex="0">
+                        <i /><b>L{index + 1}</b>
+                        <span className="course-pathway-popover">
+                          <img src={course.image} alt="" />
+                          <span><small>Level {index + 1}</small><strong>{course.title}</strong><em>{course.summary}</em></span>
+                        </span>
+                      </span>
+                    ))}
+                  </span>
+                </div>
+              ))}
+            </div>
+
+            <div className="course-pathway-intro" style={{ '--track-color': selectedTrack.color }}>
+              <span>{selectedTrack.number} / Selected pathway</span>
+              <h3>{selectedTrack.title}</h3>
+              <p>{selectedTrack.description}</p>
+            </div>
+
+          </section>
+
           <div className="section-header pathways-heading">
-            <span className="section-kicker">Choose your pathway</span>
-            <h2>Four STEAM course tracks</h2>
-            <p>Each track builds skills level by level. Courses can also be taken separately, so every learner can start at the right stage.</p>
+            <h2>Track and course details</h2>
           </div>
 
           <nav className="track-jump-nav" aria-label="Course tracks">
-            {tracks.map(track => <a key={track.id} href={`#${track.id}`}><span>{track.number}</span>{track.shortTitle}</a>)}
+            {courseTracks.map(track => <a key={track.id} href={`#${track.id}`}><span>{track.number}</span>{track.shortTitle}</a>)}
           </nav>
 
           <div className="tracks-list">
-            {tracks.map((track) => (
+            {courseTracks.map((track) => (
               <section className="track-section" id={track.id} key={track.id} style={{ '--track-color': track.color }}>
                 <header className="track-header">
                   <div className="track-number">{track.number}</div>

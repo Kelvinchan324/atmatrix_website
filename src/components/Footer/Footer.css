@@ -395,3 +395,23 @@
     font-size: 1.2rem !important;
   }
 }
+
+.steam-courses .track-link {
+  display: grid;
+  grid-template-columns: 2rem 1fr;
+  align-items: center;
+  gap: .65rem;
+  padding: .7rem .8rem;
+  border: 1px solid rgba(255, 255, 255, .08);
+  border-left: 3px solid rgba(231, 76, 60, .65);
+  border-radius: 6px;
+  background: rgba(255, 255, 255, .035);
+  line-height: 1.35;
+}
+
+.steam-courses .track-link span {
+  color: #ff8174;
+  font-size: .72rem;
+  font-weight: 800;
+  letter-spacing: .08em;
+}

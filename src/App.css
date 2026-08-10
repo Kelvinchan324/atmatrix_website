@@ -19,6 +19,182 @@ body {
   min-height: 100vh;
 }
 
+/* Global color theme. Dark is the default before React loads. */
+:root {
+  --site-bg: #0b1220;
+  --site-bg-soft: #111c2e;
+  --site-surface: #17243a;
+  --site-surface-raised: #1d2c45;
+  --site-text: #edf4ff;
+  --site-text-muted: #aebbd0;
+  --site-border: rgba(173, 196, 228, 0.16);
+  --site-shadow: 0 14px 38px rgba(0, 0, 0, 0.28);
+}
+
+:root[data-theme='light'] {
+  --site-bg: #ffffff;
+  --site-bg-soft: #ffffff;
+  --site-surface: #ffffff;
+  --site-surface-raised: #ffffff;
+  --site-text: #17243c;
+  --site-text-muted: #667287;
+  --site-border: #dfe5ec;
+  --site-shadow: 0 12px 30px rgba(18, 35, 61, 0.1);
+}
+
+html, body, .App {
+  background: var(--site-bg);
+  color: var(--site-text);
+  transition: background-color 0.25s ease, color 0.25s ease;
+}
+
+/* Dark mode: unify all formerly light pages and cards. */
+:root[data-theme='dark'] :is(
+  .steam-courses-page, .pathways-section, .services-page, .services-overview,
+  .service-details-section, .rnd-page, .rnd-overview, .research-projects,
+  .contact-page, .social-media-section, .contact-section, .about-us,
+  .company-overview, .team-section, .news-page, .news-main
+) {
+  background: var(--site-bg) !important;
+  color: var(--site-text) !important;
+}
+
+:root[data-theme='dark'] :is(
+  .pathway-course-card, .track-jump-nav a, .service-overview-card,
+  .service-details-container, .service-content-grid > div, .project-card,
+  .research-card, .social-platform-card, .contact-card, .action-card,
+  .company-content, .company-stats, .team-member-detailed, .featured-news,
+  .news-card, .news-empty, .news-modal, .course-modal, .topics-grid div,
+  .modal-info-grid > div, .team-card, .course-card, .course-content
+) {
+  background: var(--site-surface) !important;
+  border-color: var(--site-border) !important;
+  color: var(--site-text) !important;
+  box-shadow: var(--site-shadow) !important;
+}
+
+:root[data-theme='dark'] :is(
+  .section-header h2, .pathways-heading h2, .pathway-course-body h3,
+  .service-overview-card h3, .service-title-section h2, .project-card h3,
+  .research-card h3, .social-platform-card h3, .contact-card h3,
+  .company-content h2, .team-member-detailed h3, .featured-content h2,
+  .news-section-header h2, .news-card-content h3, .news-modal-content h2,
+  .course-content h3, .team-content h3, .modal-section h3,
+  .modal-info-grid h3
+) { color: var(--site-text) !important; }
+
+:root[data-theme='dark'] :is(
+  .section-header p, .pathways-heading p, .pathway-course-body > p,
+  .service-overview-card > p, .service-description-full, .project-card p,
+  .research-card p, .platform-description, .contact-card p, .action-card p,
+  .company-content p, .member-bio-detailed p, .featured-content > p,
+  .news-card-content p, .news-modal-content > p, .course-content p,
+  .team-content p, .modal-info-grid p
+) { color: var(--site-text-muted) !important; }
+
+:root[data-theme='dark'] :is(.news-filters button, .feature-tag, .spec-item, .application-tag) {
+  background: var(--site-surface-raised) !important;
+  border-color: var(--site-border) !important;
+  color: var(--site-text-muted) !important;
+}
+
+:root[data-theme='dark'] .news-filters button.active,
+:root[data-theme='dark'] .news-filters button:hover { background: #35d0df !important; color: #0b1728 !important; }
+
+/* Light mode also brings the dark homepage sections into the same system. */
+:root[data-theme='light'] :is(
+  .video-gallery-section, .courses-section, .services-section.dark-theme,
+  .rnd-section.with-video, .team-section
+) { background: var(--site-bg-soft) !important; color: var(--site-text) !important; }
+
+:root[data-theme='light'] :is(
+  .services-section.dark-theme .services-bg-overlay,
+  .rnd-section.with-video .video-overlay, .team-section::before
+) { opacity: 0.08 !important; }
+
+:root[data-theme='light'] :is(
+  .services-section.dark-theme .section-header h2,
+  .rnd-section.with-video .section-header h2, .team-section .section-header h2,
+  .services-section.dark-theme .section-header p,
+  .rnd-section.with-video .section-header p, .team-section .section-header p
+) { color: var(--site-text) !important; text-shadow: none !important; }
+
+:root[data-theme='light'] :is(.service-card, .rnd-card, .team-card, .video-gallery-container) {
+  background: var(--site-surface) !important;
+  border-color: var(--site-border) !important;
+  color: var(--site-text) !important;
+  box-shadow: var(--site-shadow) !important;
+}
+
+:root[data-theme='light'] .footer,
+:root[data-theme='light'] .footer-line-1,
+:root[data-theme='light'] .footer-line-2 {
+  background: #e9eef5 !important;
+  color: #25344d !important;
+}
+
+:root[data-theme='light'] .footer :is(a, p, span) { color: #526078; }
+
+@media (prefers-reduced-motion: reduce) {
+  html, body, .App { transition: none; }
+}
+
+/* Enforce readable foreground/background contrast in both themes. */
+:root[data-theme='light'] .home,
+:root[data-theme='light'] .home > section:not(.hero) {
+  background: #ffffff !important;
+  color: #17243c !important;
+}
+
+:root[data-theme='light'] .home :is(.courses-bg-pattern, .courses-bg-overlay, .services-bg-pattern, .services-bg-overlay, .rnd-bg-pattern, .rnd-bg-overlay) {
+  opacity: 0 !important;
+}
+
+:root[data-theme='light'] .App :is(h1, h2, h3, h4, h5, h6, strong) {
+  color: #17243c;
+}
+
+:root[data-theme='light'] .App :is(p, li, label, time, dd) {
+  color: #526078;
+}
+
+:root[data-theme='dark'] .App :is(h1, h2, h3, h4, h5, h6, strong) {
+  color: #f2f7ff;
+}
+
+:root[data-theme='dark'] .App :is(p, li, label, time, dd) {
+  color: #b8c5d8;
+}
+
+/* Text over media always remains light, regardless of the selected theme. */
+:root section[class*='hero'] :is(h1, h2, h3, p, span),
+:root .home .hero :is(h1, h2, h3, p, span),
+:root .rnd-video-container :is(h1, h2, h3, p, span),
+:root .video-gallery-section .video-info :is(h1, h2, h3, h4, p, span) {
+  color: #ffffff !important;
+}
+
+:root[data-theme='light'] .home :is(.course-card, .course-content, .service-card, .rnd-card, .team-card, .team-content, .video-gallery-container, .video-thumbnails) {
+  background: #ffffff !important;
+  border-color: #dfe5ec !important;
+}
+
+:root[data-theme='light'] .home :is(.course-card, .service-card, .rnd-card, .team-card) :is(h2, h3, h4) {
+  color: #17243c !important;
+}
+
+:root[data-theme='light'] .home :is(.course-card, .service-card, .rnd-card, .team-card) :is(p, li) {
+  color: #526078 !important;
+}
+
+:root[data-theme='dark'] .home :is(.course-card, .service-card, .rnd-card, .team-card) :is(h2, h3, h4) {
+  color: #f2f7ff !important;
+}
+
+:root[data-theme='dark'] .home :is(.course-card, .service-card, .rnd-card, .team-card) :is(p, li) {
+  color: #b8c5d8 !important;
+}
+
 /* Container */
 .container {
   max-width: 1200px;

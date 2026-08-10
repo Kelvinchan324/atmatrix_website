@@ -15,7 +15,7 @@ const pageMetadata = {
   },
   '/services': {
     title: 'Robotics, 3D Printing & Engineering Services | A.T.Matrix',
-    description: 'Discover robotic dog rental, STEAM events, 3D printing, laser cutting, CNC machining, and robotic prototyping services from A.T.Matrix.'
+    description: 'Discover robotic dog rental, STEAM events, professional 3D printing, and robotic prototyping services from A.T.Matrix.'
   },
   '/rnd': {
     title: 'Robotics Research & Development | A.T.Matrix',
@@ -25,9 +25,13 @@ const pageMetadata = {
     title: 'About A.T.Matrix | Hong Kong STEAM & Robotics Team',
     description: 'Meet the A.T.Matrix team and learn how we combine education, engineering, robotics, and hands-on innovation to develop future-ready skills.'
   },
+  '/news': {
+    title: 'Latest News | A.T.Matrix STEAM & Robotics',
+    description: 'Read the latest A.T.Matrix news covering robotics awards, physical AI research, STEAM workshops, school events, and innovation milestones in Hong Kong.'
+  },
   '/contact-us': {
-    title: 'Contact A.T.Matrix | STEAM Courses & Engineering Enquiries',
-    description: 'Contact A.T.Matrix in Hong Kong about STEAM courses, school events, robotics projects, prototyping, digital fabrication, or research collaboration.'
+    title: 'Contact & About A.T.Matrix | Hong Kong STEAM & Robotics Team',
+    description: 'Contact A.T.Matrix about STEAM courses, robotics projects and collaborations, then meet the Hong Kong team combining education, engineering, design and innovation.'
   }
 };
 

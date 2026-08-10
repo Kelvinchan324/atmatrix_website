@@ -2,6 +2,7 @@ import React, { useState, useEffect, useRef } from 'react';
 import { useLocation } from 'react-router-dom';
 import './RnD.css';
 import Footer from '../../components/Footer/Footer';
+import { withManagedRnd } from '../../content/managedContent';
 import { 
   FaRobot,
   FaSatellite,
@@ -107,22 +108,23 @@ const RnD = () => {
       ]
     }
   ];
+  const displayedProjects = withManagedRnd(rndProjects);
 
   // Auto-advance carousel
   useEffect(() => {
     const interval = setInterval(() => {
-      setCurrentProject(prev => prev === rndProjects.length - 1 ? 0 : prev + 1);
+      setCurrentProject(prev => prev === displayedProjects.length - 1 ? 0 : prev + 1);
     }, 8000);
 
     return () => clearInterval(interval);
-  }, [rndProjects.length]);
+  }, [displayedProjects.length]);
 
   const handleNextProject = () => {
     if (isAnimating) return;
     
     setIsAnimating(true);
     setCurrentProject((prev) => 
-      prev === rndProjects.length - 1 ? 0 : prev + 1
+      prev === displayedProjects.length - 1 ? 0 : prev + 1
     );
     
     setTimeout(() => setIsAnimating(false), 500);
@@ -133,7 +135,7 @@ const RnD = () => {
     
     setIsAnimating(true);
     setCurrentProject((prev) => 
-      prev === 0 ? rndProjects.length - 1 : prev - 1
+      prev === 0 ? displayedProjects.length - 1 : prev - 1
     );
     
     setTimeout(() => setIsAnimating(false), 500);
@@ -148,7 +150,7 @@ const RnD = () => {
     setTimeout(() => setIsAnimating(false), 500);
   };
 
-  const currentProjectData = rndProjects[currentProject];
+  const currentProjectData = displayedProjects[currentProject];
 
   return (
     <div className="rnd-page">
@@ -219,7 +221,7 @@ const RnD = () => {
         <div className="container">
           <h2>Our R&D Projects</h2>
           <div className="projects-grid">
-            {rndProjects.map((project, index) => (
+            {displayedProjects.map((project, index) => (
               <div 
                 key={project.id} 
                 className="project-card"
@@ -257,7 +259,7 @@ const RnD = () => {
               <FaArrowLeft />
             </button>
             <div className="project-indicator">
-              {currentProject + 1} / {rndProjects.length}
+              {currentProject + 1} / {displayedProjects.length}
             </div>
             <button className="nav-arrow next-arrow" onClick={handleNextProject}>
               <FaArrowRight />

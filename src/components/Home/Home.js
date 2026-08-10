@@ -3,6 +3,9 @@ import { Link } from 'react-router-dom';
 import './Home.css';
 import Header from '../Header/Header';
 import Footer from '../Footer/Footer';
+import { tracks as steamCourseTracks } from '../../pages/SteamCourses/SteamCourses';
+import { newsArticles } from '../../pages/News/News';
+import { withManagedTracks, withManagedServices, withManagedRnd, withManagedNews } from '../../content/managedContent';
 import { FaArrowUp, FaRocket, FaPrint, FaMicrochip, FaRobot, FaSatellite, FaPalette, FaPlay, FaArrowLeft, FaArrowRight, FaBrain, FaCode, FaDog, FaCamera  } from 'react-icons/fa';
 
 const Home = () => {
@@ -149,20 +152,6 @@ const services = [
   },
   {
     id: 4,
-    title: "Laser Engraving",
-    description: "Create precise, permanent markings on various materials including wood, fabric, and leather. Ideal for custom gifts, branding, and industrial applications.",
-    image: "./assets/services/laser-engraving.jpg",
-    features: ["Permanent Markings", "Custom Branding", "Wood/Fabric/Leather"]
-  },
-  {
-    id: 5,
-    title: "CNC Machining",
-    description: "Our 3-axis CNC machining capabilities deliver precision parts from both wood and metal materials.",
-    image: "./assets/services/cnc-machining.jpg",
-    features: ["3-Axis Milling", "Wood / Metal", "Custom Part Fabrication"]
-  },
-  {
-    id: 6,
     title: "Robotic Prototyping",
     description: "We develop automated systems & robotic solutions designed to your operational requirements from concept to integration.",
     image: "./assets/services/robotic-prototyping.jpg",
@@ -175,16 +164,19 @@ const services = [
       id: 1,
       title: "Aerial-Ground Integrated Robotic System",
       description: "Hybrid robotic platforms that transition between aerial flight and ground operations for versatile mission capabilities.",
+      image: "./assets/rnd/aerial-ground-robot.jpg",
     },
     {
       id: 2,
       title: "Robotic Arm System with AI Integration",
       description: "Intelligent robotic arms with precision control and AI-driven automation for various applications",
+      image: "./assets/rnd/robotic-arm.jpg",
     },
     {
       id: 3,
       title: "Nano-Satellite Educational Kit Development",
       description: "Educational satellite kits that enable hands-on learning and research in space technology.",
+      image: "./assets/rnd/nano-satellite.png",
     }
   ];
 
@@ -192,7 +184,7 @@ const services = [
     {
       id: 1,
       name: "CHUM",
-      role: "Chief Executive Officer",
+      role: "Co-founder",
       bio: [
         "BA(CCA) & BEd(VA) (EDUHK)",
         "AD in Visual Communication Design (PolyU)", 
@@ -205,7 +197,7 @@ const services = [
     {
       id: 2,
       name: "Kelvin CHAN",
-      role: "Chief Technology Officer",
+      role: "Co-founder",
       bio: [
         "BSc in Physics, minor in Astrophysics & Cosmology (HKUST)",
         "Former Student Researcher at European Organization for Nuclear Research (CERN)", 
@@ -218,7 +210,7 @@ const services = [
     {
       id: 3,
       name: "Damon MO",
-      role: "Chief Marketing Officer",
+      role: "Co-founder",
       bio: [
         "BSc in Data Science (LU)",
         "AD in Information Technology (PolyU)", 
@@ -233,7 +225,7 @@ const services = [
     {
       id: 4,
       name: "Lucy LU",
-      role: "Chief Operating Officer",
+      role: "Co-founder",
       bio: [
         "BSc in Innovation, Design and Technology (HKUST)",
         "Team member of HKUST Robotics Team", 
@@ -245,12 +237,54 @@ const services = [
     }
     
   ];
+  const displayedTracks = withManagedTracks(steamCourseTracks);
+  const displayedServices = withManagedServices(services);
+  const displayedRnd = withManagedRnd(rndProjects);
+  const displayedNews = withManagedNews(newsArticles);
+
+  const partnerOrganizations = [
+    { name: 'Civil Aid Service', logo: './assets/partners/civil-aid-service.png' },
+    { name: 'CapyWise Labs', logo: './assets/partners/capywise-labs.png' },
+    { name: 'Kowloon Tong School', logo: './assets/partners/kowloon-tong-school.png' },
+    { name: 'The University of Hong Kong', logo: './assets/partners/hku.png', wide: true },
+    { name: 'Hong Kong Science and Technology Parks Corporation', logo: './assets/partners/hkstp.png', wide: true },
+    { name: 'Chum Studio Limited', logo: './assets/partners/chum-studio.png', wide: true },
+    { name: 'Kiangsu-Chekiang School', logo: './assets/partners/kiangsu-chekiang-school.png' }
+  ];
+
+  const partnerRows = [
+    partnerOrganizations.slice(0, 4),
+    partnerOrganizations.slice(4)
+  ];
+
+  const trackBenefits = {
+    'steam-car': 'Choose this pathway for a complete robotics challenge that connects computer vision, mechanical design, navigation and team competition.',
+    'ai-learning': 'Choose this pathway to progress from confident everyday AI use to building applications and understanding how machine learning works.',
+    '3d-printing': 'Choose this pathway to turn creative ideas into physical objects while developing practical design and fabrication skills.',
+    'robotics-space': 'Choose this pathway to combine programming, CAD and electronics in an ambitious satellite-inspired engineering project.'
+  };
 
   const [currentSlide, setCurrentSlide] = useState(0);
   const [isPaused, setIsPaused] = useState(false);
   const [isAnimating, setIsAnimating] = useState(false);
   const [showScrollTop, setShowScrollTop] = useState(false);
+  const [currentHomeNews, setCurrentHomeNews] = useState(0);
+  const [isNewsPaused, setIsNewsPaused] = useState(false);
+  const [activeTrackIntro, setActiveTrackIntro] = useState(displayedTracks[0].id);
+  const [activeServiceIntro, setActiveServiceIntro] = useState(displayedServices[0].id);
+  const [activeRndIntro, setActiveRndIntro] = useState(displayedRnd[0].id);
   const carouselRef = useRef(null);
+  const selectedTrackIntro = displayedTracks.find(track => track.id === activeTrackIntro) || displayedTracks[0];
+  const selectedServiceIntro = displayedServices.find(service => service.id === activeServiceIntro) || displayedServices[0];
+  const selectedRndIntro = displayedRnd.find(project => project.id === activeRndIntro) || displayedRnd[0];
+
+  useEffect(() => {
+    if (isNewsPaused) return undefined;
+    const newsTimer = window.setInterval(() => {
+      setCurrentHomeNews(current => (current + 1) % displayedNews.length);
+    }, 6000);
+    return () => window.clearInterval(newsTimer);
+  }, [isNewsPaused]);
 
   // Load videos from JSON file
   useEffect(() => {
@@ -402,84 +436,16 @@ const services = [
     return courses.slice(startIndex, startIndex + coursesPerSlide);
   };
 
-  // Services per slide based on screen size
-  const getServicesPerSlide = () => {
-    if (typeof window === 'undefined') return 2;
-    if (window.innerWidth < 768) return 1;
-    return 2;
-  };
-
-  // Services carousel state
-  const [currentServiceSlide, setCurrentServiceSlide] = useState(0);
-  const [isServicePaused, setIsServicePaused] = useState(false);
-  const [isServiceAnimating, setIsServiceAnimating] = useState(false);
-  const [servicesPerSlide, setServicesPerSlide] = useState(getServicesPerSlide());
-
-  // Handle window resize for services
-  useEffect(() => {
-    const handleResize = () => {
-      setServicesPerSlide(getServicesPerSlide());
-    };
-
-    window.addEventListener('resize', handleResize);
-    return () => window.removeEventListener('resize', handleResize);
-  }, []);
-
-  // Calculate total service slides
-  const totalServiceSlides = Math.ceil(services.length / servicesPerSlide);
-
-  // Smooth auto-scroll functionality for services
-  useEffect(() => {
-    if (isServicePaused || isServiceAnimating) return;
-
-    const interval = setInterval(() => {
-      setIsServiceAnimating(true);
-      setCurrentServiceSlide(current => current === totalServiceSlides - 1 ? 0 : current + 1);
-      setTimeout(() => setIsServiceAnimating(false), 700);
-    }, 5000);
-
-    return () => clearInterval(interval);
-  }, [totalServiceSlides, isServicePaused, isServiceAnimating]);
-
-  const handleNextServiceSlide = () => {
-    if (isServiceAnimating) return;
-    
-    setIsServiceAnimating(true);
-    setCurrentServiceSlide(current => 
-      current === totalServiceSlides - 1 ? 0 : current + 1
-    );
-    
-    setTimeout(() => setIsServiceAnimating(false), 700);
-  };
-
-  const handlePrevServiceSlide = () => {
-    if (isServiceAnimating) return;
-    
-    setIsServiceAnimating(true);
-    setCurrentServiceSlide(current => 
-      current === 0 ? totalServiceSlides - 1 : current - 1
-    );
-    
-    setTimeout(() => setIsServiceAnimating(false), 700);
-  };
-
-  const goToServiceSlide = (index) => {
-    if (isServiceAnimating || index === currentServiceSlide) return;
-    
-    setIsServiceAnimating(true);
-    setCurrentServiceSlide(index);
-    
-    setTimeout(() => setIsServiceAnimating(false), 700);
-  };
-
-  // Get services for current slide
-  const getCurrentSlideServices = () => {
-    const startIndex = currentServiceSlide * servicesPerSlide;
-    return services.slice(startIndex, startIndex + servicesPerSlide);
-  };
-
-  // R&D Animation State
-  const [isVisible, setIsVisible] = useState(false);
+  // R&D video playback state
+  const isServiceAnimating = false;
+  const currentServiceSlide = 0;
+  const totalServiceSlides = 0;
+  const setIsServicePaused = () => {};
+  const getCurrentSlideServices = () => [];
+  const handlePrevServiceSlide = () => {};
+  const handleNextServiceSlide = () => {};
+  const goToServiceSlide = () => {};
+  const isVisible = false;
   const rndRef = useRef(null);
   const videoRef = useRef(null);
 
@@ -489,7 +455,6 @@ const services = [
       (entries) => {
         entries.forEach((entry) => {
           if (entry.isIntersecting) {
-            setIsVisible(true);
             // Play video when section is visible
             if (videoRef.current) {
               videoRef.current.play().catch(error => {
@@ -576,7 +541,8 @@ const services = [
         </div>
       </section>
 
-      {/* Video Gallery Section - Added before Courses */}
+      {false && <>
+      {/* Legacy video gallery retained for future use */}
       <section className="video-gallery-section">
         <div className="video-bg-pattern"></div>
         <div className="video-bg-overlay"></div>
@@ -584,7 +550,6 @@ const services = [
         <div className="container">
           <div className="section-header">
             <h2>Our Video Gallery</h2>
-            <p>See our work in action through our latest videos (Click to play)</p>
           </div>
 
           {isLoadingVideos ? (
@@ -685,89 +650,131 @@ const services = [
           )}
         </div>
       </section>
+      </>}
 
-      {/* Courses Carousel Section with Background */}
+      <section className="home-news-section" aria-labelledby="home-news-heading">
+        <div className="container">
+          <div className="section-header">
+            <h2 id="home-news-heading">Latest News</h2>
+          </div>
+
+          <div
+            className="home-news-loop"
+            onMouseEnter={() => setIsNewsPaused(true)}
+            onMouseLeave={() => setIsNewsPaused(false)}
+            onFocus={() => setIsNewsPaused(true)}
+            onBlur={(event) => { if (!event.currentTarget.contains(event.relatedTarget)) setIsNewsPaused(false); }}
+          >
+            <article className="home-news-feature" key={displayedNews[currentHomeNews].id}>
+              <div className="home-news-image">
+                <img src={displayedNews[currentHomeNews].image} alt={displayedNews[currentHomeNews].alt} />
+                <span>{displayedNews[currentHomeNews].category}</span>
+              </div>
+              <div className="home-news-content">
+                <time>{displayedNews[currentHomeNews].date}</time>
+                <h3>{displayedNews[currentHomeNews].title}</h3>
+                <p>{displayedNews[currentHomeNews].excerpt}</p>
+                <Link to="/news">Read the full story <FaArrowRight /></Link>
+              </div>
+            </article>
+
+            <div className="home-news-controls">
+              <button onClick={() => setCurrentHomeNews(current => current === 0 ? displayedNews.length - 1 : current - 1)} aria-label="Previous news story"><FaArrowLeft /></button>
+              <div className="home-news-dots" aria-label="Choose a news story">
+                {displayedNews.map((article, index) => (
+                  <button key={article.id} className={index === currentHomeNews ? 'active' : ''} onClick={() => setCurrentHomeNews(index)} aria-label={`Show story ${index + 1}: ${article.title}`} aria-current={index === currentHomeNews ? 'true' : undefined}></button>
+                ))}
+              </div>
+              <button onClick={() => setCurrentHomeNews(current => (current + 1) % displayedNews.length)} aria-label="Next news story"><FaArrowRight /></button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Current STEAM course tracks */}
       <section id="courses" className="courses-section">
-        {/* Background Elements */}
         <div className="courses-bg-pattern"></div>
         <div className="courses-bg-overlay"></div>
-        
+
         <div className="container">
           <div className="section-header">
             <h2>Our STEAM Courses</h2>
-            <p>Where theory meets hands-on learning for real-world innovation</p>
           </div>
-          
-          <div 
-            className="courses-carousel"
-            onMouseEnter={() => setIsPaused(true)}
-            onMouseLeave={() => setIsPaused(false)}
-            ref={carouselRef}
-          >
-            <div className={`courses-slide-container ${isAnimating ? 'animating' : ''}`}>
-              {getCurrentSlideCourses().map((course, index) => (
-                <div 
-                  key={course.id} 
-                  className="course-card"
-                  style={{ 
-                    animationDelay: `${index * 0.1}s`,
-                    transition: 'transform 0.7s ease, opacity 0.7s ease'
+
+          <div className="track-introduction">
+            <h3>Choose Your Learning Pathway</h3>
+            <div className="track-timeline-list" role="tablist" aria-label="STEAM course pathways">
+              {displayedTracks.map((track) => (
+                <div
+                  role="tab"
+                  tabIndex="0"
+                  aria-selected={activeTrackIntro === track.id}
+                  aria-controls="track-introduction-panel"
+                  className={`track-timeline ${activeTrackIntro === track.id ? 'active' : ''}`}
+                  key={track.id}
+                  onClick={() => setActiveTrackIntro(track.id)}
+                  onMouseEnter={() => setActiveTrackIntro(track.id)}
+                  onFocus={() => setActiveTrackIntro(track.id)}
+                  onKeyDown={(event) => {
+                    if (event.key === 'Enter' || event.key === ' ') {
+                      event.preventDefault();
+                      setActiveTrackIntro(track.id);
+                    }
                   }}
+                  style={{ '--timeline-color': track.color }}
                 >
-                  <div className="course-icon-header">
-                    <div className="course-main-icon">
-                      {course.icon}
-                    </div>
-                    <div className="course-badge">{course.level}</div>
-                  </div>
-                  <div className="course-image-container">
-                    <img 
-                      src={course.image} 
-                      alt={course.title}
-                      className="course-image"
-                      onError={(e) => {
-                        e.target.src = `https://via.placeholder.com/400x300/667eea/ffffff?text=${encodeURIComponent(course.title)}`;
-                      }}
-                    />
-                  </div>
-                  <div className="course-content">
-                    <h3>{course.title}</h3>
-                    <p>{course.description}</p>
-                    <div className="course-meta">
-                      <span className="duration">📅 {course.duration}</span>
-                      <span className="level">🎯 {course.level}</span>
-                    </div>
-                    <Link to="/steam-courses" className="course-btn">Learn More</Link>
-                  </div>
+                  <span className="timeline-track-name"><small>{track.number}</small>{track.title}</span>
+                  <span className="timeline-levels">
+                    {track.courses.map((course, index) => (
+                      <span className="timeline-level" key={course.title} tabIndex="0" aria-label={`Level ${index + 1}: ${course.title}`}>
+                        <i></i><b>L{index + 1}</b>
+                        <span className="timeline-course-popover" role="tooltip">
+                          <img src={course.image} alt="" />
+                          <span><small>Level {index + 1}</small><strong>{course.title}</strong><em>{course.summary}</em></span>
+                        </span>
+                      </span>
+                    ))}
+                  </span>
                 </div>
               ))}
             </div>
 
-            {/* Navigation Arrows */}
-            <button className="carousel-btn carousel-prev" onClick={handlePrevSlide}>
-              ‹
-            </button>
-            <button className="carousel-btn carousel-next" onClick={handleNextSlide}>
-              ›
-            </button>
-
-            {/* Indicators */}
-            <div className="carousel-indicators">
-              {Array.from({ length: totalSlides }).map((_, index) => (
-                <button
-                  key={index}
-                  className={`indicator ${index === currentSlide ? 'active' : ''}`}
-                  onClick={() => goToSlide(index)}
-                />
-              ))}
+            <div className="track-introduction-panel" id="track-introduction-panel" role="tabpanel" style={{ '--timeline-color': selectedTrackIntro.color }}>
+              <div><span>Selected pathway</span><h3>{selectedTrackIntro.title}</h3></div>
+              <p>{selectedTrackIntro.description}</p>
+              <div className="track-why"><strong>Why choose this track?</strong><p>{trackBenefits[selectedTrackIntro.id]}</p></div>
             </div>
           </div>
 
-          {/* View All Courses Button */}
+          <div className="home-course-tracks">
+            {displayedTracks.map((track) => (
+              <article className="home-course-track" key={track.id} style={{ '--home-track-color': track.color }}>
+                <header className="home-track-header">
+                  <span>{track.number}</span>
+                  <h3>{track.title}</h3>
+                  <p>{track.courses.length} levels</p>
+                </header>
+
+                <div className="home-track-courses">
+                  {track.courses.map((course, index) => (
+                    <Link className="home-track-course" to={`/steam-courses#${track.id}`} key={course.title}>
+                      <div className="home-track-course-image">
+                        <img src={course.image} alt="" loading="lazy" />
+                        <span>Level {index + 1}</span>
+                      </div>
+                      <div>
+                        <h4>{course.title}</h4>
+                        <p>{course.summary}</p>
+                      </div>
+                    </Link>
+                  ))}
+                </div>
+              </article>
+            ))}
+          </div>
+
           <div className="view-all-courses">
-            <Link to="/steam-courses" className="btn-view-all">
-              View All Courses 
-            </Link>
+            <Link to="/steam-courses" className="btn-view-all">Explore full course details</Link>
           </div>
         </div>
       </section>
@@ -779,7 +786,31 @@ const services = [
         <div className="container">
           <div className="section-header">
             <h2>Our Services</h2>
-            <p>Transforming your innovative ideas into reality with our manufacturing services</p>
+          </div>
+
+          <div className="home-interactive-overview home-interactive-overview-large">
+            <div className="home-interactive-tabs" role="tablist" aria-label="Our services">
+              {displayedServices.map((service, index) => (
+                <div
+                  key={service.id}
+                  className={`home-interactive-tab ${activeServiceIntro === service.id ? 'active' : ''}`}
+                  role="tab"
+                  tabIndex="0"
+                  aria-selected={activeServiceIntro === service.id}
+                  onMouseEnter={() => setActiveServiceIntro(service.id)}
+                  onFocus={() => setActiveServiceIntro(service.id)}
+                  onClick={() => setActiveServiceIntro(service.id)}
+                >
+                  <span>{String(index + 1).padStart(2, '0')}</span>
+                  <strong>{service.title}</strong>
+                </div>
+              ))}
+            </div>
+            <div className="home-interactive-panel" role="tabpanel">
+              <img src={selectedServiceIntro.image} alt="" />
+              <div><small>Selected service</small><h3>{selectedServiceIntro.title}</h3><p>{selectedServiceIntro.description}</p></div>
+              <ul>{selectedServiceIntro.features.map(feature => <li key={feature}>✓ {feature}</li>)}</ul>
+            </div>
           </div>
           
           <div 
@@ -852,7 +883,7 @@ const services = [
           {/* View All Services Button */}
           <div className="view-all-services">
             <Link to="/services" className="btn-view-all">
-              View All Services 
+              Explore Our Services <FaArrowRight />
             </Link>
           </div>
         </div>
@@ -866,7 +897,31 @@ const services = [
         <div className="container">
           <div className="section-header">
             <h2>Research & Development</h2>
-            <p>Innovation Driven by Research</p>
+          </div>
+
+          <div className="home-interactive-overview home-interactive-overview-large">
+            <div className="home-interactive-tabs three-items" role="tablist" aria-label="Research and development projects">
+              {displayedRnd.map((project, index) => (
+                <div
+                  key={project.id}
+                  className={`home-interactive-tab ${activeRndIntro === project.id ? 'active' : ''}`}
+                  role="tab"
+                  tabIndex="0"
+                  aria-selected={activeRndIntro === project.id}
+                  onMouseEnter={() => setActiveRndIntro(project.id)}
+                  onFocus={() => setActiveRndIntro(project.id)}
+                  onClick={() => setActiveRndIntro(project.id)}
+                >
+                  <span>{String(index + 1).padStart(2, '0')}</span>
+                  <strong>{project.title}</strong>
+                </div>
+              ))}
+            </div>
+            <div className="home-interactive-panel rnd-interactive-panel" role="tabpanel">
+              <img src={selectedRndIntro.image} alt="" />
+              <div><small>Selected R&amp;D project</small><h3>{selectedRndIntro.title}</h3><p>{selectedRndIntro.description}</p></div>
+              <Link to="/rnd">Explore project details <FaArrowRight /></Link>
+            </div>
           </div>
 
           {/* R&D Testing Video - Directly after section header */}
@@ -889,7 +944,7 @@ const services = [
 
           {/* R&D Projects Cards */}
           <div className="rnd-projects">
-            {rndProjects.map((project, index) => (
+            {displayedRnd.map((project, index) => (
               <div 
                 key={project.id} 
                 className={`rnd-card ${isVisible ? 'visible' : ''}`}
@@ -907,8 +962,30 @@ const services = [
           {/* View More Details Button */}
           <div className="view-all-rnd">
             <Link to="/rnd" className="btn-view-all">
-              View R&D Details
+              Explore R&amp;D <FaArrowRight />
             </Link>
+          </div>
+        </div>
+      </section>
+
+      <section className="partners-section" aria-labelledby="partners-heading">
+        <div className="container partners-container">
+          <div className="section-header partners-header">
+            <h2 id="partners-heading">Organizations We’ve Worked With</h2>
+          </div>
+
+          <div className="partner-marquees">
+            {partnerRows.map((row, rowIndex) => (
+              <div className="partner-marquee" key={rowIndex}>
+                <div className={`partner-marquee-track ${rowIndex === 1 ? 'partner-marquee-reverse' : ''}`}>
+                  {[...row, ...row].map((organization, index) => (
+                    <div className="partner-logo-item" key={`${organization.name}-${index}`} aria-hidden={index >= row.length}>
+                      <img src={organization.logo} alt={index < row.length ? `${organization.name} logo` : ''} loading="lazy" />
+                    </div>
+                  ))}
+                </div>
+              </div>
+            ))}
           </div>
         </div>
       </section>

@@ -38,7 +38,7 @@ const AboutUs = () => {
     {   
       id: 1,
       name: "CHUM",
-      role: "Chief Executive Officer",
+      role: "Co-founder",
       bio: "Creative educator and designer with 5+ years experience in the creative industry. Founder of Chum Studio Limited, working with major clients including HKEX, Tuen Mun District Council, Tunlees Jewellery, Sundick Watch, Shansum, and Riscel. Passionate about bridging the gap between art, design, and technology education.",
       education: [
         "BA(CCA) & BEd(VA) - The Education University of Hong Kong",
@@ -56,7 +56,7 @@ const AboutUs = () => {
     {
       id: 2,
       name: "Kelvin CHAN",
-      role: "Chief Technology Officer", 
+      role: "Co-founder",
       bio: "Physics researcher and robotics expert with extensive experience at CERN and leading the HKUST Robotics Team. Specializes in advancing robotics and AI applications for education and industry. Passionate about transforming complex technology into accessible learning experiences.",
       education: [
         "BSc in Physics with minors in Astrophysics & Cosmology - HKUST",
@@ -74,7 +74,7 @@ const AboutUs = () => {
     {
       id: 3,
       name: "Damon MO",
-      role: "Chief Marketing Officer",
+      role: "Co-founder",
       bio: "Data scientist and STEM educator with 4+ years in the STEAM education industry. Successfully led multiple student teams to championship victories in regional and national robotics competitions. Expert in developing engaging STEM curriculum that combines technical skills with creative problem-solving.",
       education: [
         "BSc in Data Science - Lingnan University",
@@ -94,7 +94,7 @@ const AboutUs = () => {
     {
       id: 4,
       name: "Lucy LU",
-      role: "Chief Operating Officer",
+      role: "Co-founder",
       bio: "Innovation designer and robotics enthusiast from HKUST with expertise in product design and 3D animation. Designed groundbreaking products including an Independent Steering Wheelchair for enhanced mobility and an AI-powered Shoulder Pet Robot. Specializes in transforming complex technical concepts into accessible, user-friendly designs.",
       education: [
         "BSc in Innovation, Design and Technology - HKUST"
@@ -115,7 +115,7 @@ const AboutUs = () => {
     <div className="about-us">
       
       {/* Hero Section with Video Background */}
-      <section className="hero">
+      <section className="hero" data-section-title="About Matrix">
         <div className="video-background">
           <video 
             autoPlay 
@@ -139,7 +139,7 @@ const AboutUs = () => {
       </section>
 
       {/* Company Overview */}
-      <section className="company-overview-compact">
+      <section className="company-overview-compact" data-section-nav="false">
         <div className="container">
           <div className="compact-overview-grid">
             <div className="compact-overview-image">
@@ -189,6 +189,8 @@ const AboutUs = () => {
         <section 
           key={member.id} 
           className={`detailed-member-section ${index % 2 === 0 ? 'left-image' : 'right-image'}`}
+          data-section-title={index === 0 ? 'Co-founders' : undefined}
+          data-section-nav={index === 0 ? undefined : 'false'}
         >
           <div className="container">
             <div className="detailed-member-grid">

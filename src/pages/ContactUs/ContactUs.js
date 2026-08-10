@@ -3,7 +3,7 @@ import './ContactUs.css';
 import Footer from '../../components/Footer/Footer';
 import { FaArrowUp, FaEnvelope, FaLinkedin, FaInstagram, FaYoutube } from 'react-icons/fa';
 
-const Contact = () => {
+const Contact = ({ showFooter = true, showScrollTopButton = true }) => {
   const [showScrollTop, setShowScrollTop] = useState(false);
   // Social media links
   const socialMedia = [
@@ -55,7 +55,7 @@ const Contact = () => {
   return (
     <div className="contact-page">
       {/* Social Media Section */}
-      <section className="social-media-section">
+      <section className="social-media-section" data-section-title="Contact A.T.Matrix">
         <div className="container">
           <div className="section-header">
             <h1>Contact A.T.Matrix</h1>
@@ -107,11 +107,11 @@ const Contact = () => {
           </div>
         </div>
       </section>
-      <Footer />
+      {showFooter && <Footer />}
 
 
       {/* Scroll to Top Button */}
-      {showScrollTop && (
+      {showScrollTopButton && showScrollTop && (
         <button 
           className="scroll-to-top"
           onClick={scrollToTop}

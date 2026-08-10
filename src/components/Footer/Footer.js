@@ -61,8 +61,8 @@ const Footer = () => {
                 <Link to="/steam-courses" className="nav-link">Courses</Link>
                 <Link to="/services" className="nav-link">Services</Link>
                 <Link to="/rnd" className="nav-link">R&D</Link>
-                <Link to="/about-us" className="nav-link">About Us</Link>
-                <Link to="/contact-us" className="nav-link">Contact Us</Link>
+                <Link to="/news" className="nav-link">Latest News</Link>
+                <Link to="/contact-us" className="nav-link">Contact & About</Link>
               </div>
             </div>
           </div>
@@ -80,25 +80,10 @@ const Footer = () => {
           <h4 className="section-title">STEAM Courses</h4>
         </div>
         <div className="course-links">
-          {/* AI & Programming */}
-          <Link to="/steam-courses#ai-programming" className="course-link">Basic AI Course</Link>
-          <Link to="/steam-courses#ai-programming" className="course-link">Intermediate AI Course</Link>
-          <Link to="/steam-courses#ai-programming" className="course-link">Python Programming Fundamentals</Link>
-          
-          {/* Robotics & Autonomous Systems */}
-          <Link to="/steam-courses#robotics-autonomous" className="course-link">Robotic Dog Course</Link>
-          <Link to="/steam-courses#robotics-autonomous" className="course-link">Robotics & Automation Engineering</Link>
-          <Link to="/steam-courses#robotics-autonomous" className="course-link">DIY Satellite Technology</Link>
-          
-          {/* IoT & Embedded Hardware */}
-          <Link to="/steam-courses#iot-embedded" className="course-link">IoT with Raspberry Pi & Sensor Integration</Link>
-          <Link to="/steam-courses#iot-embedded" className="course-link">AI Computer Vision on Raspberry Pi</Link>
-          <Link to="/steam-courses#iot-embedded" className="course-link">Electronics & Circuit Design</Link>
-          
-          {/* 3D Printing & Digital Fabrication */}
-          <Link to="/steam-courses#3d-printing" className="course-link">3D Printing Pen Artistry</Link>
-          <Link to="/steam-courses#3d-printing" className="course-link">3D Printing Fundamentals</Link>
-          <Link to="/steam-courses#3d-printing" className="course-link">3D CAD Modeling Mastery</Link>
+          <Link to="/steam-courses#steam-car" className="course-link track-link"><span>01</span>STEAM Car Competition Series</Link>
+          <Link to="/steam-courses#ai-learning" className="course-link track-link"><span>02</span>AI Learning Series</Link>
+          <Link to="/steam-courses#3d-printing" className="course-link track-link"><span>03</span>3D Printing Series</Link>
+          <Link to="/steam-courses#robotics-space" className="course-link track-link"><span>04</span>Robotics and Space Series</Link>
         </div>
       </div>
 
@@ -112,8 +97,6 @@ const Footer = () => {
           <Link to="/services#go2-rental" className="service-link">Unitree GO2 Robotic Dog Rental</Link>
           <Link to="/services#steam-camps" className="service-link">STEAM Camps & Events</Link>
           <Link to="/services#3d-printing" className="service-link">3D Printing Service</Link>
-          <Link to="/services#laser-engraving" className="service-link">Laser Engraving & Cutting</Link>
-          <Link to="/services#cnc-machining" className="service-link">CNC Machining</Link>
           <Link to="/services#robotic-prototyping" className="service-link">Robotic Prototyping</Link>
         </div>
       </div>
