@@ -122,6 +122,25 @@ body {
   margin-top: 1.5rem;
 }
 
+.home-hero-mascot {
+  position: absolute;
+  z-index: 4;
+  right: clamp(18px, 5vw, 84px);
+  bottom: -1%;
+  width: clamp(180px, 23vw, 360px);
+  max-height: 68vh;
+  object-fit: contain;
+  pointer-events: none;
+  filter: drop-shadow(0 24px 32px rgba(0, 0, 0, .52));
+  animation: mascot-float 4.5s ease-in-out infinite;
+}
+
+@keyframes mascot-float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-10px); } }
+
+@media (max-width: 1100px) { .home-hero-mascot { right: -36px; width: clamp(150px, 22vw, 230px); opacity: .88; } }
+@media (max-width: 760px) { .home-hero-mascot { right: -32px; bottom: -8px; width: 150px; opacity: .45; } }
+@media (prefers-reduced-motion: reduce) { .home-hero-mascot { animation: none; } }
+
 .home .hero-buttons .btn {
   display: inline-flex;
   align-items: center;

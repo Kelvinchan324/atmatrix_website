@@ -4,6 +4,7 @@ import { FaArrowUp, FaEnvelope, FaTimes } from 'react-icons/fa';
 import './SteamCourses.css';
 import Footer from '../../components/Footer/Footer';
 import { withManagedTracks } from '../../content/managedContent';
+import { useLanguage } from '../../context/LanguageContext';
 
 export const tracks = [
   {
@@ -169,7 +170,13 @@ export const tracks = [
 ];
 
 const SteamCourses = () => {
-  const courseTracks = withManagedTracks(tracks);
+  const { language, isZh } = useLanguage();
+  const courseTracks = withManagedTracks(tracks, language);
+  const copy = isZh ? {
+    title: '我們的 STEAM 課程', subtitle: '四個循序漸進的系列，從好奇探索走向親手創造。', pathway: '課程系列路徑', pathways: 'STEAM 課程系列', level: '級別', selected: '已選系列', details: '系列及課程詳情', tracks: '課程系列', track: '課程系列', levels: '個級別', view: '查看課程詳情', start: '開始學習', ready: '準備展開您的 STEAM 學習旅程？', cta: '告訴我們學員的興趣及經驗，我們會協助選擇最合適的課程及級別。', contact: '查詢課程', close: '關閉課程詳情', learn: '學生將會學習', outcome: '完成成果', audience: '建議入學基礎', inquire: '查詢這項課程', scroll: '返回頁首'
+  } : {
+    title: 'Our STEAM Courses', subtitle: 'Four progressive tracks. One pathway from curiosity to creation.', pathway: 'Course track pathway', pathways: 'STEAM course pathways', level: 'Level', selected: 'Selected pathway', details: 'Track and course details', tracks: 'Course tracks', track: 'Course track', levels: 'levels', view: 'View course details', start: 'Start learning', ready: 'Ready to begin your STEAM journey?', cta: "Tell us about the learner's interests and experience, and we'll help identify the best course and level.", contact: 'Contact us about courses', close: 'Close course details', learn: 'What students will learn', outcome: 'Final outcome', audience: 'Recommended starting point', inquire: 'Inquire about this course', scroll: 'Scroll to top'
+  };
   const location = useLocation();
   const [selectedCourse, setSelectedCourse] = useState(null);
   const [showScrollTop, setShowScrollTop] = useState(false);
@@ -192,13 +199,14 @@ const SteamCourses = () => {
     document.body.style.overflow = selectedCourse ? 'hidden' : '';
     return () => { document.body.style.overflow = ''; };
   }, [selectedCourse]);
+  useEffect(() => setSelectedCourse(null), [language]);
 
   return (
     <div className="steam-courses-page">
       <section className="courses-hero">
         <div className="hero-content">
-          <h1>Our STEAM Courses</h1>
-          <p className="hero-subtitle">Four progressive tracks. One pathway from curiosity to creation.</p>
+          <h1>{copy.title}</h1>
+          <p className="hero-subtitle">{copy.subtitle}</p>
         </div>
       </section>
 
@@ -206,10 +214,10 @@ const SteamCourses = () => {
         <div className="container">
           <section className="course-pathway-overview" aria-labelledby="pathway-overview-title">
             <div className="section-header pathways-heading">
-              <h2 id="pathway-overview-title">Course track pathway</h2>
+              <h2 id="pathway-overview-title">{copy.pathway}</h2>
             </div>
 
-            <div className="course-pathway-lines" role="tablist" aria-label="STEAM course pathways">
+            <div className="course-pathway-lines" role="tablist" aria-label={copy.pathways}>
               {courseTracks.map(track => (
                 <div
                   className={`course-pathway-line ${activeTrack === track.id ? 'active' : ''}`}
@@ -228,8 +236,8 @@ const SteamCourses = () => {
                       <span className="course-pathway-level" key={course.title} tabIndex="0">
                         <i /><b>L{index + 1}</b>
                         <span className="course-pathway-popover">
-                          <img src={course.image} alt="" />
-                          <span><small>Level {index + 1}</small><strong>{course.title}</strong><em>{course.summary}</em></span>
+                          <img src={course.image} alt={course.title} />
+                          <span><small>{copy.level} {index + 1}</small><strong>{course.title}</strong><em>{course.summary}</em></span>
                         </span>
                       </span>
                     ))}
@@ -239,7 +247,7 @@ const SteamCourses = () => {
             </div>
 
             <div className="course-pathway-intro" style={{ '--track-color': selectedTrack.color }}>
-              <span>{selectedTrack.number} / Selected pathway</span>
+              <span>{selectedTrack.number} / {copy.selected}</span>
               <h3>{selectedTrack.title}</h3>
               <p>{selectedTrack.description}</p>
             </div>
@@ -247,10 +255,10 @@ const SteamCourses = () => {
           </section>
 
           <div className="section-header pathways-heading">
-            <h2>Track and course details</h2>
+            <h2>{copy.details}</h2>
           </div>
 
-          <nav className="track-jump-nav" aria-label="Course tracks">
+          <nav className="track-jump-nav" aria-label={copy.tracks}>
             {courseTracks.map(track => <a key={track.id} href={`#${track.id}`}><span>{track.number}</span>{track.shortTitle}</a>)}
           </nav>
 
@@ -260,22 +268,22 @@ const SteamCourses = () => {
                 <header className="track-header">
                   <div className="track-number">{track.number}</div>
                   <div>
-                    <p className="track-label">Course track</p>
+                    <p className="track-label">{copy.track}</p>
                     <h2>{track.title}</h2>
                     <p>{track.description}</p>
                   </div>
-                  <div className="track-count">{track.courses.length}<span>levels</span></div>
+                  <div className="track-count">{track.courses.length}<span>{copy.levels}</span></div>
                 </header>
 
                 <div className="track-course-grid">
                   {track.courses.map((course, index) => (
                     <article className="pathway-course-card" key={course.title}>
-                      <div className="pathway-course-image"><img src={course.image} alt="" /><span>Level {index + 1}</span></div>
+                      <div className="pathway-course-image"><img src={course.image} alt={course.title} /><span>{copy.level} {index + 1}</span></div>
                       <div className="pathway-course-body">
                         <p className="course-sequence">{String(index + 1).padStart(2, '0')} / {String(track.courses.length).padStart(2, '0')}</p>
                         <h3>{course.title}</h3>
                         <p>{course.summary}</p>
-                        <button type="button" onClick={() => setSelectedCourse({ ...course, level: index + 1, trackTitle: track.title, color: track.color })}>View course details <span aria-hidden="true">→</span></button>
+                        <button type="button" onClick={() => setSelectedCourse({ ...course, level: index + 1, trackTitle: track.title, color: track.color })}>{copy.view} <span aria-hidden="true">→</span></button>
                       </div>
                     </article>
                   ))}
@@ -288,34 +296,34 @@ const SteamCourses = () => {
 
       <section className="courses-cta">
         <div className="container cta-content">
-          <span className="section-kicker">Start learning</span>
-          <h2>Ready to begin your STEAM journey?</h2>
-          <p>Tell us about the learner’s interests and experience, and we’ll help identify the best course and level.</p>
-          <Link to="/contact-us" className="btn-primary"><FaEnvelope /> Contact us about courses</Link>
+          <span className="section-kicker">{copy.start}</span>
+          <h2>{copy.ready}</h2>
+          <p>{copy.cta}</p>
+          <Link to="/contact-us" className="btn-primary"><FaEnvelope /> {copy.contact}</Link>
         </div>
       </section>
 
       {selectedCourse && (
         <div className="course-modal-overlay" onClick={() => setSelectedCourse(null)} role="presentation">
           <div className="course-modal pathway-modal" role="dialog" aria-modal="true" aria-labelledby="course-modal-title" onClick={e => e.stopPropagation()}>
-            <button className="modal-close" onClick={() => setSelectedCourse(null)} aria-label="Close course details"><FaTimes /></button>
+            <button className="modal-close" onClick={() => setSelectedCourse(null)} aria-label={copy.close}><FaTimes /></button>
             <div className="pathway-modal-banner" style={{ '--modal-color': selectedCourse.color }}>
-              <span>{selectedCourse.trackTitle} · Level {selectedCourse.level}</span>
+              <span>{selectedCourse.trackTitle} · {copy.level} {selectedCourse.level}</span>
               <h2 id="course-modal-title">{selectedCourse.title}</h2>
             </div>
             <div className="modal-content">
-              <div className="modal-section"><h3>What students will learn</h3><div className="topics-grid">{selectedCourse.topics.map(topic => <div key={topic}>✓ {topic}</div>)}</div></div>
+              <div className="modal-section"><h3>{copy.learn}</h3><div className="topics-grid">{selectedCourse.topics.map(topic => <div key={topic}>✓ {topic}</div>)}</div></div>
               <div className="modal-info-grid">
-                <div><h3>Final outcome</h3><p>{selectedCourse.outcome}</p></div>
-                <div><h3>Recommended starting point</h3><p>{selectedCourse.audience}</p></div>
+                <div><h3>{copy.outcome}</h3><p>{selectedCourse.outcome}</p></div>
+                <div><h3>{copy.audience}</h3><p>{selectedCourse.audience}</p></div>
               </div>
-              <Link to="/contact-us" className="btn-contact modal-contact"><FaEnvelope /> Inquire about this course</Link>
+              <Link to="/contact-us" className="btn-contact modal-contact"><FaEnvelope /> {copy.inquire}</Link>
             </div>
           </div>
         </div>
       )}
 
-      {showScrollTop && <button className="scroll-to-top" onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })} aria-label="Scroll to top"><FaArrowUp /></button>}
+      {showScrollTop && <button className="scroll-to-top" onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })} aria-label={copy.scroll}><FaArrowUp /></button>}
       <Footer />
     </div>
   );

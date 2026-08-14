@@ -50,6 +50,8 @@
 .contact-about-page .contact-page .email-address { color: #7fdde7 !important; }
 
 .contact-about-page .about-us > .hero { border-bottom: 1px solid rgba(108, 99, 255, .35); }
+.contact-about-page .about-us > .hero .hero-content { max-width: 980px; padding: 2.5rem 3rem; }
+.contact-about-page .about-us > .hero .hero-content h1 { margin: 0; }
 .contact-about-page .about-us > .company-overview-compact {
   background: #0d1728 !important;
   border-bottom: 1px solid rgba(173, 196, 228, .15);

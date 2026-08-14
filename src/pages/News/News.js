@@ -4,6 +4,7 @@ import { FaArrowRight, FaCalendarAlt, FaEnvelope, FaTimes } from 'react-icons/fa
 import './News.css';
 import Footer from '../../components/Footer/Footer';
 import { withManagedNews } from '../../content/managedContent';
+import { useLanguage } from '../../context/LanguageContext';
 
 export const newsArticles = [
   {
@@ -64,46 +65,53 @@ export const newsArticles = [
 ];
 
 const News = () => {
-  const displayedNews = withManagedNews(newsArticles);
-  const [activeCategory, setActiveCategory] = useState('All');
+  const { language, isZh } = useLanguage();
+  const copy = isZh ? { all: '全部', empty: '暫時未有已發佈的消息。', journal: 'A.T.Matrix 動態', title: '最新消息', intro: '了解我們在比賽、學習體驗、STEAM 教育、實體人工智能及機械人研發方面的最新里程碑。', latest: '最新消息', readFull: '閱讀全文', studio: '工作室動態', more: '更多消息', filter: '按主題篩選消息', read: '閱讀消息', noMore: '這個主題暫時未有其他消息。', work: '與我們合作', cta: '正在構思項目、工作坊或合作計劃？', ctaText: '聯絡 A.T.Matrix，與我們共同創造 STEAM 及機械人領域的下一個故事。', contact: '聯絡我們的團隊', close: '關閉文章' } : { all: 'All', empty: 'No news stories have been published yet.', journal: 'A.T.Matrix Journal', title: 'Latest News', intro: 'Competition milestones, learning experiences and progress from our work across STEAM education, physical AI and robotics.', latest: 'Latest story', readFull: 'Read full story', studio: 'From the studio', more: 'More stories', filter: 'Filter news by topic', read: 'Read story', noMore: 'No additional stories in this topic yet.', work: 'Work with us', cta: 'Have a project, workshop or collaboration in mind?', ctaText: 'Connect with A.T.Matrix and help shape the next story in STEAM and robotics.', contact: 'Contact our team', close: 'Close article' };
+  const displayedNews = withManagedNews(newsArticles, language);
+  const [activeCategory, setActiveCategory] = useState(copy.all);
   const [selectedArticle, setSelectedArticle] = useState(null);
   const featuredArticle = displayedNews[0];
-  const categories = ['All', ...new Set(displayedNews.map(article => article.category))];
-  const visibleArticles = displayedNews.slice(1).filter(article => activeCategory === 'All' || article.category === activeCategory);
+  const categories = [copy.all, ...new Set(displayedNews.map(article => article.category))];
+  const visibleArticles = displayedNews.slice(1).filter(article => activeCategory === copy.all || article.category === activeCategory);
 
   useEffect(() => {
     document.body.style.overflow = selectedArticle ? 'hidden' : '';
     return () => { document.body.style.overflow = ''; };
   }, [selectedArticle]);
+  useEffect(() => { setActiveCategory(copy.all); setSelectedArticle(null); }, [language, copy.all]);
+
+  if (!featuredArticle) {
+    return <div className="news-page"><main className="news-main"><div className="container"><p className="news-empty">{copy.empty}</p></div></main><Footer /></div>;
+  }
 
   return (
     <div className="news-page">
       <section className="news-hero">
         <div className="news-hero-grid" aria-hidden="true" />
         <div className="container news-hero-content">
-          <span className="news-kicker">A.T.Matrix Journal</span>
-          <h1>Latest News</h1>
-          <p>Competition milestones, learning experiences and progress from our work across STEAM education, physical AI and robotics.</p>
+          <span className="news-kicker">{copy.journal}</span>
+          <h1>{copy.title}</h1>
+          <p>{copy.intro}</p>
         </div>
       </section>
 
       <main className="news-main">
         <div className="container">
           <article className="featured-news">
-            <div className="featured-image"><img src={featuredArticle.image} alt={featuredArticle.alt} /><span>Latest story</span></div>
+            <div className="featured-image"><img src={featuredArticle.image} alt={featuredArticle.alt} /><span>{copy.latest}</span></div>
             <div className="featured-content">
               <div className="news-meta"><span>{featuredArticle.category}</span><span><FaCalendarAlt /> {featuredArticle.date}</span></div>
               <h2>{featuredArticle.title}</h2>
               <p>{featuredArticle.excerpt}</p>
-              <div className="news-tags">{featuredArticle.tags.map(tag => <span key={tag}>{tag}</span>)}</div>
-              <button onClick={() => setSelectedArticle(featuredArticle)}>Read full story <FaArrowRight /></button>
+              <div className="news-tags">{(featuredArticle.tags || []).map(tag => <span key={tag}>{tag}</span>)}</div>
+              <button onClick={() => setSelectedArticle(featuredArticle)}>{copy.readFull} <FaArrowRight /></button>
             </div>
           </article>
 
           <section className="news-archive" aria-labelledby="news-archive-title">
             <header className="news-section-header">
-              <div><span className="news-kicker">From the studio</span><h2 id="news-archive-title">More stories</h2></div>
-              <div className="news-filters" aria-label="Filter news by topic">
+              <div><span className="news-kicker">{copy.studio}</span><h2 id="news-archive-title">{copy.more}</h2></div>
+              <div className="news-filters" aria-label={copy.filter}>
                 {categories.map(category => <button key={category} className={activeCategory === category ? 'active' : ''} onClick={() => setActiveCategory(category)}>{category}</button>)}
               </div>
             </header>
@@ -116,35 +124,35 @@ const News = () => {
                     <time><FaCalendarAlt /> {article.date}</time>
                     <h3>{article.title}</h3>
                     <p>{article.excerpt}</p>
-                    <button onClick={() => setSelectedArticle(article)}>Read story <FaArrowRight /></button>
+                    <button onClick={() => setSelectedArticle(article)}>{copy.read} <FaArrowRight /></button>
                   </div>
                 </article>
               ))}
             </div>
-            {visibleArticles.length === 0 && <p className="news-empty">No additional stories in this topic yet.</p>}
+            {visibleArticles.length === 0 && <p className="news-empty">{copy.noMore}</p>}
           </section>
         </div>
       </main>
 
       <section className="news-cta">
         <div className="container">
-          <span className="news-kicker">Work with us</span>
-          <h2>Have a project, workshop or collaboration in mind?</h2>
-          <p>Connect with A.T.Matrix and help shape the next story in STEAM and robotics.</p>
-          <Link to="/contact-us"><FaEnvelope /> Contact our team</Link>
+          <span className="news-kicker">{copy.work}</span>
+          <h2>{copy.cta}</h2>
+          <p>{copy.ctaText}</p>
+          <Link to="/contact-us"><FaEnvelope /> {copy.contact}</Link>
         </div>
       </section>
 
       {selectedArticle && (
         <div className="news-modal-overlay" onClick={() => setSelectedArticle(null)} role="presentation">
           <article className="news-modal" role="dialog" aria-modal="true" aria-labelledby="news-modal-title" onClick={event => event.stopPropagation()}>
-            <button className="news-modal-close" onClick={() => setSelectedArticle(null)} aria-label="Close article"><FaTimes /></button>
+            <button className="news-modal-close" onClick={() => setSelectedArticle(null)} aria-label={copy.close}><FaTimes /></button>
             <img src={selectedArticle.image} alt={selectedArticle.alt} />
             <div className="news-modal-content">
               <div className="news-meta"><span>{selectedArticle.category}</span><span><FaCalendarAlt /> {selectedArticle.date}</span></div>
               <h2 id="news-modal-title">{selectedArticle.title}</h2>
               <p>{selectedArticle.body}</p>
-              <div className="news-tags">{selectedArticle.tags.map(tag => <span key={tag}>{tag}</span>)}</div>
+              <div className="news-tags">{(selectedArticle.tags || []).map(tag => <span key={tag}>{tag}</span>)}</div>
             </div>
           </article>
         </div>

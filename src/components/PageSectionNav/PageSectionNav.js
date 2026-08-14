@@ -2,6 +2,7 @@ import React, { useEffect, useState } from 'react';
 import { useLocation } from 'react-router-dom';
 import { FaChevronRight, FaListUl, FaTimes } from 'react-icons/fa';
 import './PageSectionNav.css';
+import { useLanguage } from '../../context/LanguageContext';
 
 const makeSectionId = (label, index, usedIds) => {
   const base = label
@@ -21,6 +22,7 @@ const makeSectionId = (label, index, usedIds) => {
 
 const PageSectionNav = () => {
   const location = useLocation();
+  const { isZh, language } = useLanguage();
   const [sections, setSections] = useState([]);
   const [activeId, setActiveId] = useState('');
   const [isOpen, setIsOpen] = useState(false);
@@ -58,7 +60,7 @@ const PageSectionNav = () => {
       window.clearTimeout(timer);
       observer?.disconnect();
     };
-  }, [location.pathname]);
+  }, [location.pathname, language]);
 
   if (sections.length < 2) return null;
 
@@ -71,10 +73,10 @@ const PageSectionNav = () => {
   return (
     <>
       <button className="section-nav-mobile-toggle" onClick={() => setIsOpen(open => !open)} aria-expanded={isOpen} aria-controls="page-section-nav">
-        {isOpen ? <FaTimes /> : <FaListUl />} <span>On this page</span>
+        {isOpen ? <FaTimes /> : <FaListUl />} <span>{isZh ? '本頁內容' : 'On this page'}</span>
       </button>
-      <aside className={`page-section-nav ${isOpen ? 'open' : ''}`} id="page-section-nav" aria-label="On this page">
-        <div className="section-nav-title"><FaListUl /><span>On this page</span></div>
+      <aside className={`page-section-nav ${isOpen ? 'open' : ''}`} id="page-section-nav" aria-label={isZh ? '本頁內容' : 'On this page'}>
+        <div className="section-nav-title"><FaListUl /><span>{isZh ? '本頁內容' : 'On this page'}</span></div>
         <nav>
           {sections.map((section, index) => (
             <button key={section.id} className={activeId === section.id ? 'active' : ''} onClick={() => goToSection(section.id)} aria-current={activeId === section.id ? 'location' : undefined}>

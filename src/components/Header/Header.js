@@ -1,248 +1,63 @@
-import React, { useState, useEffect } from 'react';
-import { Link, useLocation, useNavigate } from 'react-router-dom';
+import React, { useEffect, useState } from 'react';
+import { Link, useLocation } from 'react-router-dom';
+import { FaChevronDown, FaGlobe, FaInstagram, FaLinkedin, FaYoutube } from 'react-icons/fa';
+import { useLanguage } from '../../context/LanguageContext';
 import './Header.css';
-import { FaLinkedin, FaInstagram, FaYoutube, FaGlobe, FaChevronDown } from 'react-icons/fa';
+
+const navigation = {
+  en: {
+    home: 'Home', courses: 'STEAM Courses', services: 'Services', rnd: 'R&D', news: 'News', contact: 'Contact & About',
+    courseLinks: [['steam-car', 'STEAM Car Competition Series'], ['ai-learning', 'AI Learning Series'], ['3d-printing', '3D Printing Series'], ['robotics-space', 'Robotics and Space Series']],
+    serviceLinks: [['go2-rental', 'Unitree GO2 Robotic Dog Rental'], ['steam-camps', 'STEAM Camps & Events'], ['3d-printing', '3D Printing Service'], ['robotic-prototyping', 'Robotic Prototyping']],
+    rndLinks: [['argus-control-platform', 'ARGUS Control Platform'], ['aerial-ground-bimanual', 'Aerial-Ground Bimanual Robot'], ['ai-companion-robot', 'AI Companion Robot'], ['supporting-robotics', 'Supporting Robotics Portfolio']]
+  },
+  zh: {
+    home: '首頁', courses: 'STEAM 課程', services: '服務', rnd: '研發項目', news: '最新消息', contact: '聯絡及關於我們',
+    courseLinks: [['steam-car', 'STEAM 智能車競賽系列'], ['ai-learning', '人工智能學習系列'], ['3d-printing', '3D 打印系列'], ['robotics-space', '機械人與太空科技系列']],
+    serviceLinks: [['go2-rental', 'Unitree GO2 機械狗租借'], ['steam-camps', 'STEAM 營隊及活動'], ['3d-printing', '3D 打印服務'], ['robotic-prototyping', '機械人原型開發']],
+    rndLinks: [['argus-control-platform', 'ARGUS 沉浸式控制平台'], ['aerial-ground-bimanual', '空地雙臂機械人'], ['ai-companion-robot', 'AI 陪伴機械人'], ['supporting-robotics', '其他機械人研發項目']]
+  }
+};
 
 const Header = () => {
   const [isScrolled, setIsScrolled] = useState(false);
-  const [isSteamOpen, setIsSteamOpen] = useState(false);
-  const [isServicesOpen, setIsServicesOpen] = useState(false);
-  const [isRdOpen, setIsRdOpen] = useState(false);
+  const [openMenu, setOpenMenu] = useState('');
   const location = useLocation();
-  const navigate = useNavigate(); // Add this hook
+  const { language, setLanguage, isZh } = useLanguage();
+  const copy = isZh ? navigation.zh : navigation.en;
 
   useEffect(() => {
-    const handleScroll = () => {
-      if (window.scrollY > 100) {
-        setIsScrolled(true);
-      } else {
-        setIsScrolled(false);
-      }
-    };
-
-    window.addEventListener('scroll', handleScroll);
-    return () => {
-      window.removeEventListener('scroll', handleScroll);
-    };
+    const handleScroll = () => setIsScrolled(window.scrollY > 100);
+    handleScroll(); window.addEventListener('scroll', handleScroll);
+    return () => window.removeEventListener('scroll', handleScroll);
   }, []);
+  useEffect(() => setOpenMenu(''), [location.pathname, language]);
 
-  // Simplified navigation handler
-  const handleNavClick = (path, isHashLink = false) => {
-    if (isHashLink) {
-      // For hash links, let the browser handle them naturally
-      return;
-    }
-    
-    // For regular navigation, scroll to top and navigate
-    window.scrollTo({ top: 0, behavior: 'smooth' });
-    
-    // Use React Router's navigate instead of window.location.href
-    if (location.pathname !== path) {
-      navigate(path);
-    }
-  };
+  const closeAfterFocusLeaves = event => { if (!event.currentTarget.contains(event.relatedTarget)) setOpenMenu(''); };
+  const Dropdown = ({ name, label, path, links }) => <div className="dropdown-container" onMouseEnter={() => setOpenMenu(name)} onMouseLeave={() => setOpenMenu('')} onFocus={() => setOpenMenu(name)} onBlur={closeAfterFocusLeaves}>
+    <Link to={path} className="dropdown-btn" aria-haspopup="true" aria-expanded={openMenu === name}>{label} <FaChevronDown className="dropdown-arrow" /></Link>
+    {openMenu === name && <div className="dropdown-menu">{links.map(([hash, title]) => <Link to={`${path}#${hash}`} className="dropdown-item" key={hash}>{title}</Link>)}</div>}
+  </div>;
 
-  return (
-    <header className={`header ${isScrolled ? 'scrolled' : ''}`}>
-      {/* Left: Clickable Logo */}
-      <div className="logo-section">
-        <Link 
-          to="/" 
-          className="logo-link"
-          onClick={() => handleNavClick('/')}
-        >
-          <img src="./assets/logo.png" alt="A.T.Matrix Logo" className="logo-image" />
-        </Link>
+  return <header className={`header ${isScrolled ? 'scrolled' : ''}`}>
+    <div className="logo-section"><Link to="/" className="logo-link"><img src="./assets/logo.png" alt={isZh ? 'A.T.Matrix 首頁' : 'A.T.Matrix home'} className="logo-image" /></Link></div>
+    <nav className="nav-center" aria-label={isZh ? '主要導覽' : 'Main navigation'}>
+      <Link to="/">{copy.home}</Link>
+      <Dropdown name="courses" label={copy.courses} path="/steam-courses" links={copy.courseLinks} />
+      <Dropdown name="services" label={copy.services} path="/services" links={copy.serviceLinks} />
+      <Dropdown name="rnd" label={copy.rnd} path="/rnd" links={copy.rndLinks} />
+      <Link to="/news">{copy.news}</Link>
+      <Link to="/contact-us">{copy.contact}</Link>
+    </nav>
+    <div className="header-right">
+      <div className="social-media" aria-label={isZh ? '社交媒體' : 'Social media'}>
+        <a href="https://www.linkedin.com/company/atmatrix-stu/" target="_blank" rel="noopener noreferrer" aria-label="A.T.Matrix LinkedIn"><FaLinkedin className="social-icon" /></a>
+        <a href="https://www.instagram.com/atmatrixstudio/" target="_blank" rel="noopener noreferrer" aria-label="A.T.Matrix Instagram"><FaInstagram className="social-icon" /></a>
+        <a href="https://www.youtube.com/@ATMatrix-i8q" target="_blank" rel="noopener noreferrer" aria-label="A.T.Matrix YouTube"><FaYoutube className="social-icon" /></a>
       </div>
-
-      {/* Center: Navigation */}
-      <nav className="nav-center">
-        <Link 
-          to="/" 
-          onClick={() => handleNavClick('/')}
-        >
-          Home
-        </Link>
-        
-       {/* STEAM Courses Dropdown */}
-<div 
-  className="dropdown-container"
-  onMouseEnter={() => setIsSteamOpen(true)}
-  onMouseLeave={() => setIsSteamOpen(false)}
->
-  <Link 
-    to="/steam-courses" 
-    className="dropdown-btn"
-    onClick={() => handleNavClick('/steam-courses')}
-  >
-    STEAM Courses <FaChevronDown className="dropdown-arrow" />
-  </Link>
-  {isSteamOpen && (
-    <div className="dropdown-menu">
-      <Link 
-        to="/steam-courses#steam-car"
-        className="dropdown-item"
-        onClick={() => handleNavClick('/steam-courses#steam-car', true)}
-      >
-        🚗 STEAM Car Competition Series
-      </Link>
-      <Link 
-        to="/steam-courses#ai-learning"
-        className="dropdown-item"
-        onClick={() => handleNavClick('/steam-courses#ai-learning', true)}
-      >
-        🧠 AI Learning Series
-      </Link>
-      <Link 
-        to="/steam-courses#3d-printing" 
-        className="dropdown-item"
-        onClick={() => handleNavClick('/steam-courses#3d-printing', true)}
-      >
-        🖨️ 3D Printing Series
-      </Link>
-      <Link 
-        to="/steam-courses#robotics-space"
-        className="dropdown-item"
-        onClick={() => handleNavClick('/steam-courses#robotics-space', true)}
-      >
-        🛰️ Robotics and Space Series
-      </Link>
+      <div className="language-selector"><FaGlobe className="language-icon" /><select className="language-dropdown" aria-label={isZh ? '網站語言' : 'Website language'} value={language} onChange={event => setLanguage(event.target.value)}><option value="en">ENG</option><option value="zh-Hant">繁中</option></select></div>
     </div>
-  )}
-</div>
-
-{/* Services Dropdown */}
-<div 
-  className="dropdown-container"
-  onMouseEnter={() => setIsServicesOpen(true)}
-  onMouseLeave={() => setIsServicesOpen(false)}
->
-  <Link 
-    to="/services" 
-    className="dropdown-btn"
-    onClick={() => handleNavClick('/services')}
-  >
-    Services <FaChevronDown className="dropdown-arrow" />
-  </Link>
-  {isServicesOpen && (
-    <div className="dropdown-menu">
-      {/* ID 1 */}
-      <Link 
-        to="/services#go2-rental" 
-        className="dropdown-item"
-        onClick={() => handleNavClick('/services#go2-rental', true)}
-      >
-        🐕 Unitree GO2 Robotic Dog Rental
-      </Link>
-      
-      {/* ID 2 - New STEAM Camps & Events */}
-      <Link 
-        to="/services#steam-camps" 
-        className="dropdown-item"
-        onClick={() => handleNavClick('/services#steam-camps', true)}
-      >
-        🏕️ STEAM Camps & Events
-      </Link>
-
-      {/* Rest of the services (original order) */}
-      <Link 
-        to="/services#3d-printing" 
-        className="dropdown-item"
-        onClick={() => handleNavClick('/services#3d-printing', true)}
-      >
-        🖨️ 3D Printing Service
-      </Link>
-      <Link 
-        to="/services#robotic-prototyping" 
-        className="dropdown-item"
-        onClick={() => handleNavClick('/services#robotic-prototyping', true)}
-      >
-        🤖 Robotic Prototyping
-      </Link>
-      
-    </div>
-  )}
-</div>
-
-        {/* R&D Dropdown */}
-        <div 
-          className="dropdown-container"
-          onMouseEnter={() => setIsRdOpen(true)}
-          onMouseLeave={() => setIsRdOpen(false)}
-        >
-          <Link 
-            to="/rnd" 
-            className="dropdown-btn"
-            onClick={() => handleNavClick('/rnd')}
-          >
-            R&D <FaChevronDown className="dropdown-arrow" />
-          </Link>
-          {isRdOpen && (
-            <div className="dropdown-menu">
-              <Link 
-                to="/rnd#aerial-ground-robot" 
-                className="dropdown-item"
-                onClick={() => handleNavClick('/rnd#aerial-ground-robot', true)}
-              >
-                Aerial-Ground Integrated Robot
-              </Link>
-              <Link 
-                to="/rnd#robotic-arm" 
-                className="dropdown-item"
-                onClick={() => handleNavClick('/rnd#robotic-arm', true)}
-              >
-                Advanced Robotic Arm System
-              </Link>
-              <Link 
-                to="/rnd#nano-satellite" 
-                className="dropdown-item"
-                onClick={() => handleNavClick('/rnd#nano-satellite', true)}
-              >
-                Nano-Satellite Technology
-              </Link>
-            </div>
-          )}
-        </div>
-
-        <Link
-          to="/news"
-          onClick={() => handleNavClick('/news')}
-        >
-          News
-        </Link>
-        <Link 
-          to="/contact-us" 
-          onClick={() => handleNavClick('/contact-us')}
-        >
-          Contact & About
-        </Link>
-      </nav>
-
-      {/* Right: Social Media + Language Selector */}
-      <div className="header-right">
-        {/* Social Media Icons */}
-        <div className="social-media">
-          <a href="https://www.linkedin.com/company/atmatrix-stu/" target="_blank" rel="noopener noreferrer">
-            <FaLinkedin className="social-icon" />
-          </a>
-          <a href="https://www.instagram.com/atmatrixstudio/" target="_blank" rel="noopener noreferrer">
-            <FaInstagram className="social-icon" />
-          </a>
-          <a href="https://www.youtube.com/@ATMatrix-i8q" target="_blank" rel="noopener noreferrer">
-            <FaYoutube className="social-icon" />
-          </a>
-        </div>
-
-        {/* Language Selector */}
-        <div className="language-selector">
-          <FaGlobe className="language-icon" />
-          <select className="language-dropdown">
-            <option value="en">ENG</option>
-          </select>
-        </div>
-      </div>
-    </header>
-  );
+  </header>;
 };
 
 export default Header;

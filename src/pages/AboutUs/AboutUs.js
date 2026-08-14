@@ -2,9 +2,22 @@ import React, { useState, useEffect } from 'react'; // Added useState and useEff
 import './AboutUs.css';
 import Footer from '../../components/Footer/Footer';
 import { FaArrowUp, FaAward } from 'react-icons/fa';
+import { useLanguage } from '../../context/LanguageContext';
 
 const AboutUs = () => {
   const [showScrollTop, setShowScrollTop] = useState(false); // Added useState
+  const { isZh } = useLanguage();
+  const copy = isZh ? {
+    section: '關於 A.T Matrix Studio Limited', title: '關於 A.T Matrix Studio Limited', story: '我們的故事', values: '我們的價值觀', cofounders: '共同創辦人', role: '共同創辦人', scroll: '返回頁首',
+    storyOne: 'A.T.Matrix 的成立願景，是連繫 STEAM 教育中的理論知識與實際應用。我們相信，當具創意的人才能夠接觸先進製造技術，並獲得專業指導時，真正的創新便會發生。',
+    storyTwo: '我們紮根香港，由一群熱愛教育與工程的夥伴逐步發展成綜合創新團隊，提供由入門課程、專業製造服務，以至前沿機械人研發項目等不同方案。',
+    valuesList: ['透過親身實踐推動創新', '跨專業協作']
+  } : {
+    section: 'About Matrix', title: 'About A.T Matrix Studio Limited', story: 'Our Story', values: 'Our Values', cofounders: 'Co-founders', role: 'Co-founder', scroll: 'Scroll to top',
+    storyOne: 'A.T.Matrix was founded with a vision to bridge the gap between theoretical knowledge and practical application in STEAM education. We believe that true innovation happens when creative minds have access to advanced manufacturing technologies and expert guidance.',
+    storyTwo: "Based in Hong Kong, we've grown from a passionate team of educators and engineers into a comprehensive innovation hub, offering everything from beginner-friendly courses to professional manufacturing services and cutting-edge research projects.",
+    valuesList: ['Innovation through hands-on learning', 'Collaboration across disciplines']
+  };
 
   // Scroll functionality
   useEffect(() => {
@@ -27,12 +40,7 @@ const AboutUs = () => {
     });
   };
 
-  const companyInfo = {
-    values: [
-      "Innovation through hands-on learning",
-      "Collaboration across disciplines",
-    ]
-  };
+  const companyInfo = { values: copy.valuesList };
 
   const teamMembers = [
     {   
@@ -40,6 +48,7 @@ const AboutUs = () => {
       name: "CHUM",
       role: "Co-founder",
       bio: "Creative educator and designer with 5+ years experience in the creative industry. Founder of Chum Studio Limited, working with major clients including HKEX, Tuen Mun District Council, Tunlees Jewellery, Sundick Watch, Shansum, and Riscel. Passionate about bridging the gap between art, design, and technology education.",
+      bioZh: "創意教育工作者及設計師，擁有超過五年創意產業經驗，亦是 Chum Studio Limited 創辦人。曾與香港交易所、屯門區議會、Tunlees Jewellery、Sundick Watch、Shansum 及 Riscel 等企業和機構合作，致力連繫藝術、設計與科技教育，創造更有意義的學習體驗。",
       education: [
         "BA(CCA) & BEd(VA) - The Education University of Hong Kong",
         "Associate Degree in Visual Communication Design - Hong Kong Polytechnic University"
@@ -58,6 +67,7 @@ const AboutUs = () => {
       name: "Kelvin CHAN",
       role: "Co-founder",
       bio: "Physics researcher and robotics expert with extensive experience at CERN and leading the HKUST Robotics Team. Specializes in advancing robotics and AI applications for education and industry. Passionate about transforming complex technology into accessible learning experiences.",
+      bioZh: "物理研究員及機械人專家，曾於歐洲核子研究組織（CERN）參與研究，並具備帶領香港科技大學機械人隊的豐富經驗。專長是推動機械人及人工智能在教育與產業上的應用，並將複雜科技轉化成容易理解及具影響力的學習體驗。",
       education: [
         "BSc in Physics with minors in Astrophysics & Cosmology - HKUST",
         "Research experience at CERN (European Organization for Nuclear Research)"
@@ -76,6 +86,7 @@ const AboutUs = () => {
       name: "Damon MO",
       role: "Co-founder",
       bio: "Data scientist and STEM educator with 4+ years in the STEAM education industry. Successfully led multiple student teams to championship victories in regional and national robotics competitions. Expert in developing engaging STEM curriculum that combines technical skills with creative problem-solving.",
+      bioZh: "數據科學家及 STEM 教育工作者，在 STEAM 教育行業擁有超過四年經驗，曾帶領多支學生隊伍於地區及全國機械人比賽中奪冠。擅長設計兼具技術訓練與創意思維的 STEM 課程，透過實作學習及真實挑戰培育新一代創新人才。",
       education: [
         "BSc in Data Science - Lingnan University",
         "Associate Degree in Information Technology - Hong Kong Polytechnic University"
@@ -96,6 +107,7 @@ const AboutUs = () => {
       name: "Lucy LU",
       role: "Co-founder",
       bio: "Innovation designer and robotics enthusiast from HKUST with expertise in product design and 3D animation. Designed groundbreaking products including an Independent Steering Wheelchair for enhanced mobility and an AI-powered Shoulder Pet Robot. Specializes in transforming complex technical concepts into accessible, user-friendly designs.",
+      bioZh: "畢業於香港科技大學的創新設計師及機械人愛好者，專長涵蓋產品設計及 3D 動畫。曾設計獨立轉向輪椅及 AI 肩膀寵物機械人等創新產品，擅長將複雜技術概念轉化成易用、貼近使用者需要的設計方案。",
       education: [
         "BSc in Innovation, Design and Technology - HKUST"
       ],
@@ -115,7 +127,7 @@ const AboutUs = () => {
     <div className="about-us">
       
       {/* Hero Section with Video Background */}
-      <section className="hero" data-section-title="About Matrix">
+      <section className="hero" data-section-title={copy.section}>
         <div className="video-background">
           <video 
             autoPlay 
@@ -125,16 +137,12 @@ const AboutUs = () => {
             className="hero-video"
           >
             <source src="./assets/demo_video.mp4" type="video/mp4" />
-            Your browser does not support the video tag.
+            {isZh ? '您的瀏覽器不支援影片播放。' : 'Your browser does not support the video tag.'}
           </video>
           <div className="video-overlay"></div>
         </div>
         <div className="hero-content">
-          <div className="logo-container">
-            <img src="./assets/logo2.png" alt="A.T.Matrix Logo" className="logo" />
-          </div>
-          <h1>About A.T.Matrix</h1>
-          <p>Innovating STEAM Education and Advanced Manufacturing in Hong Kong</p>
+          <h1>{copy.title}</h1>
         </div>
       </section>
 
@@ -145,7 +153,7 @@ const AboutUs = () => {
             <div className="compact-overview-image">
               <img 
                 src="./assets/about/company-overview.jpg" 
-                alt="A.T.Matrix Innovation Hub"
+                alt={isZh ? 'A.T.Matrix 創新工作室' : 'A.T.Matrix Innovation Hub'}
                 onError={(e) => {
                   e.target.src = `https://via.placeholder.com/600x400/667eea/ffffff?text=A.T.Matrix+Innovation`;
                 }}
@@ -154,22 +162,14 @@ const AboutUs = () => {
             
             <div className="compact-overview-content">
               <div className="compact-section">
-                <h2>Our Story</h2>
-                <p>
-                  A.T.Matrix was founded with a vision to bridge the gap between theoretical knowledge 
-                  and practical application in STEAM education. We believe that true innovation happens 
-                  when creative minds have access to advanced manufacturing technologies and expert guidance.
-                </p>
+                <h2>{copy.story}</h2>
+                <p>{copy.storyOne}</p>
                 <br />
-                <p>
-                  Based in Hong Kong, we've grown from a passionate team of educators and engineers into 
-                  a comprehensive innovation hub, offering everything from beginner-friendly courses to 
-                  professional manufacturing services and cutting-edge research projects.
-                </p>
+                <p>{copy.storyTwo}</p>
               </div>
 
               <div className="compact-values">
-                <h3>Our Values</h3>
+                <h3>{copy.values}</h3>
                 <div className="values-tags">
                   {companyInfo.values.map((value, index) => (
                     <span key={index} className="value-tag">
@@ -189,7 +189,7 @@ const AboutUs = () => {
         <section 
           key={member.id} 
           className={`detailed-member-section ${index % 2 === 0 ? 'left-image' : 'right-image'}`}
-          data-section-title={index === 0 ? 'Co-founders' : undefined}
+          data-section-title={index === 0 ? copy.cofounders : undefined}
           data-section-nav={index === 0 ? undefined : 'false'}
         >
           <div className="container">
@@ -207,11 +207,11 @@ const AboutUs = () => {
               <div className="detailed-member-content">
                 <div className="member-header-detailed">
                   <h3>{member.name}</h3>
-                  <p className="member-role-detailed">{member.role}</p>
+                  <p className="member-role-detailed">{copy.role}</p>
                 </div>
 
                 <div className="member-bio-detailed">
-                  <p>{member.bio}</p>
+                  <p>{isZh ? member.bioZh : member.bio}</p>
                 </div>
 
               </div>
@@ -228,7 +228,7 @@ const AboutUs = () => {
         <button 
           className="scroll-to-top"
           onClick={scrollToTop}
-          aria-label="Scroll to top"
+          aria-label={copy.scroll}
         >
           <FaArrowUp />
         </button>

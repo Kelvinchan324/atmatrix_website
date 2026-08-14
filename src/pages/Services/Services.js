@@ -4,9 +4,12 @@ import { FaArrowUp, FaPrint, FaRobot, FaCheck, FaDog, FaCalendarAlt } from 'reac
 import './Services.css';
 import Footer from '../../components/Footer/Footer';
 import { withManagedServices } from '../../content/managedContent';
+import { useLanguage } from '../../context/LanguageContext';
 
 const Services = () => {
   const location = useLocation();
+  const { language, isZh } = useLanguage();
+  const copy = isZh ? { title: '我們的服務', subtitle: '把創新構思轉化成優質實體成果', overview: '服務概覽', details: '服務詳情', features: '主要特色', specifications: '技術規格', applications: '常見用途', ready: '準備開展您的項目？', contact: '聯絡我們的團隊，獲取免費初步諮詢。', quote: '索取免費報價', scroll: '返回頁首' } : { title: 'Our Services', subtitle: 'Transforming Your Innovative Ideas into High-Quality Physical Reality', overview: 'Service overview', details: 'Service details', features: 'Key Features', specifications: 'Technical Specifications', applications: 'Common Applications', ready: 'Ready to Start Your Project?', contact: 'Get in touch with our team for a free consultation.', quote: 'Get Free Quote', scroll: 'Scroll to top' };
   const [activeService, setActiveService] = useState('3d-printing');
   const [showScrollTop, setShowScrollTop] = useState(false);
 
@@ -56,7 +59,7 @@ const services = [
     icon: <FaDog />,
     description: 'Rent the latest Unitree GO2 robotic dog for events or hands‑on learning',
     fullDescription: 'Experience cutting‑edge robotics with our Unitree GO2 rental service. Perfect for tech demonstrations, educational workshops, corporate events, and research projects. Includes a brief training session and full technical support.',
-    image: "./assets/courses/robotic-dog.jpeg",
+    image: "./assets/services/generated/robotic-dog-rental.webp",
     features: [
       'Hourly/Daily/Weekly Rates',
       'Training Session Included',
@@ -80,7 +83,7 @@ const services = [
     icon: <FaCalendarAlt />,
     description: 'Organize and facilitate engaging STEAM camps and events for schools, corporations, and communities',
     fullDescription: 'We design and run custom STEAM programs for all ages – from half‑day workshops to week‑long summer camps. Activities include robotics, 3D printing, coding, electronics, and more. Our experienced instructors make learning fun and hands‑on.',
-    image: "./assets/services/steam_event.jpeg",
+    image: "./assets/services/generated/steam-camps-events.webp",
     features: [
       'Customizable Programs',
       'All Materials Provided',
@@ -104,7 +107,7 @@ const services = [
     icon: <FaPrint />,
     description: 'Bring your designs to life with our professional 3D printing services',
     fullDescription: 'We offer comprehensive 3D printing solutions using state-of-the-art FDM and resin printing technologies. Whether you need rapid prototypes, functional parts, or detailed models, our expert team ensures the highest quality results.',
-    image: "./assets/services/3d-printing-service.jpg",
+    image: "./assets/services/generated/3d-printing-service.webp",
     features: [
       'FDM & Resin Printing',
       'Rapid Prototyping', 
@@ -127,7 +130,7 @@ const services = [
     icon: <FaRobot />,
     description: 'Custom automated systems and robotic solutions development',
     fullDescription: 'We specialize in developing custom robotic systems and automation solutions tailored to your specific requirements. From initial concept to final integration, our team designs and builds intelligent robotic systems.',
-    image: "./assets/services/robotic-prototyping.jpg",
+    image: "./assets/services/generated/robotic-prototyping.webp",
     features: [
       'Custom System Design',
       'AI & Automation',
@@ -143,7 +146,7 @@ const services = [
     gradient: 'linear-gradient(135deg, #43e97b 0%, #38f9d7 100%)'
   }
 ];
-  const displayedServices = withManagedServices(services);
+  const displayedServices = withManagedServices(services, language);
 
 
   return (
@@ -151,8 +154,8 @@ const services = [
       {/* Hero Section */}
       <section className="services-hero">
         <div className="hero-content">
-          <h1>Our Services</h1>
-          <p className="hero-subtitle">Transforming Your Innovative Ideas into High-Quality Physical Reality</p>
+          <h1>{copy.title}</h1>
+          <p className="hero-subtitle">{copy.subtitle}</p>
         </div>
       </section>
 
@@ -160,7 +163,7 @@ const services = [
       <section className="services-overview">
         <div className="container">
           <div className="section-header">
-            <h2>Service overview</h2>
+            <h2>{copy.overview}</h2>
           </div>
           
           <div className="services-grid-overview">
@@ -192,7 +195,7 @@ const services = [
       <section className="service-details-section">
         <div className="container">
           <div className="section-header service-details-heading">
-            <h2>Service details</h2>
+            <h2>{copy.details}</h2>
           </div>
           <div className="all-service-redesign">
             {displayedServices.map((service, serviceIndex) => (
@@ -206,16 +209,16 @@ const services = [
                   </header>
                   <div className="service-redesign-info">
                     <section>
-                      <h4>Key Features</h4>
+                      <h4>{copy.features}</h4>
                       <ul className="service-feature-list">{service.features.map(feature => <li key={feature}><FaCheck />{feature}</li>)}</ul>
                     </section>
                     <section>
-                      <h4>Technical Specifications</h4>
+                      <h4>{copy.specifications}</h4>
                       <dl className="service-spec-list">{Object.entries(service.specifications).map(([key, value]) => <div key={key}><dt>{key}</dt><dd>{value}</dd></div>)}</dl>
                     </section>
                   </div>
                   <section className="service-applications">
-                    <h4>Common Applications</h4>
+                    <h4>{copy.applications}</h4>
                     <ul>{service.applications.map(application => <li key={application}>{application}</li>)}</ul>
                   </section>
                 </div>
@@ -296,10 +299,10 @@ const services = [
       <section className="services-cta">
         <div className="container">
           <div className="cta-content">
-            <h2>Ready to Start Your Project?</h2>
-            <p>Get in touch with our team for a free consultation</p>
+            <h2>{copy.ready}</h2>
+            <p>{copy.contact}</p>
             <div className="cta-buttons">
-              <Link to="/contact-us" className="btn-primary">Get Free Quote</Link>
+              <Link to="/contact-us" className="btn-primary">{copy.quote}</Link>
             </div>
           </div>
         </div>
@@ -312,7 +315,7 @@ const services = [
         <button 
           className="scroll-to-top"
           onClick={scrollToTop}
-          aria-label="Scroll to top"
+          aria-label={copy.scroll}
         >
           <FaArrowUp />
         </button>
