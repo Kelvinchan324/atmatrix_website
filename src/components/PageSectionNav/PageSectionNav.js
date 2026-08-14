@@ -22,7 +22,7 @@ const makeSectionId = (label, index, usedIds) => {
 
 const PageSectionNav = () => {
   const location = useLocation();
-  const { isZh, language } = useLanguage();
+  const { isZh, language, localize } = useLanguage();
   const [sections, setSections] = useState([]);
   const [activeId, setActiveId] = useState('');
   const [isOpen, setIsOpen] = useState(false);
@@ -73,10 +73,10 @@ const PageSectionNav = () => {
   return (
     <>
       <button className="section-nav-mobile-toggle" onClick={() => setIsOpen(open => !open)} aria-expanded={isOpen} aria-controls="page-section-nav">
-        {isOpen ? <FaTimes /> : <FaListUl />} <span>{isZh ? '本頁內容' : 'On this page'}</span>
+        {isOpen ? <FaTimes /> : <FaListUl />} <span>{isZh ? localize('本頁內容') : 'On this page'}</span>
       </button>
-      <aside className={`page-section-nav ${isOpen ? 'open' : ''}`} id="page-section-nav" aria-label={isZh ? '本頁內容' : 'On this page'}>
-        <div className="section-nav-title"><FaListUl /><span>{isZh ? '本頁內容' : 'On this page'}</span></div>
+      <aside className={`page-section-nav ${isOpen ? 'open' : ''}`} id="page-section-nav" aria-label={isZh ? localize('本頁內容') : 'On this page'}>
+        <div className="section-nav-title"><FaListUl /><span>{isZh ? localize('本頁內容') : 'On this page'}</span></div>
         <nav>
           {sections.map((section, index) => (
             <button key={section.id} className={activeId === section.id ? 'active' : ''} onClick={() => goToSection(section.id)} aria-current={activeId === section.id ? 'location' : undefined}>

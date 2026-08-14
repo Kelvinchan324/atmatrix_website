@@ -10,7 +10,7 @@ The editor is local-only. Visitors cannot edit the published website, and saving
 2. Create a dated backup.
 3. Start the local editor with a private password.
 4. Add, edit, reorder, or delete content.
-5. Check the relevant public pages in English and Traditional Chinese.
+5. Check the relevant public pages in English, Traditional Chinese, and Simplified Chinese.
 6. Stop the editor.
 7. Run `npm run verify`.
 8. Ask an authorized publisher to follow [DEPLOYMENT_GUIDE.md](DEPLOYMENT_GUIDE.md).
@@ -86,7 +86,7 @@ The main managed content is [src/content/content.json](src/content/content.json)
 | `rnd` | Research and development projects |
 | `news` | Public news articles |
 
-The local editor validates the database before every save. It rejects missing sections, duplicate IDs within a section, missing course tracks, invalid colour values, images outside `/assets/`, and missing image files.
+The local editor validates the database before every save. It rejects missing sections, duplicate IDs within a section, missing course tracks, missing or unsupported academic levels, invalid colour values, images outside `/assets/`, and missing image files.
 
 ## Add a STEAM course
 
@@ -94,19 +94,22 @@ The local editor validates the database before every save. It rejects missing se
 2. Enter the public course title.
 3. Enter a one- or two-sentence short description.
 4. Select the correct track.
-5. Describe a concrete learning outcome.
-6. Enter the recommended audience, age, level, or prerequisites.
-7. Enter one topic per line. Do not type bullet symbols.
-8. Upload an approved image or enter an existing `/assets/` path.
-9. Check the image preview.
-10. Select **Add STEAM Courses**.
-11. Find the course under **Current Database**.
-12. Use the up/down controls to set its display order.
-13. Open <http://localhost:3000/steam-courses> and test the pathway, card, detail view, and image.
+5. Select the approved academic level: **Foundation**, **Explorer**, **Advanced**, an approved cross-level range, or **Advanced capstone**.
+6. Enter the catalog course number, target age, school form, prerequisite, and reference duration.
+7. Describe a concrete learning outcome.
+8. Enter a complete recommended-audience sentence.
+9. Enter one topic per line. Do not type bullet symbols.
+10. Upload an approved image or enter an existing `/assets/` path.
+11. Check the image preview.
+12. Select **Add STEAM Courses**.
+13. Find the course under **Current Database** and confirm its track, academic level, and course number.
+14. Use the up/down controls to set its display order.
+15. Open <http://localhost:3000/steam-courses> and test the pathway, card, detail view, and image in English, Traditional Chinese, and Simplified Chinese.
 
 Course writing standard:
 
 - Use the same course name as approved catalogs and proposals.
+- Keep the academic level, target age, school form, prerequisite, duration, and course number aligned with the approved catalog.
 - Explain what a student does or creates, not only broad benefits.
 - Avoid unverified certifications, outcomes, partner names, or age claims.
 - Use consistent Hong Kong English spelling across related courses.
@@ -199,17 +202,18 @@ Uploaded files are stored in `public/assets/uploads/` and become public after de
 - Deleting an item from the database does not automatically remove its old image file.
 - Ask IT to review unused assets periodically; administrators should not delete asset files manually.
 
-## Traditional Chinese content
+## Chinese content
 
-The admin form currently edits the main English content. Existing Traditional Chinese translations are stored by item ID in [src/content/zhHantContent.js](src/content/zhHantContent.js).
+The admin form currently edits the main English content. Existing Traditional Chinese translations are stored by item ID in [src/content/zhHantContent.js](src/content/zhHantContent.js). Simplified Chinese is generated from the Traditional Chinese text when a visitor chooses **简中**.
 
 Current behaviour:
 
-- Editing English does not automatically update Chinese.
+- Editing English does not automatically update the Traditional Chinese translation.
 - A new item without a matching Chinese entry falls back to English in Chinese mode.
 - An IT maintainer must add or update the corresponding translation while keeping the same item ID.
+- After Traditional Chinese is updated, the Simplified Chinese version updates automatically. Review technical terms and Mainland Chinese wording before release.
 
-Before every release, switch between **ENG** and **繁體** and check the changed content. Do not use automatic translation without human review for technical terms, company names, course outcomes, or investment language.
+Before every release, switch between **ENG**, **繁中**, and **简中** and check the changed content. Automatic character conversion still requires human review for technical terms, company names, course outcomes, and investment language.
 
 ## Preview and verify
 
@@ -222,7 +226,7 @@ While the editor is running, inspect:
 - `/news`
 - `/contact-us`
 
-Check desktop and a narrow mobile-sized window, both languages, images, keyboard navigation, hover interactions, links, and modal/detail content.
+Check desktop and a narrow mobile-sized window, all three languages, images, keyboard navigation, hover interactions, links, and modal/detail content.
 
 Stop the editor with `Ctrl+C`, then run:
 

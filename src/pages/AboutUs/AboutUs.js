@@ -6,8 +6,8 @@ import { useLanguage } from '../../context/LanguageContext';
 
 const AboutUs = () => {
   const [showScrollTop, setShowScrollTop] = useState(false); // Added useState
-  const { isZh } = useLanguage();
-  const copy = isZh ? {
+  const { isZh, localize } = useLanguage();
+  const copy = localize(isZh ? {
     section: '關於 A.T Matrix Studio Limited', title: '關於 A.T Matrix Studio Limited', story: '我們的故事', values: '我們的價值觀', cofounders: '共同創辦人', role: '共同創辦人', scroll: '返回頁首',
     storyOne: 'A.T.Matrix 的成立願景，是連繫 STEAM 教育中的理論知識與實際應用。我們相信，當具創意的人才能夠接觸先進製造技術，並獲得專業指導時，真正的創新便會發生。',
     storyTwo: '我們紮根香港，由一群熱愛教育與工程的夥伴逐步發展成綜合創新團隊，提供由入門課程、專業製造服務，以至前沿機械人研發項目等不同方案。',
@@ -17,7 +17,7 @@ const AboutUs = () => {
     storyOne: 'A.T.Matrix was founded with a vision to bridge the gap between theoretical knowledge and practical application in STEAM education. We believe that true innovation happens when creative minds have access to advanced manufacturing technologies and expert guidance.',
     storyTwo: "Based in Hong Kong, we've grown from a passionate team of educators and engineers into a comprehensive innovation hub, offering everything from beginner-friendly courses to professional manufacturing services and cutting-edge research projects.",
     valuesList: ['Innovation through hands-on learning', 'Collaboration across disciplines']
-  };
+  });
 
   // Scroll functionality
   useEffect(() => {
@@ -137,7 +137,7 @@ const AboutUs = () => {
             className="hero-video"
           >
             <source src="./assets/demo_video.mp4" type="video/mp4" />
-            {isZh ? '您的瀏覽器不支援影片播放。' : 'Your browser does not support the video tag.'}
+            {isZh ? localize('您的瀏覽器不支援影片播放。') : 'Your browser does not support the video tag.'}
           </video>
           <div className="video-overlay"></div>
         </div>
@@ -153,7 +153,7 @@ const AboutUs = () => {
             <div className="compact-overview-image">
               <img 
                 src="./assets/about/company-overview.jpg" 
-                alt={isZh ? 'A.T.Matrix 創新工作室' : 'A.T.Matrix Innovation Hub'}
+                alt={isZh ? localize('A.T.Matrix 創新工作室') : 'A.T.Matrix Innovation Hub'}
                 onError={(e) => {
                   e.target.src = `https://via.placeholder.com/600x400/667eea/ffffff?text=A.T.Matrix+Innovation`;
                 }}
@@ -211,7 +211,7 @@ const AboutUs = () => {
                 </div>
 
                 <div className="member-bio-detailed">
-                  <p>{isZh ? member.bioZh : member.bio}</p>
+                  <p>{isZh ? localize(member.bioZh) : member.bio}</p>
                 </div>
 
               </div>

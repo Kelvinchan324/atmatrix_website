@@ -170,13 +170,13 @@ export const tracks = [
 ];
 
 const SteamCourses = () => {
-  const { language, isZh } = useLanguage();
+  const { language, isZh, localize } = useLanguage();
   const courseTracks = withManagedTracks(tracks, language);
-  const copy = isZh ? {
-    title: '我們的 STEAM 課程', subtitle: '四個循序漸進的系列，從好奇探索走向親手創造。', pathway: '課程系列路徑', pathways: 'STEAM 課程系列', level: '級別', selected: '已選系列', details: '系列及課程詳情', tracks: '課程系列', track: '課程系列', levels: '個級別', view: '查看課程詳情', start: '開始學習', ready: '準備展開您的 STEAM 學習旅程？', cta: '告訴我們學員的興趣及經驗，我們會協助選擇最合適的課程及級別。', contact: '查詢課程', close: '關閉課程詳情', learn: '學生將會學習', outcome: '完成成果', audience: '建議入學基礎', inquire: '查詢這項課程', scroll: '返回頁首'
+  const copy = localize(isZh ? {
+    title: '我們的 STEAM 課程', subtitle: '四個循序漸進的系列，從好奇探索走向親手創造。', pathway: '課程系列路徑', pathways: 'STEAM 課程系列', level: '學術級別', selected: '已選系列', details: '系列及課程詳情', tracks: '課程系列', track: '課程系列', levels: '項課程', view: '查看課程詳情', start: '開始學習', ready: '準備展開您的 STEAM 學習旅程？', cta: '告訴我們學員的興趣及經驗，我們會協助選擇最合適的課程及級別。', contact: '查詢課程', close: '關閉課程詳情', learn: '學生將會學習', outcome: '完成成果', audience: '建議入學基礎', courseNumber: '課程編號', targetAge: '建議年齡', schoolForm: '建議年級', prerequisite: '先修要求', duration: '參考時數', inquire: '查詢這項課程', scroll: '返回頁首'
   } : {
-    title: 'Our STEAM Courses', subtitle: 'Four progressive tracks. One pathway from curiosity to creation.', pathway: 'Course track pathway', pathways: 'STEAM course pathways', level: 'Level', selected: 'Selected pathway', details: 'Track and course details', tracks: 'Course tracks', track: 'Course track', levels: 'levels', view: 'View course details', start: 'Start learning', ready: 'Ready to begin your STEAM journey?', cta: "Tell us about the learner's interests and experience, and we'll help identify the best course and level.", contact: 'Contact us about courses', close: 'Close course details', learn: 'What students will learn', outcome: 'Final outcome', audience: 'Recommended starting point', inquire: 'Inquire about this course', scroll: 'Scroll to top'
-  };
+    title: 'Our STEAM Courses', subtitle: 'Four progressive tracks. One pathway from curiosity to creation.', pathway: 'Course track pathway', pathways: 'STEAM course pathways', level: 'Academic level', selected: 'Selected pathway', details: 'Track and course details', tracks: 'Course tracks', track: 'Course track', levels: 'courses', view: 'View course details', start: 'Start learning', ready: 'Ready to begin your STEAM journey?', cta: "Tell us about the learner's interests and experience, and we'll help identify the best course and level.", contact: 'Contact us about courses', close: 'Close course details', learn: 'What students will learn', outcome: 'Final outcome', audience: 'Recommended starting point', courseNumber: 'Course number', targetAge: 'Target age', schoolForm: 'School form', prerequisite: 'Prerequisite', duration: 'Reference duration', inquire: 'Inquire about this course', scroll: 'Scroll to top'
+  });
   const location = useLocation();
   const [selectedCourse, setSelectedCourse] = useState(null);
   const [showScrollTop, setShowScrollTop] = useState(false);
@@ -232,12 +232,12 @@ const SteamCourses = () => {
                 >
                   <span className="course-pathway-name"><small>{track.number}</small>{track.title}</span>
                   <span className="course-pathway-levels">
-                    {track.courses.map((course, index) => (
-                      <span className="course-pathway-level" key={course.title} tabIndex="0">
-                        <i /><b>L{index + 1}</b>
+                    {track.courses.map((course) => (
+                      <span className="course-pathway-level" key={course.title} tabIndex="0" aria-label={`${course.academicLevel}: ${course.title}`}>
+                        <i /><b>{course.levelCode}</b>
                         <span className="course-pathway-popover">
                           <img src={course.image} alt={course.title} />
-                          <span><small>{copy.level} {index + 1}</small><strong>{course.title}</strong><em>{course.summary}</em></span>
+                          <span><small>{course.academicLevel}</small><strong>{course.title}</strong><em>{course.summary}</em></span>
                         </span>
                       </span>
                     ))}
@@ -278,12 +278,12 @@ const SteamCourses = () => {
                 <div className="track-course-grid">
                   {track.courses.map((course, index) => (
                     <article className="pathway-course-card" key={course.title}>
-                      <div className="pathway-course-image"><img src={course.image} alt={course.title} /><span>{copy.level} {index + 1}</span></div>
+                      <div className="pathway-course-image"><img src={course.image} alt={course.title} /><span>{course.academicLevel}</span></div>
                       <div className="pathway-course-body">
                         <p className="course-sequence">{String(index + 1).padStart(2, '0')} / {String(track.courses.length).padStart(2, '0')}</p>
                         <h3>{course.title}</h3>
                         <p>{course.summary}</p>
-                        <button type="button" onClick={() => setSelectedCourse({ ...course, level: index + 1, trackTitle: track.title, color: track.color })}>{copy.view} <span aria-hidden="true">→</span></button>
+                        <button type="button" onClick={() => setSelectedCourse({ ...course, trackTitle: track.title, color: track.color })}>{copy.view} <span aria-hidden="true">→</span></button>
                       </div>
                     </article>
                   ))}
@@ -308,12 +308,16 @@ const SteamCourses = () => {
           <div className="course-modal pathway-modal" role="dialog" aria-modal="true" aria-labelledby="course-modal-title" onClick={e => e.stopPropagation()}>
             <button className="modal-close" onClick={() => setSelectedCourse(null)} aria-label={copy.close}><FaTimes /></button>
             <div className="pathway-modal-banner" style={{ '--modal-color': selectedCourse.color }}>
-              <span>{selectedCourse.trackTitle} · {copy.level} {selectedCourse.level}</span>
+              <span>{selectedCourse.trackTitle} · {selectedCourse.academicLevel}{selectedCourse.courseNumber ? ` · ${selectedCourse.courseNumber}` : ''}</span>
               <h2 id="course-modal-title">{selectedCourse.title}</h2>
             </div>
             <div className="modal-content">
               <div className="modal-section"><h3>{copy.learn}</h3><div className="topics-grid">{selectedCourse.topics.map(topic => <div key={topic}>✓ {topic}</div>)}</div></div>
               <div className="modal-info-grid">
+                <div><h3>{copy.level}</h3><p>{selectedCourse.academicLevel}</p></div>
+                <div><h3>{copy.targetAge}</h3><p>{selectedCourse.targetAge}{selectedCourse.schoolForm ? ` · ${selectedCourse.schoolForm}` : ''}</p></div>
+                <div><h3>{copy.prerequisite}</h3><p>{selectedCourse.prerequisite}</p></div>
+                <div><h3>{copy.duration}</h3><p>{selectedCourse.duration}{selectedCourse.courseNumber ? ` · ${copy.courseNumber} ${selectedCourse.courseNumber}` : ''}</p></div>
                 <div><h3>{copy.outcome}</h3><p>{selectedCourse.outcome}</p></div>
                 <div><h3>{copy.audience}</h3><p>{selectedCourse.audience}</p></div>
               </div>

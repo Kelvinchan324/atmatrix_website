@@ -14,6 +14,7 @@ Copy this checklist into the release record and complete every applicable item.
 
 - [ ] English content approved
 - [ ] Traditional Chinese content reviewed
+- [ ] Simplified Chinese conversion reviewed, especially technical terms
 - [ ] Names, titles, dates, addresses, prices, and claims verified
 - [ ] Publication rights confirmed for every image, logo, and video
 - [ ] No confidential, personal, student, customer, or investor information included
@@ -37,7 +38,7 @@ Copy this checklist into the release record and complete every applicable item.
 - [ ] R&D
 - [ ] News
 - [ ] Contact & About
-- [ ] English/Traditional Chinese switch
+- [ ] ENG/繁中/简中 language switch
 - [ ] Desktop and mobile navigation
 - [ ] Images and videos
 - [ ] Links and contact channels

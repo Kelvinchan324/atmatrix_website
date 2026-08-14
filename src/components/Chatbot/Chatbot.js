@@ -3,6 +3,7 @@ import { Link, useLocation } from 'react-router-dom';
 import { FaPaperPlane, FaTimes } from 'react-icons/fa';
 import { useLanguage } from '../../context/LanguageContext';
 import content from '../../content/content.json';
+import { toTraditionalChinese } from '../../content/chineseConversion';
 import './Chatbot.css';
 
 const normalise = value => value.toLowerCase().replace(/[^a-z0-9\s&-]/g, ' ');
@@ -41,23 +42,26 @@ function makeEnglishAnswer(question) {
 
 export default function Chatbot() {
   const location = useLocation();
-  const { isZh, language } = useLanguage();
+  const { isZh, language, localize } = useLanguage();
   const [open, setOpen] = useState(false);
   const [input, setInput] = useState('');
-  const [messages, setMessages] = useState([{ role: 'assistant', text: welcomeText(isZh) }]);
+  const [messages, setMessages] = useState([{ role: 'assistant', text: localize(welcomeText(isZh)) }]);
   const inputRef = useRef(null);
-  const suggestions = useMemo(() => isZh ? ['甚麼是 ARGUS？', '介紹四個課程系列', '你們提供哪些服務？', '如何聯絡你們？'] : ['What is ARGUS?', 'Show the four course tracks', 'What services do you offer?', 'How can I contact you?'], [isZh]);
+  const suggestions = useMemo(() => localize(isZh ? ['甚麼是 ARGUS？', '介紹四個課程系列', '你們提供哪些服務？', '如何聯絡你們？'] : ['What is ARGUS?', 'Show the four course tracks', 'What services do you offer?', 'How can I contact you?']), [isZh, localize]);
 
-  useEffect(() => { setMessages([{ role: 'assistant', text: welcomeText(isZh) }]); setInput(''); }, [language, isZh]);
+  useEffect(() => { setMessages([{ role: 'assistant', text: localize(welcomeText(isZh)) }]); setInput(''); }, [language, isZh, localize]);
   if (location.pathname === '/admin') return null;
 
   const ask = question => {
     const value = question.trim(); if (!value) return;
-    setMessages(current => [...current, { role: 'user', text: value }, { role: 'assistant', ...(isZh ? makeChineseAnswer(value) : makeEnglishAnswer(value)) }]);
+    const answer = isZh
+      ? localize(makeChineseAnswer(toTraditionalChinese(value)))
+      : makeEnglishAnswer(value);
+    setMessages(current => [...current, { role: 'user', text: value }, { role: 'assistant', ...answer }]);
     setInput('');
   };
   const submit = event => { event.preventDefault(); ask(input); };
-  const ui = isZh ? { title: 'A.T.Matrix 網站助理', note: '根據本網站儲存的資料回答', close: '關閉網站助理', open: '開啟網站助理', ask: '詢問 A.T.Matrix', field: '輸入問題', placeholder: '查詢 A.T.Matrix…', send: '傳送問題' } : { title: 'A.T.Matrix Assistant', note: 'Uses information stored on this website', close: 'Close website assistant', open: 'Open website assistant', ask: 'Ask A.T.Matrix', field: 'Ask a question', placeholder: 'Ask about A.T.Matrix…', send: 'Send question' };
+  const ui = localize(isZh ? { title: 'A.T.Matrix 網站助理', note: '根據本網站儲存的資料回答', close: '關閉網站助理', open: '開啟網站助理', ask: '詢問 A.T.Matrix', field: '輸入問題', placeholder: '查詢 A.T.Matrix…', send: '傳送問題' } : { title: 'A.T.Matrix Assistant', note: 'Uses information stored on this website', close: 'Close website assistant', open: 'Open website assistant', ask: 'Ask A.T.Matrix', field: 'Ask a question', placeholder: 'Ask about A.T.Matrix…', send: 'Send question' });
 
   return <div className={`site-assistant ${open ? 'open' : ''}`}>
     {open && <section className="assistant-panel" aria-label={ui.title} data-section-nav="false">
@@ -66,6 +70,6 @@ export default function Chatbot() {
       {messages.length === 1 && <div className="assistant-suggestions">{suggestions.map(item => <button key={item} onClick={() => ask(item)}>{item}</button>)}</div>}
       <form onSubmit={submit}><label className="sr-only" htmlFor="assistant-question">{ui.field}</label><input id="assistant-question" ref={inputRef} value={input} onChange={event => setInput(event.target.value)} placeholder={ui.placeholder} /><button aria-label={ui.send}><FaPaperPlane /></button></form>
     </section>}
-    <button className="assistant-toggle" onClick={() => { setOpen(current => !current); window.setTimeout(() => inputRef.current?.focus(), 50); }} aria-expanded={open} aria-label={open ? ui.close : ui.open}>{open ? <FaTimes /> : <span className="assistant-avatar assistant-avatar-toggle"><img src="./assets/assistant/atmatrix-assistant-character.png" alt="" /></span>}<span>{open ? (isZh ? '關閉' : 'Close') : ui.ask}</span></button>
+    <button className="assistant-toggle" onClick={() => { setOpen(current => !current); window.setTimeout(() => inputRef.current?.focus(), 50); }} aria-expanded={open} aria-label={open ? ui.close : ui.open}>{open ? <FaTimes /> : <span className="assistant-avatar assistant-avatar-toggle"><img src="./assets/assistant/atmatrix-assistant-character.png" alt="" /></span>}<span>{open ? (isZh ? localize('關閉') : 'Close') : ui.ask}</span></button>
   </div>;
 }

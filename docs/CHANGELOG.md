@@ -1,5 +1,23 @@
 # Website documentation change log
 
+## 2026-08-14 - Simplified Chinese website option
+
+- added **简中** beside **ENG** and **繁中** in the public language selector;
+- added automatic Hong Kong Traditional-to-Simplified conversion for page copy and managed tracks, courses, services, R&D projects, and news;
+- added Simplified Chinese document-language and social metadata handling;
+- made the website assistant display Simplified Chinese and recognise common Simplified Chinese questions;
+- documented the three-language release review and added conversion tests;
+- checks completed: four conversion tests passed and the optimized production build compiled successfully.
+
+## 2026-08-14 - Course catalog academic-level alignment
+
+- replaced numeric `L1`, `L2`, and similar course labels with the catalog's Foundation, Explorer, Advanced, cross-level, and Advanced capstone classifications;
+- aligned all 15 courses with their catalog course number, target age, school form, prerequisite, and reference duration;
+- corrected the STEAM Car pathway order to Robotic Arm, Competition Car, AI YOLO Tracker, then System Integration;
+- added editable course-level and placement fields to the local admin interface;
+- added Traditional Chinese presentation labels for the catalog levels and placement details;
+- strengthened content validation so every course requires a supported academic level.
+
 ## 2026-08-14 10:51 HKT - SEO office handover package
 
 Created `SEO_OFFICE_HANDOVER/` as a portable office package containing:

@@ -23,8 +23,8 @@ const Header = () => {
   const [isScrolled, setIsScrolled] = useState(false);
   const [openMenu, setOpenMenu] = useState('');
   const location = useLocation();
-  const { language, setLanguage, isZh } = useLanguage();
-  const copy = isZh ? navigation.zh : navigation.en;
+  const { language, setLanguage, isZh, localize } = useLanguage();
+  const copy = localize(isZh ? navigation.zh : navigation.en);
 
   useEffect(() => {
     const handleScroll = () => setIsScrolled(window.scrollY > 100);
@@ -40,8 +40,8 @@ const Header = () => {
   </div>;
 
   return <header className={`header ${isScrolled ? 'scrolled' : ''}`}>
-    <div className="logo-section"><Link to="/" className="logo-link"><img src="./assets/logo.png" alt={isZh ? 'A.T.Matrix 首頁' : 'A.T.Matrix home'} className="logo-image" /></Link></div>
-    <nav className="nav-center" aria-label={isZh ? '主要導覽' : 'Main navigation'}>
+    <div className="logo-section"><Link to="/" className="logo-link"><img src="./assets/logo.png" alt={isZh ? localize('A.T.Matrix 首頁') : 'A.T.Matrix home'} className="logo-image" /></Link></div>
+    <nav className="nav-center" aria-label={isZh ? localize('主要導覽') : 'Main navigation'}>
       <Link to="/">{copy.home}</Link>
       <Dropdown name="courses" label={copy.courses} path="/steam-courses" links={copy.courseLinks} />
       <Dropdown name="services" label={copy.services} path="/services" links={copy.serviceLinks} />
@@ -50,12 +50,12 @@ const Header = () => {
       <Link to="/contact-us">{copy.contact}</Link>
     </nav>
     <div className="header-right">
-      <div className="social-media" aria-label={isZh ? '社交媒體' : 'Social media'}>
+      <div className="social-media" aria-label={isZh ? localize('社交媒體') : 'Social media'}>
         <a href="https://www.linkedin.com/company/atmatrix-stu/" target="_blank" rel="noopener noreferrer" aria-label="A.T.Matrix LinkedIn"><FaLinkedin className="social-icon" /></a>
         <a href="https://www.instagram.com/atmatrixstudio/" target="_blank" rel="noopener noreferrer" aria-label="A.T.Matrix Instagram"><FaInstagram className="social-icon" /></a>
         <a href="https://www.youtube.com/@ATMatrix-i8q" target="_blank" rel="noopener noreferrer" aria-label="A.T.Matrix YouTube"><FaYoutube className="social-icon" /></a>
       </div>
-      <div className="language-selector"><FaGlobe className="language-icon" /><select className="language-dropdown" aria-label={isZh ? '網站語言' : 'Website language'} value={language} onChange={event => setLanguage(event.target.value)}><option value="en">ENG</option><option value="zh-Hant">繁中</option></select></div>
+      <div className="language-selector"><FaGlobe className="language-icon" /><select className="language-dropdown" aria-label={isZh ? localize('網站語言') : 'Website language'} value={language} onChange={event => setLanguage(event.target.value)}><option value="en">ENG</option><option value="zh-Hant">繁中</option><option value="zh-Hans">简中</option></select></div>
     </div>
   </header>;
 };

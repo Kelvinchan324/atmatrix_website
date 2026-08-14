@@ -6,8 +6,8 @@ import { useLanguage } from '../../context/LanguageContext';
 
 const Contact = ({ showFooter = true, showScrollTopButton = true }) => {
   const [showScrollTop, setShowScrollTop] = useState(false);
-  const { isZh } = useLanguage();
-  const copy = isZh ? {
+  const { isZh, localize } = useLanguage();
+  const copy = localize(isZh ? {
     section: '聯絡 A.T.Matrix',
     heading: '聯絡 A.T.Matrix',
     instagram: '關注我們的最新項目和動態',
@@ -31,7 +31,7 @@ const Contact = ({ showFooter = true, showScrollTopButton = true }) => {
     emailAction: 'Email us directly at',
     emailHint: 'Ideal for detailed project discussions and quotations',
     scroll: 'Scroll to top'
-  };
+  });
 
   const socialMedia = [
     {

@@ -31,8 +31,8 @@ const serviceIds = ['go2-rental', 'steam-camps', '3d-printing', 'robotic-prototy
 const rndIds = ['argus-control-platform', 'aerial-ground-bimanual', 'ai-companion-robot', 'supporting-robotics'];
 
 const Footer = () => {
-  const { isZh } = useLanguage();
-  const copy = isZh ? footerCopy.zh : footerCopy.en;
+  const { isZh, localize } = useLanguage();
+  const copy = localize(isZh ? footerCopy.zh : footerCopy.en);
   return <footer className="footer">
     <div className="footer-line footer-line-1"><div className="container"><div className="footer-line-content">
       <div className="footer-section company-info"><div className="footer-logo"><img src="./assets/logo.png" alt="A.T.Matrix" className="footer-logo-image" /></div><p className="company-description">{copy.description}</p><div className="social-links">

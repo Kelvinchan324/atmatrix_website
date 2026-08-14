@@ -9,12 +9,12 @@ import { FaArrowUp, FaRocket, FaPrint, FaMicrochip, FaRobot, FaSatellite, FaPale
 import { useLanguage } from '../../context/LanguageContext';
 
 const Home = () => {
-  const { language, isZh } = useLanguage();
-  const copy = isZh ? {
-    welcome: '歡迎來到 A.T.Matrix', hero: '透過 STEAM 與機械人科技，培育明日創新人才', coursesButton: '探索課程', servicesButton: '查看服務', news: '最新消息', readNews: '閱讀完整消息', previousNews: '上一則消息', chooseNews: '選擇消息', nextNews: '下一則消息', showStory: '顯示消息', courses: '我們的 STEAM 課程', choosePath: '選擇您的學習路徑', pathways: 'STEAM 課程系列', level: '級別', selectedPath: '已選系列', whyTrack: '為何選擇這個系列？', levels: '個級別', courseDetails: '探索完整課程詳情', services: '我們的服務', servicesLabel: '我們的服務', selectedService: '已選服務', exploreServices: '探索我們的服務', rnd: '研究與開發', rndLabel: '研究與開發項目', selectedRnd: '已選研發項目', exploreProject: '查看項目詳情', videoFallback: '您的瀏覽器不支援這段影片。', exploreRnd: '探索研發項目', partners: '曾與我們合作的機構', logo: '標誌', team: '認識我們的團隊', role: '共同創辦人', scroll: '返回頁首'
+  const { language, isZh, localize } = useLanguage();
+  const copy = localize(isZh ? {
+    welcome: '歡迎來到 A.T.Matrix', hero: '透過 STEAM 與機械人科技，培育明日創新人才', coursesButton: '探索課程', servicesButton: '查看服務', news: '最新消息', readNews: '閱讀完整消息', previousNews: '上一則消息', chooseNews: '選擇消息', nextNews: '下一則消息', showStory: '顯示消息', courses: '我們的 STEAM 課程', choosePath: '選擇您的學習路徑', pathways: 'STEAM 課程系列', level: '學術級別', selectedPath: '已選系列', whyTrack: '為何選擇這個系列？', levels: '項課程', courseDetails: '探索完整課程詳情', services: '我們的服務', servicesLabel: '我們的服務', selectedService: '已選服務', exploreServices: '探索我們的服務', rnd: '研究與開發', rndLabel: '研究與開發項目', selectedRnd: '已選研發項目', exploreProject: '查看項目詳情', videoFallback: '您的瀏覽器不支援這段影片。', exploreRnd: '探索研發項目', partners: '曾與我們合作的機構', logo: '標誌', team: '認識我們的團隊', role: '共同創辦人', scroll: '返回頁首'
   } : {
-    welcome: 'Welcome to A.T.Matrix', hero: "Building Tomorrow's Innovators Through STEAM & Robotics", coursesButton: 'Explore Courses', servicesButton: 'View Services', news: 'Latest News', readNews: 'Read the full story', previousNews: 'Previous news story', chooseNews: 'Choose a news story', nextNews: 'Next news story', showStory: 'Show story', courses: 'Our STEAM Courses', choosePath: 'Choose Your Learning Pathway', pathways: 'STEAM course pathways', level: 'Level', selectedPath: 'Selected pathway', whyTrack: 'Why choose this track?', levels: 'levels', courseDetails: 'Explore full course details', services: 'Our Services', servicesLabel: 'Our services', selectedService: 'Selected service', exploreServices: 'Explore Our Services', rnd: 'Research & Development', rndLabel: 'Research and development projects', selectedRnd: 'Selected R&D project', exploreProject: 'Explore project details', videoFallback: 'Your browser does not support the video tag.', exploreRnd: 'Explore R&D', partners: 'Organizations We’ve Worked With', logo: 'logo', team: 'Meet Our Team', role: 'Co-founder', scroll: 'Scroll to top'
-  };
+    welcome: 'Welcome to A.T.Matrix', hero: "Building Tomorrow's Innovators Through STEAM & Robotics", coursesButton: 'Explore Courses', servicesButton: 'View Services', news: 'Latest News', readNews: 'Read the full story', previousNews: 'Previous news story', chooseNews: 'Choose a news story', nextNews: 'Next news story', showStory: 'Show story', courses: 'Our STEAM Courses', choosePath: 'Choose Your Learning Pathway', pathways: 'STEAM course pathways', level: 'Academic level', selectedPath: 'Selected pathway', whyTrack: 'Why choose this track?', levels: 'courses', courseDetails: 'Explore full course details', services: 'Our Services', servicesLabel: 'Our services', selectedService: 'Selected service', exploreServices: 'Explore Our Services', rnd: 'Research & Development', rndLabel: 'Research and development projects', selectedRnd: 'Selected R&D project', exploreProject: 'Explore project details', videoFallback: 'Your browser does not support the video tag.', exploreRnd: 'Explore R&D', partners: 'Organizations We’ve Worked With', logo: 'logo', team: 'Meet Our Team', role: 'Co-founder', scroll: 'Scroll to top'
+  });
   // Updated courses data to match your new offerings
   const courses = [
     {
@@ -255,16 +255,18 @@ const services = [
     3: { bio: ['嶺南大學數據科學學士', '香港理工大學資訊科技副學士', '擁有四年 STEAM 教育行業經驗', '曾帶領多支學生隊伍於機械人比賽獲獎'], skills: ['STEM 教育', '機械人比賽', '數據科學'] },
     4: { bio: ['香港科技大學創新、設計與科技學士', '香港科技大學機械人隊隊員', '曾設計獨立轉向輪椅及 AI 肩膀寵物機械人等創新產品', '為大學活動及比賽製作 3D 動畫'], skills: ['教育', '設計', '創新', '3D 動畫'] }
   };
-  const displayedTeam = teamMembers.map(member => isZh ? { ...member, role: copy.role, ...zhTeam[member.id] } : member);
+  const displayedTeam = teamMembers.map(member => isZh
+    ? localize({ ...member, role: copy.role, ...zhTeam[member.id] })
+    : member);
 
   const partnerOrganizations = [
-    { name: isZh ? '香港民安隊' : 'Civil Aid Service', logo: './assets/partners/civil-aid-service.png' },
+    { name: isZh ? localize('香港民安隊') : 'Civil Aid Service', logo: './assets/partners/civil-aid-service.png' },
     { name: 'CapyWise Labs', logo: './assets/partners/capywise-labs.png' },
-    { name: isZh ? '九龍塘學校' : 'Kowloon Tong School', logo: './assets/partners/kowloon-tong-school.png' },
-    { name: isZh ? '香港大學' : 'The University of Hong Kong', logo: './assets/partners/hku.png', wide: true },
-    { name: isZh ? '香港科技園公司' : 'Hong Kong Science and Technology Parks Corporation', logo: './assets/partners/hkstp.png', wide: true },
+    { name: isZh ? localize('九龍塘學校') : 'Kowloon Tong School', logo: './assets/partners/kowloon-tong-school.png' },
+    { name: isZh ? localize('香港大學') : 'The University of Hong Kong', logo: './assets/partners/hku.png', wide: true },
+    { name: isZh ? localize('香港科技園公司') : 'Hong Kong Science and Technology Parks Corporation', logo: './assets/partners/hkstp.png', wide: true },
     { name: 'Chum Studio Limited', logo: './assets/partners/chum-studio.png', wide: true },
-    { name: isZh ? '蘇浙小學' : 'Kiangsu-Chekiang School', logo: './assets/partners/kiangsu-chekiang-school.png' }
+    { name: isZh ? localize('蘇浙小學') : 'Kiangsu-Chekiang School', logo: './assets/partners/kiangsu-chekiang-school.png' }
   ];
 
   const partnerRows = [
@@ -272,7 +274,7 @@ const services = [
     partnerOrganizations.slice(4)
   ];
 
-  const trackBenefits = isZh ? {
+  const trackBenefits = localize(isZh ? {
     'steam-car': '透過完整機械人挑戰，把電腦視覺、機械設計、導航及團隊競賽連結起來。',
     'ai-learning': '由掌握日常 AI 應用開始，逐步建立應用程式並理解機器學習的運作原理。',
     '3d-printing': '把創意構思轉化成實體作品，同時培養實用設計及製作技能。',
@@ -282,7 +284,7 @@ const services = [
     'ai-learning': 'Choose this pathway to progress from confident everyday AI use to building applications and understanding how machine learning works.',
     '3d-printing': 'Choose this pathway to turn creative ideas into physical objects while developing practical design and fabrication skills.',
     'robotics-space': 'Choose this pathway to combine programming, CAD and electronics in an ambitious satellite-inspired engineering project.'
-  };
+  });
 
   const [showScrollTop, setShowScrollTop] = useState(false);
   const [currentHomeNews, setCurrentHomeNews] = useState(0);
@@ -666,12 +668,12 @@ const services = [
                 >
                   <span className="timeline-track-name"><small>{track.number}</small>{track.title}</span>
                   <span className="timeline-levels">
-                    {track.courses.map((course, index) => (
-                      <span className="timeline-level" key={course.title} tabIndex="0" aria-label={`${copy.level} ${index + 1}: ${course.title}`}>
-                        <i></i><b>L{index + 1}</b>
+                    {track.courses.map((course) => (
+                      <span className="timeline-level" key={course.title} tabIndex="0" aria-label={`${course.academicLevel}: ${course.title}`}>
+                        <i></i><b>{course.levelCode}</b>
                         <span className="timeline-course-popover" role="tooltip">
                           <img src={course.image} alt="" />
-                          <span><small>{copy.level} {index + 1}</small><strong>{course.title}</strong><em>{course.summary}</em></span>
+                          <span><small>{course.academicLevel}</small><strong>{course.title}</strong><em>{course.summary}</em></span>
                         </span>
                       </span>
                     ))}
@@ -701,7 +703,7 @@ const services = [
                     <Link className="home-track-course" to={`/steam-courses#${track.id}`} key={course.title}>
                       <div className="home-track-course-image">
                         <img src={course.image} alt="" loading="lazy" />
-                        <span>{copy.level} {index + 1}</span>
+                        <span>{course.academicLevel}</span>
                       </div>
                       <div>
                         <h4>{course.title}</h4>

@@ -39,33 +39,20 @@
   ],
   "courses": [
     {
-      "id": "steam-car-course-1",
-      "title": "Build Your Own AI YOLO Tracker",
-      "description": "Create a Raspberry Pi vision system that detects and tracks selected objects in real time.",
-      "image": "./assets/courses/catalog/ai-yolo-tracker.png",
-      "trackId": "steam-car",
-      "details": {
-        "outcome": "A Raspberry Pi vision system that detects and tracks selected objects.",
-        "audience": "Basic computer skills; introductory Python is helpful but not compulsory.",
-        "topics": [
-          "Raspberry Pi and camera setup",
-          "Digital images and computer vision",
-          "YOLO object detection",
-          "Collecting and labelling images",
-          "Real-time tracking",
-          "Sharing detection results"
-        ]
-      }
-    },
-    {
       "id": "steam-car-course-2",
       "title": "Build Your Own Robotic Arm",
       "description": "Build and program a robotic arm for vision-guided pick-and-place tasks.",
       "image": "./assets/courses/catalog/robotic-arm.png",
       "trackId": "steam-car",
       "details": {
+        "academicLevel": "Explorer",
+        "courseNumber": "SCC01",
+        "targetAge": "Ages 10–16",
+        "schoolForm": "Primary 5–Secondary 4",
+        "prerequisite": "None; basic coding is helpful",
+        "duration": "~26 learning hours",
         "outcome": "A programmable robotic arm capable of completing pick-and-place tasks.",
-        "audience": "Level 1 or basic Raspberry Pi and programming experience.",
+        "audience": "Ages 10–16; Primary 5–Secondary 4. No prerequisite; basic coding is helpful.",
         "topics": [
           "Arm structures and joints",
           "Servo motors and connections",
@@ -83,8 +70,14 @@
       "image": "./assets/courses/catalog/competition-car.png",
       "trackId": "steam-car",
       "details": {
+        "academicLevel": "Explorer",
+        "courseNumber": "SCC02",
+        "targetAge": "Ages 10–16",
+        "schoolForm": "Primary 5–Secondary 4",
+        "prerequisite": "None",
+        "duration": "~26 learning hours",
         "outcome": "A mobile robotic platform capable of controlled and autonomous navigation.",
-        "audience": "Basic Python and electronics knowledge.",
+        "audience": "Ages 10–16; Primary 5–Secondary 4. No prerequisite.",
         "topics": [
           "Chassis and wheelbase design",
           "Motors and motor drivers",
@@ -96,14 +89,45 @@
       }
     },
     {
+      "id": "steam-car-course-1",
+      "title": "Build Your Own AI YOLO Tracker",
+      "description": "Create a Raspberry Pi vision system that detects and tracks selected objects in real time.",
+      "image": "./assets/courses/catalog/ai-yolo-tracker.png",
+      "trackId": "steam-car",
+      "details": {
+        "academicLevel": "Advanced",
+        "courseNumber": "SCC03",
+        "targetAge": "Ages 12–18",
+        "schoolForm": "Secondary 1–6",
+        "prerequisite": "Basic Python knowledge",
+        "duration": "~26 learning hours",
+        "outcome": "A Raspberry Pi vision system that detects and tracks selected objects.",
+        "audience": "Ages 12–18; Secondary 1–6. Basic Python knowledge is required.",
+        "topics": [
+          "Raspberry Pi and camera setup",
+          "Digital images and computer vision",
+          "YOLO object detection",
+          "Collecting and labelling images",
+          "Real-time tracking",
+          "Sharing detection results"
+        ]
+      }
+    },
+    {
       "id": "steam-car-course-4",
       "title": "STEAM Car System Integration and Competition",
       "description": "Combine vision, robotic-arm and navigation modules into a competition-ready vehicle.",
       "image": "./assets/courses/catalog/steam-car-system.png",
       "trackId": "steam-car",
       "details": {
+        "academicLevel": "Advanced capstone",
+        "courseNumber": "SCC04",
+        "targetAge": "Ages 12–18",
+        "schoolForm": "Secondary 1–6",
+        "prerequisite": "At least one STEAM Car course",
+        "duration": "~26 learning hours",
         "outcome": "A complete intelligent car ready for the A.T.Matrix STEAM Car Challenge.",
-        "audience": "Completion of Levels 1–3 or equivalent experience.",
+        "audience": "Ages 12–18; Secondary 1–6. At least one STEAM Car course is required.",
         "topics": [
           "Mechanical and electrical integration",
           "Communication between modules",
@@ -121,8 +145,14 @@
       "image": "./assets/courses/catalog/ai-everyday-life.png",
       "trackId": "ai-learning",
       "details": {
+        "academicLevel": "Foundation",
+        "courseNumber": "AIL01",
+        "targetAge": "Ages 8–13",
+        "schoolForm": "Primary 3–Secondary 1",
+        "prerequisite": "None",
+        "duration": "~26 learning hours",
         "outcome": "An AI-assisted story, poster, presentation or school project.",
-        "audience": "Young beginners, approximately ages 6+.",
+        "audience": "Ages 8–13; Primary 3–Secondary 1. No prerequisite.",
         "topics": [
           "What artificial intelligence is",
           "AI in everyday technology",
@@ -140,8 +170,14 @@
       "image": "./assets/courses/catalog/vibe-coding-ai.png",
       "trackId": "ai-learning",
       "details": {
+        "academicLevel": "Explorer",
+        "courseNumber": "AIL02",
+        "targetAge": "Ages 11–18",
+        "schoolForm": "Primary 6–Secondary 6",
+        "prerequisite": "None",
+        "duration": "~26 learning hours",
         "outcome": "A simple web application, game or productivity tool.",
-        "audience": "Ages 9+ with basic computer skills.",
+        "audience": "Ages 11–18; Primary 6–Secondary 6. No prerequisite.",
         "topics": [
           "Turning ideas into requirements",
           "Prompt engineering for coding",
@@ -159,8 +195,14 @@
       "image": "./assets/courses/catalog/ai-portfolio-website.png",
       "trackId": "ai-learning",
       "details": {
+        "academicLevel": "Explorer",
+        "courseNumber": "AIL03",
+        "targetAge": "Ages 11–18",
+        "schoolForm": "Primary 6–Secondary 6",
+        "prerequisite": "None",
+        "duration": "~26 learning hours",
         "outcome": "A published personal portfolio website.",
-        "audience": "Vibe Coding or equivalent basic web-development experience.",
+        "audience": "Ages 11–18; Primary 6–Secondary 6. No prerequisite.",
         "topics": [
           "Personal branding",
           "Portfolio structure",
@@ -178,8 +220,14 @@
       "image": "./assets/courses/catalog/ai-mastery.jpeg",
       "trackId": "ai-learning",
       "details": {
+        "academicLevel": "Advanced",
+        "courseNumber": "AIL04",
+        "targetAge": "Ages 13–18",
+        "schoolForm": "Secondary 2–6",
+        "prerequisite": "Algebra and basic Python",
+        "duration": "~26 learning hours",
         "outcome": "A trained AI model with a technical explanation of its data, algorithm and performance.",
-        "audience": "Ages 13+ with Python and age-appropriate mathematics.",
+        "audience": "Ages 13–18; Secondary 2–6. Algebra and basic Python are required.",
         "topics": [
           "Data, features and labels",
           "Vectors, matrices and probability",
@@ -197,8 +245,14 @@
       "image": "./assets/courses/catalog/flexi-ball.jpeg",
       "trackId": "3d-printing",
       "details": {
+        "academicLevel": "Foundation",
+        "courseNumber": "3DP01",
+        "targetAge": "Ages 7–12",
+        "schoolForm": "Primary 2–6",
+        "prerequisite": "None",
+        "duration": "~26 learning hours",
         "outcome": "A customized 3D-printed flexible ball.",
-        "audience": "Beginners, approximately ages 8+.",
+        "audience": "Ages 7–12; Primary 2–6. No prerequisite.",
         "topics": [
           "Introduction to 3D printing",
           "Flexible geometric structures",
@@ -216,8 +270,14 @@
       "image": "./assets/courses/catalog/3d-pen-artistry.png",
       "trackId": "3d-printing",
       "details": {
+        "academicLevel": "Foundation",
+        "courseNumber": "3DP02",
+        "targetAge": "Ages 7–13",
+        "schoolForm": "Primary 2–Secondary 1",
+        "prerequisite": "None",
+        "duration": "~26 learning hours",
         "outcome": "A collection of 3D artworks and one major final creation.",
-        "audience": "Ages 7+; no prior experience required.",
+        "audience": "Ages 7–13; Primary 2–Secondary 1. No prerequisite.",
         "topics": [
           "3D pen operation and safety",
           "Filament and temperature",
@@ -235,8 +295,14 @@
       "image": "./assets/courses/catalog/3d-printer-basics.png",
       "trackId": "3d-printing",
       "details": {
+        "academicLevel": "Explorer",
+        "courseNumber": "3DP03",
+        "targetAge": "Ages 10–18",
+        "schoolForm": "Primary 5–Secondary 6",
+        "prerequisite": "None",
+        "duration": "~26 learning hours",
         "outcome": "A prepared, sliced and successfully printed product.",
-        "audience": "Basic computer skills; Levels 1 and 2 are helpful but not compulsory.",
+        "audience": "Ages 10–18; Primary 5–Secondary 6. No prerequisite.",
         "topics": [
           "FDM printing principles",
           "Printer setup and calibration",
@@ -254,8 +320,14 @@
       "image": "./assets/courses/catalog/python-programming.png",
       "trackId": "robotics-space",
       "details": {
+        "academicLevel": "Foundation–Explorer",
+        "courseNumber": "RAS01",
+        "targetAge": "Ages 10–15",
+        "schoolForm": "Primary 5–Secondary 3",
+        "prerequisite": "None",
+        "duration": "~26 learning hours",
         "outcome": "A Python program that processes data or simulates a robotic system.",
-        "audience": "Ages 10+; no previous programming experience required.",
+        "audience": "Ages 10–15; Primary 5–Secondary 3. No prerequisite.",
         "topics": [
           "Python syntax and data types",
           "Conditions and loops",
@@ -273,8 +345,14 @@
       "image": "./assets/courses/catalog/3d-cad-design.png",
       "trackId": "robotics-space",
       "details": {
+        "academicLevel": "Explorer–Advanced",
+        "courseNumber": "RAS02",
+        "targetAge": "Ages 10–18",
+        "schoolForm": "Primary 5–Secondary 6",
+        "prerequisite": "None",
+        "duration": "~26 learning hours",
         "outcome": "A printable engineering component or satellite enclosure.",
-        "audience": "Basic computer skills.",
+        "audience": "Ages 10–18; Primary 5–Secondary 6. No prerequisite.",
         "topics": [
           "3D coordinates",
           "Tinkercad fundamentals",
@@ -292,8 +370,14 @@
       "image": "./assets/courses/catalog/electronics-circuit-design.png",
       "trackId": "robotics-space",
       "details": {
+        "academicLevel": "Explorer",
+        "courseNumber": "RAS03",
+        "targetAge": "Ages 10–16",
+        "schoolForm": "Primary 5–Secondary 4",
+        "prerequisite": "None",
+        "duration": "~26 learning hours",
         "outcome": "A working sensor-based electronic device.",
-        "audience": "Basic mathematics and logical thinking.",
+        "audience": "Ages 10–16; Primary 5–Secondary 4. No prerequisite.",
         "topics": [
           "Voltage, current and resistance",
           "Ohm's law",
@@ -311,8 +395,14 @@
       "image": "./assets/courses/catalog/satellite.png",
       "trackId": "robotics-space",
       "details": {
+        "academicLevel": "Advanced capstone",
+        "courseNumber": "RAS04",
+        "targetAge": "Ages 12–18",
+        "schoolForm": "Secondary 1–6",
+        "prerequisite": "Programming and electronics recommended",
+        "duration": "~26 learning hours",
         "outcome": "A satellite-inspired system that collects, processes and transmits sensor data.",
-        "audience": "Python, 3D CAD and electronics courses, or equivalent experience.",
+        "audience": "Ages 12–18; Secondary 1–6. Programming and electronics are recommended.",
         "topics": [
           "Satellite missions and architecture",
           "Mission planning",

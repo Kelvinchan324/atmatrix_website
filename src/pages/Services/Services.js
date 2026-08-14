@@ -8,8 +8,8 @@ import { useLanguage } from '../../context/LanguageContext';
 
 const Services = () => {
   const location = useLocation();
-  const { language, isZh } = useLanguage();
-  const copy = isZh ? { title: '我們的服務', subtitle: '把創新構思轉化成優質實體成果', overview: '服務概覽', details: '服務詳情', features: '主要特色', specifications: '技術規格', applications: '常見用途', ready: '準備開展您的項目？', contact: '聯絡我們的團隊，獲取免費初步諮詢。', quote: '索取免費報價', scroll: '返回頁首' } : { title: 'Our Services', subtitle: 'Transforming Your Innovative Ideas into High-Quality Physical Reality', overview: 'Service overview', details: 'Service details', features: 'Key Features', specifications: 'Technical Specifications', applications: 'Common Applications', ready: 'Ready to Start Your Project?', contact: 'Get in touch with our team for a free consultation.', quote: 'Get Free Quote', scroll: 'Scroll to top' };
+  const { language, isZh, localize } = useLanguage();
+  const copy = localize(isZh ? { title: '我們的服務', subtitle: '把創新構思轉化成優質實體成果', overview: '服務概覽', details: '服務詳情', features: '主要特色', specifications: '技術規格', applications: '常見用途', ready: '準備開展您的項目？', contact: '聯絡我們的團隊，獲取免費初步諮詢。', quote: '索取免費報價', scroll: '返回頁首' } : { title: 'Our Services', subtitle: 'Transforming Your Innovative Ideas into High-Quality Physical Reality', overview: 'Service overview', details: 'Service details', features: 'Key Features', specifications: 'Technical Specifications', applications: 'Common Applications', ready: 'Ready to Start Your Project?', contact: 'Get in touch with our team for a free consultation.', quote: 'Get Free Quote', scroll: 'Scroll to top' });
   const [activeService, setActiveService] = useState('3d-printing');
   const [showScrollTop, setShowScrollTop] = useState(false);
 

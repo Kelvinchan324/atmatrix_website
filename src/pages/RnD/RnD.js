@@ -26,8 +26,8 @@ const translations = {
 
 const RnD = () => {
   const location = useLocation();
-  const { language, isZh } = useLanguage();
-  const copy = isZh ? translations.zh : translations.en;
+  const { language, isZh, localize } = useLanguage();
+  const copy = localize(isZh ? translations.zh : translations.en);
   const projects = useMemo(() => withManagedRnd(defaultProjects, language), [language]);
   const [activeId, setActiveId] = useState(projects[0]?.id || '');
   const activeProject = projects.find(project => project.id === activeId) || projects[0];

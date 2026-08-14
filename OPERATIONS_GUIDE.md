@@ -40,7 +40,7 @@ Consequences:
 
 | Role | Responsibilities |
 |---|---|
-| Content administrator | Prepare approved text/images, use the local editor, preview both languages, request publication |
+| Content administrator | Prepare approved text/images, use the local editor, preview all three languages, request publication |
 | Content approver | Verify names, claims, permissions, commercial wording, and bilingual accuracy |
 | IT maintainer | Maintain code, translations, validation, dependencies, backups, Git, and technical troubleshooting |
 | Publisher | Run final checks, deploy to the correct Netlify project, smoke-test, and record release |
@@ -137,7 +137,7 @@ Do not make a practice change on production.
 2. Review `git status`; preserve unrelated work.
 3. Create a content backup.
 4. Make one understandable group of changes.
-5. Preview all affected pages in English and Chinese.
+5. Preview all affected pages in English, Traditional Chinese, and Simplified Chinese.
 6. Review mobile layout, keyboard access, links, and media.
 7. Run `npm run verify`.
 8. Review the changed-file list for secrets and accidental large files.

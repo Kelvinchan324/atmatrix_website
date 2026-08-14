@@ -94,16 +94,18 @@ function setMeta(selector, attribute, value) {
 
 function SEO() {
   const location = useLocation();
-  const { isZh } = useLanguage();
+  const { language, isZh, localize } = useLanguage();
 
   useEffect(() => {
     const pathname = location.pathname || '/';
     const metadataSource = isZh ? zhPageMetadata : pageMetadata;
-    const metadata = metadataSource[pathname] || metadataSource['/'];
+    const metadata = localize(metadataSource[pathname] || metadataSource['/']);
     const canonicalUrl = `${SITE_URL}${pathname === '/' ? '/' : pathname}`;
     const isTestSite = window.location.hostname.endsWith('github.io');
 
-    document.documentElement.lang = isZh ? 'zh-Hant-HK' : 'en-HK';
+    document.documentElement.lang = language === 'zh-Hans'
+      ? 'zh-Hans-HK'
+      : isZh ? 'zh-Hant-HK' : 'en-HK';
     document.title = metadata.title;
     setMeta('meta[name="description"]', 'content', metadata.description);
     setMeta('meta[name="keywords"]', 'content', metadata.keywords);
@@ -113,7 +115,7 @@ function SEO() {
     setMeta('meta[property="og:url"]', 'content', canonicalUrl);
     setMeta('meta[property="og:image"]', 'content', DEFAULT_IMAGE);
     setMeta('meta[property="og:site_name"]', 'content', 'A.T.Matrix');
-    setMeta('meta[property="og:locale"]', 'content', isZh ? 'zh_HK' : 'en_HK');
+    setMeta('meta[property="og:locale"]', 'content', language === 'zh-Hans' ? 'zh_CN' : isZh ? 'zh_HK' : 'en_HK');
     setMeta('meta[name="twitter:card"]', 'content', 'summary_large_image');
     setMeta('meta[name="twitter:title"]', 'content', metadata.title);
     setMeta('meta[name="twitter:description"]', 'content', metadata.description);
@@ -126,7 +128,7 @@ function SEO() {
       document.head.appendChild(canonical);
     }
     canonical.setAttribute('href', canonicalUrl);
-  }, [location.pathname, isZh]);
+  }, [location.pathname, language, isZh, localize]);
 
   return null;
 }

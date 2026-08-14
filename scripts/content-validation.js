@@ -2,6 +2,7 @@ const fs = require('fs');
 const path = require('path');
 
 const REQUIRED_TYPES = ['tracks', 'courses', 'services', 'rnd', 'news'];
+const ACADEMIC_LEVELS = new Set(['Foundation', 'Explorer', 'Advanced', 'Advanced capstone', 'Foundation–Explorer', 'Explorer–Advanced']);
 
 const isText = value => typeof value === 'string' && value.trim().length > 0;
 
@@ -65,6 +66,10 @@ function validateContent(data, options = {}) {
   data.courses.forEach((course, index) => {
     if (!isText(course.trackId)) errors.push(`courses[${index}] needs a trackId.`);
     else if (!trackIds.has(course.trackId)) errors.push(`Course "${course.title || course.id}" refers to missing track "${course.trackId}".`);
+    if (!isText(course.details?.academicLevel)) errors.push(`Course "${course.title || course.id}" needs an academic level.`);
+    else if (!ACADEMIC_LEVELS.has(course.details.academicLevel)) errors.push(`Course "${course.title || course.id}" has unsupported academic level "${course.details.academicLevel}".`);
+    if (!isText(course.details?.targetAge)) warnings.push(`Course "${course.title || course.id}" has no target age.`);
+    if (!isText(course.details?.schoolForm)) warnings.push(`Course "${course.title || course.id}" has no school form.`);
   });
 
   data.news.forEach((item, index) => {
