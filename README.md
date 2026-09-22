@@ -7,6 +7,17 @@ The public website for A.T.Matrix, a Hong Kong STEAM education and robotics comp
 - [GitHub Pages test site](https://kelvinchan324.github.io/atmatrix_website/)
 - [Production website](https://atmatrix-studio.com/)
 
+## Operations and handover
+
+- [Website operations handbook](OPERATIONS_GUIDE.md)
+- [Content administrator guide](ADMIN_GUIDE.md)
+- [Traditional Chinese admin quickstart](docs/ADMIN_QUICKSTART_ZH-HANT.md)
+- [Netlify deployment guide](DEPLOYMENT_GUIDE.md)
+- [SEO and Google Search guide](SEO_GUIDE.md)
+- [Release checklist](docs/RELEASE_CHECKLIST.md)
+- [Security and maintenance checklist](docs/SECURITY_MAINTENANCE.md)
+- [Incident and recovery guide](docs/INCIDENT_RECOVERY.md)
+
 ## Requirements
 
 - Node.js 20 LTS
@@ -21,8 +32,22 @@ The public website for A.T.Matrix, a Hong Kong STEAM education and robotics comp
 
 ## Quality checks
 
-- `npm run build` creates an optimized production build in `build/`.
+- `npm run validate:site` checks managed content, Traditional Chinese coverage, referenced images, routes, SEO, sitemap, structured data, admin security, and Netlify configuration.
 - `npm run test:ci` runs the non-interactive test suite.
+- `npm run build` creates an optimized production build in `build/`.
+- `npm run verify` runs validation, tests, and the production build in order. Use this before every release.
+
+## Local content editor
+
+Create a backup, choose a private password of at least 12 characters, and start the editor:
+
+```powershell
+npm run admin:backup
+$env:LOCAL_ADMIN_PASSWORD='replace-with-a-private-12-character-password'
+npm run admin
+```
+
+Open `http://localhost:3000/admin`. Saving changes does not publish them; follow the deployment handbook after `npm run verify` passes.
 
 GitHub Actions runs both checks for every pull request and for pushes to `master` or `main`.
 

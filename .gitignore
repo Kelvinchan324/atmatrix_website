@@ -26,3 +26,9 @@ Thumbs.db
 npm-debug.log*
 yarn-debug.log*
 yarn-error.log*
+
+# Automatic safety copy created by the local content editor
+/src/content/content.backup.json
+
+# Dated local backups created by npm run admin:backup
+/backups/

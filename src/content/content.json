@@ -1,0 +1,776 @@
+{
+  "tracks": [
+    {
+      "id": "steam-car",
+      "title": "STEAM Car Competition Series",
+      "description": "Build four connected robotic systems, then combine them into one intelligent vehicle for the A.T.Matrix STEAM Car Challenge.",
+      "color": "#6c63ff",
+      "details": {
+        "shortTitle": "STEAM Car"
+      }
+    },
+    {
+      "id": "ai-learning",
+      "title": "AI Learning Series",
+      "description": "Progress from everyday AI literacy to content creation, application development and the mathematical foundations of machine learning.",
+      "color": "#00a8a8",
+      "details": {
+        "shortTitle": "AI Learning"
+      }
+    },
+    {
+      "id": "3d-printing",
+      "title": "3D Printing Series",
+      "description": "Develop creative fabrication skills through flexible product design, freehand 3D creation and independent printer operation.",
+      "color": "#ef6c70",
+      "details": {
+        "shortTitle": "3D Printing"
+      }
+    },
+    {
+      "id": "robotics-space",
+      "title": "Robotics and Space Series",
+      "description": "Build the programming, design and electronics skills required to create a working satellite-inspired system.",
+      "color": "#1778b5",
+      "details": {
+        "shortTitle": "Robotics & Space"
+      }
+    }
+  ],
+  "courses": [
+    {
+      "id": "steam-car-course-2",
+      "title": "Build Your Own Robotic Arm",
+      "description": "Build and program a robotic arm for vision-guided pick-and-place tasks.",
+      "image": "./assets/courses/catalog/robotic-arm.png",
+      "trackId": "steam-car",
+      "details": {
+        "academicLevel": "Explorer",
+        "courseNumber": "SCC01",
+        "targetAge": "Ages 10–16",
+        "schoolForm": "Primary 5–Secondary 4",
+        "prerequisite": "None; basic coding is helpful",
+        "duration": "~26 learning hours",
+        "outcome": "A programmable robotic arm capable of completing pick-and-place tasks.",
+        "audience": "Ages 10–16; Primary 5–Secondary 4. No prerequisite; basic coding is helpful.",
+        "topics": [
+          "Arm structures and joints",
+          "Servo motors and connections",
+          "Raspberry Pi motor control",
+          "Movement sequences",
+          "Forward and inverse kinematics",
+          "Vision-guided movement"
+        ]
+      }
+    },
+    {
+      "id": "steam-car-course-3",
+      "title": "Build Your Own Competition Car: Wheelbase and Navigation",
+      "description": "Construct a mobile base and develop controlled and autonomous navigation.",
+      "image": "./assets/courses/catalog/competition-car.png",
+      "trackId": "steam-car",
+      "details": {
+        "academicLevel": "Explorer",
+        "courseNumber": "SCC02",
+        "targetAge": "Ages 10–16",
+        "schoolForm": "Primary 5–Secondary 4",
+        "prerequisite": "None",
+        "duration": "~26 learning hours",
+        "outcome": "A mobile robotic platform capable of controlled and autonomous navigation.",
+        "audience": "Ages 10–16; Primary 5–Secondary 4. No prerequisite.",
+        "topics": [
+          "Chassis and wheelbase design",
+          "Motors and motor drivers",
+          "Power management",
+          "Remote-control driving",
+          "Obstacle avoidance and line following",
+          "Route planning"
+        ]
+      }
+    },
+    {
+      "id": "steam-car-course-1",
+      "title": "Build Your Own AI YOLO Tracker",
+      "description": "Create a Raspberry Pi vision system that detects and tracks selected objects in real time.",
+      "image": "./assets/courses/catalog/ai-yolo-tracker.png",
+      "trackId": "steam-car",
+      "details": {
+        "academicLevel": "Advanced",
+        "courseNumber": "SCC03",
+        "targetAge": "Ages 12–18",
+        "schoolForm": "Secondary 1–6",
+        "prerequisite": "Basic Python knowledge",
+        "duration": "~26 learning hours",
+        "outcome": "A Raspberry Pi vision system that detects and tracks selected objects.",
+        "audience": "Ages 12–18; Secondary 1–6. Basic Python knowledge is required.",
+        "topics": [
+          "Raspberry Pi and camera setup",
+          "Digital images and computer vision",
+          "YOLO object detection",
+          "Collecting and labelling images",
+          "Real-time tracking",
+          "Sharing detection results"
+        ]
+      }
+    },
+    {
+      "id": "steam-car-course-4",
+      "title": "STEAM Car System Integration and Competition",
+      "description": "Combine vision, robotic-arm and navigation modules into a competition-ready vehicle.",
+      "image": "./assets/courses/catalog/steam-car-system.png",
+      "trackId": "steam-car",
+      "details": {
+        "academicLevel": "Advanced capstone",
+        "courseNumber": "SCC04",
+        "targetAge": "Ages 12–18",
+        "schoolForm": "Secondary 1–6",
+        "prerequisite": "At least one STEAM Car course",
+        "duration": "~26 learning hours",
+        "outcome": "A complete intelligent car ready for the A.T.Matrix STEAM Car Challenge.",
+        "audience": "Ages 12–18; Secondary 1–6. At least one STEAM Car course is required.",
+        "topics": [
+          "Mechanical and electrical integration",
+          "Communication between modules",
+          "Vision-guided navigation",
+          "Competition strategy",
+          "Testing and optimization",
+          "Team project management"
+        ]
+      }
+    },
+    {
+      "id": "ai-learning-course-1",
+      "title": "AI in Everyday Life",
+      "description": "Discover everyday AI and use it safely for stories, images, presentations and school projects.",
+      "image": "./assets/courses/catalog/ai-everyday-life.png",
+      "trackId": "ai-learning",
+      "details": {
+        "academicLevel": "Foundation",
+        "courseNumber": "AIL01",
+        "targetAge": "Ages 8–13",
+        "schoolForm": "Primary 3–Secondary 1",
+        "prerequisite": "None",
+        "duration": "~26 learning hours",
+        "outcome": "An AI-assisted story, poster, presentation or school project.",
+        "audience": "Ages 8–13; Primary 3–Secondary 1. No prerequisite.",
+        "topics": [
+          "What artificial intelligence is",
+          "AI in everyday technology",
+          "Useful prompting",
+          "AI-assisted storytelling",
+          "Creating images and presentations",
+          "Safety, privacy and responsible AI"
+        ]
+      }
+    },
+    {
+      "id": "ai-learning-course-2",
+      "title": "Vibe Coding with AI",
+      "description": "Use natural language and AI assistance to turn an idea into a working digital application.",
+      "image": "./assets/courses/catalog/vibe-coding-ai.png",
+      "trackId": "ai-learning",
+      "details": {
+        "academicLevel": "Explorer",
+        "courseNumber": "AIL02",
+        "targetAge": "Ages 11–18",
+        "schoolForm": "Primary 6–Secondary 6",
+        "prerequisite": "None",
+        "duration": "~26 learning hours",
+        "outcome": "A simple web application, game or productivity tool.",
+        "audience": "Ages 11–18; Primary 6–Secondary 6. No prerequisite.",
+        "topics": [
+          "Turning ideas into requirements",
+          "Prompt engineering for coding",
+          "HTML, CSS and JavaScript",
+          "Understanding generated code",
+          "Debugging with AI",
+          "Testing and improvement"
+        ]
+      }
+    },
+    {
+      "id": "ai-learning-course-3",
+      "title": "Build Your Personal Portfolio Website with AI",
+      "description": "Plan, build and publish a polished website showcasing your interests and achievements.",
+      "image": "./assets/courses/catalog/ai-portfolio-website.png",
+      "trackId": "ai-learning",
+      "details": {
+        "academicLevel": "Explorer",
+        "courseNumber": "AIL03",
+        "targetAge": "Ages 11–18",
+        "schoolForm": "Primary 6–Secondary 6",
+        "prerequisite": "None",
+        "duration": "~26 learning hours",
+        "outcome": "A published personal portfolio website.",
+        "audience": "Ages 11–18; Primary 6–Secondary 6. No prerequisite.",
+        "topics": [
+          "Personal branding",
+          "Portfolio structure",
+          "Visual hierarchy",
+          "Responsive web design",
+          "Accessibility and privacy",
+          "Deployment and maintenance"
+        ]
+      }
+    },
+    {
+      "id": "ai-learning-course-4",
+      "title": "AI Mastery: Algorithms and Mathematics",
+      "description": "Understand how machine-learning systems work and train a small model of your own.",
+      "image": "./assets/courses/catalog/ai-mastery.jpeg",
+      "trackId": "ai-learning",
+      "details": {
+        "academicLevel": "Advanced",
+        "courseNumber": "AIL04",
+        "targetAge": "Ages 13–18",
+        "schoolForm": "Secondary 2–6",
+        "prerequisite": "Algebra and basic Python",
+        "duration": "~26 learning hours",
+        "outcome": "A trained AI model with a technical explanation of its data, algorithm and performance.",
+        "audience": "Ages 13–18; Secondary 2–6. Algebra and basic Python are required.",
+        "topics": [
+          "Data, features and labels",
+          "Vectors, matrices and probability",
+          "Regression and classification",
+          "Neural-network fundamentals",
+          "Training and model evaluation",
+          "Bias, overfitting and responsible AI"
+        ]
+      }
+    },
+    {
+      "id": "3d-printing-course-1",
+      "title": "Build Your Own 3D-Printed Flexi Ball",
+      "description": "Learn how geometry and material properties create flexible structures by making a custom flexi ball.",
+      "image": "./assets/courses/catalog/flexi-ball.jpeg",
+      "trackId": "3d-printing",
+      "details": {
+        "academicLevel": "Foundation",
+        "courseNumber": "3DP01",
+        "targetAge": "Ages 7–12",
+        "schoolForm": "Primary 2–6",
+        "prerequisite": "None",
+        "duration": "~26 learning hours",
+        "outcome": "A customized 3D-printed flexible ball.",
+        "audience": "Ages 7–12; Primary 2–6. No prerequisite.",
+        "topics": [
+          "Introduction to 3D printing",
+          "Flexible geometric structures",
+          "Repeating patterns",
+          "Model customization",
+          "Flexible filament",
+          "Slicing and print settings"
+        ]
+      }
+    },
+    {
+      "id": "3d-printing-course-2",
+      "title": "3D Pen Artistry",
+      "description": "Create three-dimensional art by hand while learning shape, structure and assembly.",
+      "image": "./assets/courses/catalog/3d-pen-artistry.png",
+      "trackId": "3d-printing",
+      "details": {
+        "academicLevel": "Foundation",
+        "courseNumber": "3DP02",
+        "targetAge": "Ages 7–13",
+        "schoolForm": "Primary 2–Secondary 1",
+        "prerequisite": "None",
+        "duration": "~26 learning hours",
+        "outcome": "A collection of 3D artworks and one major final creation.",
+        "audience": "Ages 7–13; Primary 2–Secondary 1. No prerequisite.",
+        "topics": [
+          "3D pen operation and safety",
+          "Filament and temperature",
+          "Templates and freehand modelling",
+          "Joining and strengthening parts",
+          "Stable structures",
+          "Artistic finishing"
+        ]
+      }
+    },
+    {
+      "id": "3d-printing-course-3",
+      "title": "3D Printer Basics",
+      "description": "Learn the complete digital fabrication workflow and operate an FDM printer independently.",
+      "image": "./assets/courses/catalog/3d-printer-basics.png",
+      "trackId": "3d-printing",
+      "details": {
+        "academicLevel": "Explorer",
+        "courseNumber": "3DP03",
+        "targetAge": "Ages 10–18",
+        "schoolForm": "Primary 5–Secondary 6",
+        "prerequisite": "None",
+        "duration": "~26 learning hours",
+        "outcome": "A prepared, sliced and successfully printed product.",
+        "audience": "Ages 10–18; Primary 5–Secondary 6. No prerequisite.",
+        "topics": [
+          "FDM printing principles",
+          "Printer setup and calibration",
+          "Model-file preparation",
+          "Supports, infill and layer height",
+          "Troubleshooting",
+          "Post-processing and maintenance"
+        ]
+      }
+    },
+    {
+      "id": "robotics-space-course-1",
+      "title": "Python Programming Basics",
+      "description": "Build a programming foundation for electronics, robotics and satellite data processing.",
+      "image": "./assets/courses/catalog/python-programming.png",
+      "trackId": "robotics-space",
+      "details": {
+        "academicLevel": "Foundation–Explorer",
+        "courseNumber": "RAS01",
+        "targetAge": "Ages 10–15",
+        "schoolForm": "Primary 5–Secondary 3",
+        "prerequisite": "None",
+        "duration": "~26 learning hours",
+        "outcome": "A Python program that processes data or simulates a robotic system.",
+        "audience": "Ages 10–15; Primary 5–Secondary 3. No prerequisite.",
+        "topics": [
+          "Python syntax and data types",
+          "Conditions and loops",
+          "Lists and dictionaries",
+          "Functions and modules",
+          "Sensor-data processing",
+          "Debugging and control programs"
+        ]
+      }
+    },
+    {
+      "id": "robotics-space-course-2",
+      "title": "3D CAD Design",
+      "description": "Design printable mechanical components and enclosures using Tinkercad and Autodesk Fusion.",
+      "image": "./assets/courses/catalog/3d-cad-design.png",
+      "trackId": "robotics-space",
+      "details": {
+        "academicLevel": "Explorer–Advanced",
+        "courseNumber": "RAS02",
+        "targetAge": "Ages 10–18",
+        "schoolForm": "Primary 5–Secondary 6",
+        "prerequisite": "None",
+        "duration": "~26 learning hours",
+        "outcome": "A printable engineering component or satellite enclosure.",
+        "audience": "Ages 10–18; Primary 5–Secondary 6. No prerequisite.",
+        "topics": [
+          "3D coordinates",
+          "Tinkercad fundamentals",
+          "Measurements and tolerances",
+          "Sketches and constraints",
+          "Parametric modelling",
+          "Design for 3D printing"
+        ]
+      }
+    },
+    {
+      "id": "robotics-space-course-3",
+      "title": "Electronics and Circuit Design",
+      "description": "Learn the physics and practical construction skills behind working electronic systems.",
+      "image": "./assets/courses/catalog/electronics-circuit-design.png",
+      "trackId": "robotics-space",
+      "details": {
+        "academicLevel": "Explorer",
+        "courseNumber": "RAS03",
+        "targetAge": "Ages 10–16",
+        "schoolForm": "Primary 5–Secondary 4",
+        "prerequisite": "None",
+        "duration": "~26 learning hours",
+        "outcome": "A working sensor-based electronic device.",
+        "audience": "Ages 10–16; Primary 5–Secondary 4. No prerequisite.",
+        "topics": [
+          "Voltage, current and resistance",
+          "Ohm's law",
+          "Series and parallel circuits",
+          "Sensors and actuators",
+          "Breadboard prototyping",
+          "Soldering and debugging"
+        ]
+      }
+    },
+    {
+      "id": "robotics-space-course-4",
+      "title": "Build Your Own Satellite",
+      "description": "Combine programming, CAD and electronics to build a functional CanSat or educational CubeSat model.",
+      "image": "./assets/courses/catalog/satellite.png",
+      "trackId": "robotics-space",
+      "details": {
+        "academicLevel": "Advanced capstone",
+        "courseNumber": "RAS04",
+        "targetAge": "Ages 12–18",
+        "schoolForm": "Secondary 1–6",
+        "prerequisite": "Programming and electronics recommended",
+        "duration": "~26 learning hours",
+        "outcome": "A satellite-inspired system that collects, processes and transmits sensor data.",
+        "audience": "Ages 12–18; Secondary 1–6. Programming and electronics are recommended.",
+        "topics": [
+          "Satellite missions and architecture",
+          "Mission planning",
+          "Subsystem integration",
+          "Sensors and power systems",
+          "Wireless telemetry",
+          "Testing and mission simulation"
+        ]
+      }
+    }
+  ],
+  "services": [
+    {
+      "id": "go2-rental",
+      "title": "Unitree GO2 Robotic Dog Rental",
+      "description": "Rent the latest Unitree GO2 robotic dog for events or hands‑on learning",
+      "image": "./assets/services/generated/robotic-dog-rental.webp",
+      "color": "#ff6b6b",
+      "details": {
+        "fullDescription": "Experience cutting‑edge robotics with our Unitree GO2 rental service. Perfect for tech demonstrations, educational workshops, corporate events, and research projects. Includes a brief training session and full technical support.",
+        "features": [
+          "Hourly/Daily/Weekly Rates",
+          "Training Session Included",
+          "Technical Support",
+          "Perfect for Demos & Events"
+        ],
+        "specifications": {
+          "Model": "Unitree GO2 Pro",
+          "Capabilities": "Walking, Running, Dancing, Obstacle Avoidance",
+          "Programming": "Block coding"
+        },
+        "applications": [
+          "Corporate Events",
+          "Educational Workshops",
+          "Research",
+          "Trade Shows",
+          "STEM Outreach"
+        ]
+      }
+    },
+    {
+      "id": "steam-camps",
+      "title": "STEAM Camps & Events",
+      "description": "Organize and facilitate engaging STEAM camps and events for schools, corporations, and communities",
+      "image": "./assets/services/generated/steam-camps-events.webp",
+      "color": "#f39c12",
+      "details": {
+        "fullDescription": "We design and run custom STEAM programs for all ages – from half‑day workshops to week‑long summer camps. Activities include robotics, 3D printing, coding, electronics, and more. Our experienced instructors make learning fun and hands‑on.",
+        "features": [
+          "Customizable Programs",
+          "All Materials Provided",
+          "Certified Instructors",
+          "Flexible Duration"
+        ],
+        "specifications": {
+          "Formats": "Half‑day, Full‑day, Multi‑day Camps",
+          "Group Size": "Up to 30 participants",
+          "Ages": "6–18 (customizable)"
+        },
+        "applications": [
+          "Summer Camps",
+          "School Workshops",
+          "Corporate Team Building",
+          "Community Outreach",
+          "Birthday Parties"
+        ]
+      }
+    },
+    {
+      "id": "3d-printing",
+      "title": "3D Printing Service",
+      "description": "Bring your designs to life with our professional 3D printing services",
+      "image": "./assets/services/generated/3d-printing-service.webp",
+      "color": "#667eea",
+      "details": {
+        "fullDescription": "We offer comprehensive 3D printing solutions using state-of-the-art FDM and resin printing technologies. Whether you need rapid prototypes, functional parts, or detailed models, our expert team ensures the highest quality results.",
+        "features": [
+          "FDM & Resin Printing",
+          "Rapid Prototyping",
+          "Quality Post-Processing"
+        ],
+        "specifications": {
+          "Technology": "FDM & SLA",
+          "Materials": "PLA, PETG, TPU, Resins",
+          "File Formats": "STL, OBJ, 3MF"
+        },
+        "applications": [
+          "Prototyping",
+          "Functional Parts",
+          "Architectural Models",
+          "Art & Design",
+          "Educational Models"
+        ]
+      }
+    },
+    {
+      "id": "robotic-prototyping",
+      "title": "Robotic Prototyping",
+      "description": "Custom automated systems and robotic solutions development",
+      "image": "./assets/services/generated/robotic-prototyping.webp",
+      "color": "#43e97b",
+      "details": {
+        "fullDescription": "We specialize in developing custom robotic systems and automation solutions tailored to your specific requirements. From initial concept to final integration, our team designs and builds intelligent robotic systems.",
+        "features": [
+          "Custom System Design",
+          "AI & Automation",
+          "Testing & Validation"
+        ],
+        "specifications": {
+          "Technology": "Robotics, AI, Automation",
+          "Materials": "Custom Components",
+          "File Formats": "Custom Requirements"
+        },
+        "applications": [
+          "Industrial Automation",
+          "Research & Education",
+          "Custom Robotics",
+          "Process Optimization"
+        ]
+      }
+    }
+  ],
+  "rnd": [
+    {
+      "id": "argus-control-platform",
+      "title": "ARGUS Immersive Robot Control Platform",
+      "description": "A human-centred cockpit that maps natural movement through VR, leader arms and foot controls to a wide range of robots.",
+      "image": "./assets/rnd/portfolio/generated/argus-cockpit.webp",
+      "color": "#35d0df",
+      "details": {
+        "priority": "Priority 01",
+        "status": "Core platform development",
+        "subtitle": "One control language for many robot bodies",
+        "investmentCase": "ARGUS is the reusable control and telepresence layer shared across our robotics portfolio. Investment strengthens a platform that can create licensing, integration, training and deployment revenue rather than funding one isolated machine.",
+        "technologies": ["VR telepresence", "Leader-follower arms", "Foot joystick control", "Camera gimbals", "Human + AI shared control"],
+        "milestones": ["Integrate the physical cockpit and robot adapters", "Validate repeatable low-latency control", "Run partner demonstrations in inspection, education and remote operations", "Package the software and hardware interface for pilots"],
+        "capitalNeeds": ["Control software and safety engineering", "Cockpit hardware iteration", "Robot adapters and field testing", "Pilot deployment support"],
+        "commercialPaths": ["Platform licensing", "Robot integration projects", "Operator training", "Deployment and maintenance"],
+        "metrics": ["Control latency and task success", "Time required to connect a new robot", "Operator learning time", "Number of validated partner pilots"]
+      }
+    },
+    {
+      "id": "aerial-ground-bimanual",
+      "title": "Aerial-Ground Bimanual Robot",
+      "description": "Our flagship robot testbed combines an independently steered wheelbase, two bimanual arm positions, dual lifting systems and two YOLO tracking heads.",
+      "image": "./assets/rnd/portfolio/generated/aerial-ground-bimanual-robot.webp",
+      "color": "#7b8cff",
+      "details": {
+        "priority": "Priority 02",
+        "status": "Flagship prototype",
+        "subtitle": "A capable physical platform for ARGUS validation",
+        "investmentCase": "This robot turns the ARGUS platform into a visible, measurable product demonstration. It is designed for tasks that require mobility, reach, two-handed manipulation and remote situational awareness in environments that may be difficult or unsafe for people.",
+        "technologies": ["Independent steering wheelbase", "Two bimanual arm stations", "Dual lifting systems", "Dual YOLO tracking heads", "ARGUS teleoperation integration"],
+        "milestones": ["Complete mechanical and electrical integration", "Demonstrate coordinated driving, lifting and bimanual manipulation", "Connect vision tracking and immersive control", "Validate repeatable task scenarios with partners"],
+        "capitalNeeds": ["Mechanical refinement", "Motor control and power systems", "Vision and tracking compute", "Safety validation and demonstrations"],
+        "commercialPaths": ["Remote inspection", "Hazardous-environment operations", "Research platform sales", "Custom automation projects"],
+        "metrics": ["Payload, reach and lift range", "Tracking reliability", "Teleoperated task completion", "Runtime and deployment readiness"]
+      }
+    },
+    {
+      "id": "ai-companion-robot",
+      "title": "AI Companion Robot",
+      "description": "A portable, emotionally supportive robot companion that can follow its owner, interact naturally and remain useful when mobility power is low.",
+      "image": "./assets/rnd/portfolio/generated/ai-companion-robots-v2.webp",
+      "color": "#ffb84d",
+      "details": {
+        "priority": "Priority 03",
+        "status": "Research testbed",
+        "subtitle": "Companionship that can move between robot forms",
+        "investmentCase": "The robotic dog is our first test platform for a broader companion system. The value is intended to live in the AI, behaviour and relationship layer, allowing future embodiments such as a robotic penguin or other portable forms for different users and settings.",
+        "technologies": ["Emotional interaction", "Owner following", "Multimodal perception", "Safe social autonomy", "Low-power language mode"],
+        "milestones": ["Test daily companionship behaviours on a robotic dog", "Validate reliable following and safe human proximity", "Develop a low-power conversational carry mode", "Transfer the companion layer to a second robot form"],
+        "capitalNeeds": ["AI behaviour development", "User research across age groups", "Safety and privacy testing", "Portable hardware experiments"],
+        "commercialPaths": ["Consumer companion products", "Education and wellbeing pilots", "Technology licensing", "Custom character embodiments"],
+        "metrics": ["Daily engagement and retention", "Following reliability", "Battery and carry-mode duration", "User comfort and perceived support"]
+      }
+    },
+    {
+      "id": "supporting-robotics",
+      "title": "Supporting Robotics Portfolio",
+      "description": "Robot spider, aerial-ground VTOL, AI tracking, drone and quadruped experiments provide reusable knowledge while the three priority programs remain our main focus.",
+      "image": "./assets/rnd/portfolio/generated/supporting-robotics-portfolio.webp",
+      "color": "#6ee7a8",
+      "details": {
+        "priority": "Supporting work",
+        "status": "Completed and experimental projects",
+        "subtitle": "Reusable technology, evidence and partner demonstrations",
+        "investmentCase": "These projects de-risk future development by contributing locomotion, tracking, autonomy and integration knowledge. We continue them selectively when they strengthen ARGUS, produce near-term revenue or have a committed partner.",
+        "technologies": ["Multi-legged locomotion", "Aerial-ground VTOL", "AI object tracking", "Quadruped robotics", "Rapid prototyping"],
+        "milestones": ["Document reusable modules and intellectual property", "Connect relevant platforms to ARGUS", "Use completed systems in demonstrations and education", "Advance only partner-backed opportunities"],
+        "capitalNeeds": ["Targeted integration work", "Documentation and test fixtures", "Partner-specific pilots"],
+        "commercialPaths": ["Demonstrations", "Education programs", "Custom R&D", "Technology transfer"],
+        "metrics": ["Reusable modules created", "Partner or customer demand", "Revenue contribution", "Reduction in flagship development time"]
+      }
+    }
+  ],
+  "newsLegacy": [
+    {
+      "id": "sensory-ai-companion-robot",
+      "date": "August 2026",
+      "category": "Awards",
+      "title": "Lucy Lu Takes First Place at HKUST Firebird Hackathon with Sensory AI Companion Robot",
+      "image": "./assets/news/sensory-ai-companion-robot.jpg",
+      "tags": [
+        "Physical AI",
+        "Robotics",
+        "Hackathon"
+      ],
+      "description": "A multi-sensory AI companion robot combining vision, touch, language processing and physical hardware earned the top prize.",
+      "details": {
+        "body": "A.T.Matrix Co-founder Lucy Lu and her team won First Place at the HKUST Firebird Hackathon with their submission, the “Sensory AI Companion Robot.” Developed during an intensive hackathon build window, the prototype fuses multi-sensory perception—including vision, tactile inputs, and natural language processing—with physical hardware to deliver intuitive, real-time companionship interactions. The winning project highlights A.T.Matrix’s technical depth in hardware-software co-design, rapid enclosure prototyping, and edge-AI execution for interactive robotic devices.",
+        "alt": "Sensory AI companion robot displayed at the HKUST Firebird Hackathon"
+      }
+    },
+    {
+      "id": "argus-ideation-funding",
+      "date": "June 2026",
+      "category": "R&D",
+      "title": "Flagship Robotic Project “Argus” Awarded HKU x HKSTP Ideation Funding",
+      "image": "./assets/news/argus-ideation-funding.jpg",
+      "tags": [
+        "Argus",
+        "Physical AI",
+        "Innovation"
+      ],
+      "description": "Seed funding from the HKU x HKSTP Ideation Programme will accelerate development of the Argus multi-robot platform.",
+      "details": {
+        "body": "A.T.Matrix achieved a major corporate milestone as its flagship robotics platform, Argus, officially secured seed funding through the HKU x HKSTP Ideation Programme. Jointly supported by The University of Hong Kong and the Hong Kong Science and Technology Parks Corporation, this backing validates the engineering viability and commercial potential of the Argus system in the field of physical AI and multi-robot operations. The resources and incubator network provided through the programme will accelerate A.T.Matrix’s development cycle, supporting rapid hardware iteration, sensor integration, and future deployment trials.",
+        "alt": "A.T.Matrix presenting the Argus robotics platform"
+      }
+    },
+    {
+      "id": "cas-3d-printing-workshop",
+      "date": "March 2026",
+      "category": "Workshops",
+      "title": "A.T.Matrix Delivers 3D Printing and Rapid Prototyping Workshop for CAS Cadet Corps",
+      "image": "./assets/news/cas-3d-printing-workshop.jpg",
+      "tags": [
+        "3D Printing",
+        "Youth Education",
+        "Prototyping"
+      ],
+      "description": "Cadets explored FDM printing, slicing workflows and hands-on spatial design using 3D pens.",
+      "details": {
+        "body": "In March 2026, A.T.Matrix hosted a specialized technology workshop for the Civil Aid Service (CAS) Cadet Corps, focusing on additive manufacturing and 3D spatial design. Instructors guided cadets through the core engineering principles behind FDM 3D printing, slicing software workflows, and material properties. Cadets then engaged in hands-on design sessions using 3D pens to translate two-dimensional ideas into structural three-dimensional models. The workshop emphasized problem-solving, engineering logic, and creative execution, supporting A.T.Matrix’s mission to make advanced manufacturing concepts accessible to youth organizations across Hong Kong.",
+        "alt": "CAS Cadet Corps participants at an A.T.Matrix 3D printing workshop"
+      }
+    },
+    {
+      "id": "ai-activity-day",
+      "date": "February 2026",
+      "category": "Education",
+      "title": "Interactive Quadruped Robotic Dog and AI Booth Highlighted at Kiangsu-Chekiang School AI Activity Day",
+      "image": "./assets/news/ai-activity-day.png",
+      "tags": [
+        "AI Education",
+        "Unitree Go2",
+        "School Events"
+      ],
+      "description": "Students experienced agile quadruped robotics, computer vision and real-time AI interaction through live demonstrations.",
+      "details": {
+        "body": "A.T.Matrix participated in the annual AI Activity Day at Kiangsu-Chekiang School to advocate for practical technology literacy among students. The team delivered a live demonstration featuring the Unitree Go2 quadruped robotic dog, highlighting agile mobility, obstacle navigation, and dynamic motion control. Alongside the live showcase, A.T.Matrix operated an interactive AI experience booth, providing students with hands-on exposure to computer vision and real-time robotic interactions. The event successfully demonstrated how emerging AI and physical robotics converge in educational applications, leaving an inspiring impact on both students and faculty.",
+        "alt": "A.T.Matrix team at Kiangsu-Chekiang School AI Activity Day"
+      }
+    },
+    {
+      "id": "low-altitude-challenge",
+      "date": "October 2025",
+      "category": "Awards",
+      "title": "A.T.Matrix Founders Win Champion Title at Meituan’s 3rd Low-Altitude Economy Challenge",
+      "image": "./assets/news/low-altitude-challenge.png",
+      "tags": [
+        "Competition",
+        "Aerial-Ground Robotics",
+        "Logistics"
+      ],
+      "description": "The team’s aerial-ground logistics system earned the Creativity Category championship among leading university competitors.",
+      "details": {
+        "body": "A team led by A.T.Matrix founders Kelvin Chan and Lucy Lu was crowned Champion in the Creativity Category at the 3rd Low-Altitude Economy Intelligent Flight Management Challenge, co-organized by the Meituan Academy of Robotics Shenzhen and Tsinghua Shenzhen International Graduate School. The team stood out among top university competitors by presenting an “Aerial-Ground Integrated Logistics Robot System.” The winning solution uniquely combined hybrid VTOL (Vertical Take-Off and Landing) drones with specialized ground-based wheeled and legged platforms, connected via an automated docking station to solve last-mile delivery challenges in dense urban environments. This recognized technology serves as a foundational pillar for A.T.Matrix’s ongoing robotic platform research.",
+        "alt": "Winning aerial-ground robotics team with its drone and ground platforms"
+      }
+    }
+  ],
+  "news": [
+    {
+      "id": "kelvin-hku-emsd-bimanual-exhibition",
+      "date": "August 2026",
+      "category": "Exhibitions",
+      "title": "Co-founder Kelvin Chan Demonstrates Bimanual Robotics at an HKU Exhibition in EMSD Headquarters",
+      "image": "./assets/news/kelvin-hku-emsd-exhibition.webp",
+      "tags": ["ARGUS", "Bimanual Robotics", "HKU", "EMSD"],
+      "description": "Visitors experienced A.T.Matrix's bimanual leader-arm controls and learned how natural human movement can guide robotic systems.",
+      "details": {
+        "body": "A.T.Matrix Co-founder Kelvin Chan brought the company's bimanual leader-arm robotics system to an HKU exhibition held at the Electrical and Mechanical Services Department Headquarters. Through a hands-on demonstration, visitors explored how a human operator's movements can be mapped to robotic arms for intuitive teleoperation. The exhibition also shared ideas behind ARGUS, A.T.Matrix's immersive control platform for connecting people with different robot bodies through leader arms, visual feedback and coordinated controls.",
+        "alt": "Kelvin Chan demonstrating bimanual leader-arm robotics to visitors at an HKU exhibition in EMSD Headquarters"
+      }
+    },
+    {
+      "id": "sensory-ai-companion-robot",
+      "date": "August 2026",
+      "category": "Awards",
+      "title": "Lucy Lu Takes First Place at HKUST Firebird Hackathon with Sensory AI Companion Robot",
+      "image": "./assets/news/sensory-ai-companion-robot.jpg",
+      "tags": ["Physical AI", "Robotics", "Hackathon"],
+      "description": "A multi-sensory AI companion robot combining vision, touch, language processing and physical hardware earned the top prize.",
+      "details": {
+        "body": "A.T.Matrix Co-founder Lucy Lu and her team won First Place at the HKUST Firebird Hackathon with their Sensory AI Companion Robot. Developed during an intensive hackathon build window, the prototype combines vision, tactile inputs and natural language processing with physical hardware to deliver intuitive, real-time companionship interactions. The winning project highlights A.T.Matrix's technical depth in hardware-software co-design, rapid enclosure prototyping and edge-AI execution for interactive robotic devices.",
+        "alt": "Sensory AI companion robot displayed at the HKUST Firebird Hackathon"
+      }
+    },
+    {
+      "id": "argus-ideation-funding",
+      "date": "June 2026",
+      "category": "R&D",
+      "title": "Flagship Robotics Project ARGUS Awarded HKU x HKSTP Ideation Funding",
+      "image": "./assets/news/argus-ideation-funding.jpg",
+      "tags": ["ARGUS", "Physical AI", "Innovation"],
+      "description": "Seed funding from the HKU x HKSTP Ideation Programme will accelerate development of the ARGUS multi-robot platform.",
+      "details": {
+        "body": "A.T.Matrix achieved a major milestone as its flagship robotics platform, ARGUS, secured seed funding through the HKU x HKSTP Ideation Programme. Jointly supported by The University of Hong Kong and the Hong Kong Science and Technology Parks Corporation, this backing supports the engineering and commercial potential of ARGUS in physical AI and multi-robot operations. The programme will accelerate hardware iteration, sensor integration and future deployment trials.",
+        "alt": "A.T.Matrix presenting the ARGUS robotics platform"
+      }
+    },
+    {
+      "id": "cas-3d-printing-workshop",
+      "date": "March 2026",
+      "category": "Workshops",
+      "title": "A.T.Matrix Delivers 3D Printing and Rapid Prototyping Workshop for CAS Cadet Corps",
+      "image": "./assets/news/cas-3d-printing-workshop.jpg",
+      "tags": ["3D Printing", "Youth Education", "Prototyping"],
+      "description": "Cadets explored FDM printing, slicing workflows and hands-on spatial design using 3D pens.",
+      "details": {
+        "body": "In March 2026, A.T.Matrix hosted a specialised technology workshop for the Civil Aid Service Cadet Corps, focusing on additive manufacturing and 3D spatial design. Cadets learned the principles behind FDM 3D printing, slicing workflows and material properties, then used 3D pens to turn two-dimensional ideas into structural models. The workshop emphasised problem-solving, engineering logic and creative execution.",
+        "alt": "CAS Cadet Corps participants at an A.T.Matrix 3D printing workshop"
+      }
+    },
+    {
+      "id": "ai-activity-day",
+      "date": "February 2026",
+      "category": "Education",
+      "title": "Interactive Robotic Dog and AI Booth Featured at Kiangsu-Chekiang School AI Activity Day",
+      "image": "./assets/news/ai-activity-day.png",
+      "tags": ["AI Education", "Unitree Go2", "School Events"],
+      "description": "Students experienced agile quadruped robotics, computer vision and real-time AI interaction through live demonstrations.",
+      "details": {
+        "body": "A.T.Matrix participated in the annual AI Activity Day at Kiangsu-Chekiang School with a live Unitree Go2 robotic dog demonstration and an interactive AI experience booth. Students explored agile mobility, obstacle navigation, computer vision and real-time robotic interaction, seeing how artificial intelligence and physical robotics come together in practical applications.",
+        "alt": "A.T.Matrix team at Kiangsu-Chekiang School AI Activity Day"
+      }
+    },
+    {
+      "id": "low-altitude-challenge",
+      "date": "October 2025",
+      "category": "Awards",
+      "title": "A.T.Matrix Founders Win Champion Title at Meituan's 3rd Low-Altitude Economy Challenge",
+      "image": "./assets/news/low-altitude-challenge.png",
+      "tags": ["Competition", "Aerial-Ground Robotics", "Logistics"],
+      "description": "The team's aerial-ground logistics system earned the Creativity Category championship among leading university competitors.",
+      "details": {
+        "body": "A team led by A.T.Matrix founders Kelvin Chan and Lucy Lu was crowned Champion in the Creativity Category at the 3rd Low-Altitude Economy Intelligent Flight Management Challenge. The team presented an Aerial-Ground Integrated Logistics Robot System combining hybrid VTOL drones with wheeled and legged ground platforms through an automated docking station. The recognised work is a foundation for A.T.Matrix's ongoing robotics research.",
+        "alt": "Winning aerial-ground robotics team with its drone and ground platforms"
+      }
+    }
+  ],
+  "deleted": {
+    "tracks": [],
+    "courses": [],
+    "services": [],
+    "rnd": [],
+    "news": []
+  }
+}

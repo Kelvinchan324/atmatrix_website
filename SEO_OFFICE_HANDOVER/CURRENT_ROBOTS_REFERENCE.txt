@@ -1,0 +1,7 @@
+# Offline reference only. The deployed source of truth is:
+# https://atmatrix-studio.com/robots.txt
+
+User-agent: *
+Allow: /
+
+Sitemap: https://atmatrix-studio.com/sitemap.xml

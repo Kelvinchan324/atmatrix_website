@@ -6,6 +6,15 @@
     <link rel="apple-touch-icon" href="%PUBLIC_URL%/assets/logo2.png" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="theme-color" content="#000000" />
+    <script>
+      (function (location) {
+        if (location.search.slice(0, 2) !== '?/') return;
+        var restored = location.search.slice(2).split('&').map(function (part) {
+          return part.replace(/~and~/g, '&');
+        }).join('?');
+        window.history.replaceState(null, '', location.pathname.replace(/\/$/, '') + '/' + decodeURIComponent(restored) + location.hash);
+      }(window.location));
+    </script>
     <meta name="robots" content="index, follow, max-image-preview:large" />
     <link rel="canonical" href="https://atmatrix-studio.com/" />
     
@@ -16,7 +25,7 @@
     />
     <meta 
       name="keywords" 
-      content="STEAM education, robotics, 3D printing, CAD modeling, electronics, satellite technology, Hong Kong STEM, maker space, innovation, technology courses" 
+      content="A.T.Matrix, Hong Kong STEAM education, Hong Kong robotics, ARGUS robotics, physical AI, immersive teleoperation, bimanual robot, AI companion robot, robotics courses, 3D printing Hong Kong"
     />
     <meta name="author" content="A.T.Matrix" />
     
@@ -49,16 +58,44 @@
             "@type": "WebSite",
             "@id": "https://atmatrix-studio.com/#website",
             "url": "https://atmatrix-studio.com/",
-            "name": "A.T.Matrix",
+            "name": "A.T.Matrix Studio Limited",
+            "alternateName": "A.T.Matrix",
             "inLanguage": "en-HK"
           },
           {
             "@type": "Organization",
             "@id": "https://atmatrix-studio.com/#organization",
-            "name": "A.T.Matrix",
+            "name": "A.T.Matrix Studio Limited",
+            "alternateName": "A.T.Matrix",
             "url": "https://atmatrix-studio.com/",
             "logo": "https://atmatrix-studio.com/assets/logo2.png",
             "email": "steam@atmatrix-studio.com",
+            "areaServed": {
+              "@type": "AdministrativeArea",
+              "name": "Hong Kong"
+            },
+            "contactPoint": {
+              "@type": "ContactPoint",
+              "contactType": "customer enquiries",
+              "email": "steam@atmatrix-studio.com",
+              "availableLanguage": ["English", "Traditional Chinese"]
+            },
+            "address": {
+              "@type": "PostalAddress",
+              "streetAddress": "Unit 1701, 17/F, Prosper Commercial Building, No. 9 Yin Chong Street",
+              "addressLocality": "Mong Kok",
+              "addressRegion": "Kowloon",
+              "addressCountry": "HK"
+            },
+            "knowsAbout": [
+              "STEAM education",
+              "Robotics",
+              "Physical AI",
+              "Immersive teleoperation",
+              "Bimanual robots",
+              "3D printing",
+              "Artificial intelligence"
+            ],
             "sameAs": [
               "https://www.linkedin.com/company/atmatrix-stu/",
               "https://www.instagram.com/atmatrixstudio/",

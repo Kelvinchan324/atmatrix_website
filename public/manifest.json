@@ -14,7 +14,7 @@
   "scope": ".",
   "display": "standalone",
   "theme_color": "#667eea",
-  "background_color": "#ffffff",
+  "background_color": "#0b1220",
   "lang": "en",
   "categories": ["education", "technology", "science"],
   "shortcuts": [
@@ -22,19 +22,19 @@
       "name": "View Courses",
       "short_name": "Courses",
       "description": "Browse our STEAM courses",
-      "url": "./#/steam-courses"
+      "url": "./steam-courses"
     },
     {
       "name": "Our Services",
       "short_name": "Services",
       "description": "View our manufacturing services",
-      "url": "./#/services"
+      "url": "./services"
     },
     {
       "name": "Contact Us",
       "short_name": "Contact",
       "description": "Get in touch with our team",
-      "url": "./#/contact-us"
+      "url": "./contact-us"
     }
   ],
   "prefer_related_applications": false
